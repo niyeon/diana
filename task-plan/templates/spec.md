@@ -21,7 +21,7 @@ tags: [task]
 ## Entendimento
 <Resumo em 1 minuto confirmado no passo 6 (problema, o que muda para quem usa, fora do escopo).>
 
-<Detalhe para o agente e para consulta: fluxo com arquivos, rotas e models reais; cada componente e por que existe; o que o historico explica; itens "a validar". Regra ou valor do Contrato: cite o item (`ver C3`), nao repita.>
+<Detalhe para o agente e para consulta: fluxo com os nomes reais das pecas (componentes, rotas, models), sem caminho de arquivo; cada componente e por que existe; o que o historico explica; itens "a validar". Regra ou valor do Contrato: cite o item (`ver C3`), nao repita.>
 
 ### Prova com dado real
 <um dos tres:

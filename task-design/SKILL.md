@@ -47,7 +47,7 @@ Crie a lista de tarefas com os passos 1 a 7.
 ## 1. Ler a nota
 
 - Esta sessao pode continuar a conversa do Plan (task pequena) ou ser nova. Em sessao nova, a nota e a unica fonte: leia a nota, o glossario e o `CLAUDE.md` do subprojeto.
-- Confira se a nota ainda e verdadeira: veja os commits nos arquivos citados desde a data do Plan. Se algo mudou, registre e avalie se afeta a task.
+- Confira se a nota ainda e verdadeira: ache por busca as pecas citadas e veja os commits nelas desde a data do Plan. Se algo mudou, registre e avalie se afeta a task.
 - Nota que ja tem Design aprovado e voltou do Plan (reentrada do caso 1 de `../task-comum/regras.md`): revise a secao existente, nao recomece. Marque cada etapa que mudou com `[alterada em AAAA-MM-DD]`, no formato de `templates/design.md`, e peca a aprovacao de novo (passo 7). O que o Build refaz: "Build retomado" em `../task-comum/regras.md`.
 - Liste as "Perguntas em aberto" que o Design precisa resolver.
 
