@@ -318,6 +318,16 @@ A saída tem só IDs e números, nunca texto da nota. Com N < 10, não há perce
 
 **Os indicadores servem para achar onde olhar, não são meta.** Número fora do padrão é convite para ler a nota, não nota de desempenho.
 
+### Conferir uma nota
+
+`scripts/conferir_nota.py` confere uma nota só, até o estágio dela, com as mesmas regras de leitura do `metricas.py`: frontmatter, as 5 categorias da Definição de pronto, Contrato com `C1`, Prova com dado real, seção de cada estágio, linha do Registro em formato válido, skips com motivo, no máximo 7 etapas, uma linha do Plano de testes por frase, no máximo 5 itens de Atenção e PR registrado no Ship.
+
+```text
+python scripts/conferir_nota.py <nota.md> [--estagio plan|design|build|verify|ship|close]
+```
+
+Sai com 0 sem problema e 1 com problema, uma linha por problema. A saída tem só o nome de cada conferência, nunca texto da nota.
+
 ---
 
 ## Próximos passos

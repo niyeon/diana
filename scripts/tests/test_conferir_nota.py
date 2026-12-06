@@ -1,0 +1,212 @@
+"""Testes do scripts/conferir_nota.py sobre notas sinteticas.
+
+Rodar: python -m unittest discover scripts/tests
+Todos os dados sao inventados.
+"""
+
+import io
+import os
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+import conferir_nota  # noqa: E402
+
+SEGREDO = "FRASE-SECRETA-QUE-NAO-PODE-SAIR"
+
+FRONTMATTER = """---
+id: TST-001
+status: {status}
+tipo: {tipo}
+tamanho: task
+estagio: {estagio}
+pr: {pr}
+atualizado: 2026-12-06
+---
+
+# TST-001 - nota de teste
+
+## Objetivo
+""" + SEGREDO + "\n"
+
+PLAN = """
+## Entendimento
+Texto.
+
+### Prova com dado real
+nao se aplica - teste sintetico
+
+## Definicao de pronto
+- **Feliz:**
+  - [ ] Quando A, entao B
+- **Erro esperado:**
+  - [ ] Quando C, entao D
+- **Repeticao:** nao se aplica - sem repeticao
+- **Limite:** nao se aplica - sem limite
+- **Acesso indevido:** nao se aplica - sem acesso
+
+## Contrato
+- **C1.** Resposta igual a hoje.
+"""
+
+DESIGN = """
+## Design
+
+### Plano de testes
+| Categoria | Frase | Nivel |
+|---|---|---|
+| feliz | quando A, entao B | integracao |
+| erro esperado | quando C, entao D | integracao |
+
+### Etapas
+{etapas}
+"""
+
+EXECUCAO = "\n## Execucao\nBranch e commits.\n"
+
+VERIFICACAO = """
+## Verificacao
+
+**Atencao (vai para o PR):**
+{atencao}
+
+**Nota (nao vai para o PR):**
+- item de nota
+"""
+
+ENTREGA = "\n## Entrega\nPR #12 aberto para main.\n"
+
+RESULTADO = "\n## Resultado\nPR #12 mergeado em main em 06/12/2026.\n"
+
+LINHAS_REGISTRO = {
+    "plan": "- plan: concluido em 2026-12-01 · tipo feature · tamanho task · prova nao se aplica · skips: nenhum",
+    "design": "- design: concluido em 2026-12-02 · prototipos 0 · etapas 2 · skips: prototipo (sem pergunta aberta)",
+    "build": "- build: concluido em 2026-12-03 · modelo sonnet · rodadas 1 · desvios 0 · falhas esperadas 0 · skips: nenhum",
+    "verify": "- verify: concluido em 2026-12-04 · modo leve · rodadas 0 · bloqueantes 0 · atencao 1 · candidatos 2 · refutados 1 · skips: nenhum",
+    "ship": "- ship: concluido em 2026-12-05 · ci verde · licoes 0 · skips: nenhum",
+    "close": "- close: concluido em 2026-12-06 · merge em 2026-12-06 · debitos criados 0 · debitos removidos 0 · skips: nenhum",
+}
+
+ORDEM = ["plan", "design", "build", "verify", "ship", "close"]
+
+
+def nota(ate="ship", tipo="feature", etapas=2, atencao=1, pr="[https://exemplo/pr/12]", registro=None, sem=()):
+    """Nota completa ate o estagio `ate`. `sem` tira secoes pelo nome do estagio."""
+    status = "concluida" if ate == "close" else ("em-revisao" if ate == "ship" else "ativa")
+    estagio = "ship" if ate == "close" else ate
+    partes = [FRONTMATTER.format(status=status, tipo=tipo, estagio=estagio, pr=pr)]
+    blocos = {
+        "plan": PLAN,
+        "design": DESIGN.format(etapas="\n".join("%d. etapa %d - modulo - fica verde: `t%d`" % (i, i, i)
+                                                 for i in range(1, etapas + 1))),
+        "build": EXECUCAO,
+        "verify": VERIFICACAO.format(atencao="\n".join("- item %d" % i for i in range(1, atencao + 1)) or "Nada."),
+        "ship": ENTREGA,
+        "close": RESULTADO,
+    }
+    feitos = ORDEM[: ORDEM.index(ate) + 1]
+    partes += [blocos[e] for e in feitos if e not in sem]
+    linhas = registro if registro is not None else [LINHAS_REGISTRO[e] for e in feitos]
+    partes.append("\n## Registro de etapas\n" + "\n".join(linhas) + "\n")
+    return "".join(partes)
+
+
+class ConferirNotaTest(unittest.TestCase):
+    def test_nota_completa_em_cada_estagio_nao_tem_problema(self):
+        for estagio in ORDEM:
+            with self.subTest(estagio=estagio):
+                self.assertEqual(conferir_nota.conferir(nota(ate=estagio)), [])
+
+    def test_sem_estagio_usa_o_da_nota_e_close_quando_concluida(self):
+        texto = nota(ate="close", sem=("close",))
+        self.assertIn("close: falta a secao Resultado", conferir_nota.conferir(texto))
+
+    def test_estagio_explicito_confere_so_ate_ele(self):
+        texto = nota(ate="build", sem=("build",))
+        self.assertEqual(conferir_nota.conferir(texto, "design"), [])
+        self.assertIn("build: falta a secao Execucao", conferir_nota.conferir(texto, "build"))
+
+    def test_frontmatter_fora_da_lista(self):
+        texto = nota(ate="plan").replace("tipo: feature", "tipo: melhoria")
+        self.assertIn("frontmatter: tipo fora da lista", conferir_nota.conferir(texto))
+
+    def test_categoria_da_definicao_de_pronto_sem_frase_nem_motivo(self):
+        texto = nota(ate="plan").replace("- **Limite:** nao se aplica - sem limite", "- **Limite:**")
+        self.assertIn("plan: Definicao de pronto sem as 5 categorias (frase ou 'nao se aplica - motivo')",
+                      conferir_nota.conferir(texto))
+
+    def test_contrato_sem_c1(self):
+        texto = nota(ate="plan").replace("- **C1.** Resposta igual a hoje.", "- ...")
+        self.assertIn("plan: Contrato sem C1", conferir_nota.conferir(texto))
+
+    def test_investigacao_nao_exige_definicao_de_pronto_nem_contrato(self):
+        texto = nota(ate="plan", tipo="investigacao").replace("## Contrato", "## Outra")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_mais_de_sete_etapas(self):
+        self.assertIn("design: 8 etapas (maximo 7)", conferir_nota.conferir(nota(ate="design", etapas=8)))
+
+    def test_etapa_alterada_conta_como_etapa(self):
+        texto = nota(ate="design").replace("2. etapa 2", "- [alterada em 2026-12-03] 2. etapa 2")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_plano_de_testes_com_menos_linhas_que_frases(self):
+        texto = nota(ate="design").replace("| erro esperado | quando C, entao D | integracao |\n", "")
+        self.assertIn("design: Plano de testes com 1 linhas para 2 frases", conferir_nota.conferir(texto))
+
+    def test_mais_de_cinco_itens_de_atencao(self):
+        self.assertIn("verify: 6 itens de Atencao (maximo 5 no PR; o excedente vai para a nota)",
+                      conferir_nota.conferir(nota(ate="verify", atencao=6)))
+
+    def test_atencao_vazia_com_nada(self):
+        self.assertEqual(conferir_nota.conferir(nota(ate="verify", atencao=0)), [])
+
+    def test_ship_sem_pr(self):
+        self.assertIn("ship: sem PR no frontmatter e sem 'publicada no commit' na Entrega",
+                      conferir_nota.conferir(nota(ate="ship", pr="[]")))
+
+    def test_ship_de_repositorio_sem_pr(self):
+        texto = nota(ate="ship", pr="[]").replace("PR #12 aberto para main.", "publicada no commit abc1234")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_linha_do_registro_ausente_ou_fora_do_formato(self):
+        linhas = [LINHAS_REGISTRO["plan"], "- design: concluido em 2026-12-02 · etapas 2 · skips: nenhum"]
+        problemas = conferir_nota.conferir(nota(ate="build", registro=linhas))
+        self.assertIn("design: linha do Registro fora do formato (falta prototipos)", problemas)
+        self.assertIn("build: falta a linha no Registro de etapas", problemas)
+
+    def test_skip_sem_motivo(self):
+        linhas = [LINHAS_REGISTRO["plan"].replace("skips: nenhum", "skips: glossario")]
+        self.assertIn("registro: 1 skip(s) sem motivo", conferir_nota.conferir(nota(ate="plan", registro=linhas)))
+
+
+class LinhaDeComandoTest(unittest.TestCase):
+    def rodar(self, texto, *args):
+        with tempfile.TemporaryDirectory() as pasta:
+            caminho = os.path.join(pasta, "nota.md")
+            with open(caminho, "w", encoding="utf-8") as f:
+                f.write(texto)
+            saida = io.StringIO()
+            with redirect_stdout(saida):
+                codigo = conferir_nota.main([caminho, *args])
+        return codigo, saida.getvalue()
+
+    def test_nota_sem_problema_sai_com_zero(self):
+        self.assertEqual(self.rodar(nota()), (0, "conferir_nota: ok\n"))
+
+    def test_nota_com_problema_sai_com_um_e_sem_texto_da_nota(self):
+        codigo, saida = self.rodar(nota(ate="ship", pr="[]").replace("tipo: feature", "tipo: x"))
+        self.assertEqual(codigo, 1)
+        self.assertTrue(saida.endswith("conferir_nota: 2 problemas\n"))
+        self.assertNotIn(SEGREDO, saida)
+
+    def test_nota_inexistente_sai_com_dois(self):
+        with tempfile.TemporaryDirectory() as pasta, redirect_stderr(io.StringIO()):
+            self.assertEqual(conferir_nota.main([os.path.join(pasta, "nao-existe.md")]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
