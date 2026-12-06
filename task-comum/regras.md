@@ -47,7 +47,7 @@ A unidade e a **tentativa de correcao**: uma correcao completa, conferida (ver "
 Notas (nao sao linhas da tabela):
 
 - **Erro dentro do subagente:** o subagente tenta o mesmo erro no maximo 2 vezes e devolve o relatorio. Isso faz parte da tentativa do lider, nao e tentativa propria.
-- **CI vermelho nao causado pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): uma nova execucao. Persistindo, vai para a Atencao do PR. Nao e tentativa de correcao e nao para.
+- **CI vermelho nao causado pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): uma nova execucao do que falhou, sem commit novo (GitHub Actions: `gh run rerun <run-id> --failed`; o run-id esta no `link` de `gh pr checks <pr> --json name,state,link`). Sem como rodar de novo ou persistindo, vai para a Atencao do PR. Nao e tentativa de correcao e nao para.
 
 ## Saida de toda parada
 

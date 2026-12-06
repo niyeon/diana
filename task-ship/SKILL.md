@@ -96,7 +96,7 @@ Projeto sem CI: `skip: projeto sem CI`.
    - Erro do `gh` (saida 2): autenticacao e caso 7; outro erro, rode uma vez mais e, persistindo, vai para a Atencao.
 2. Verde: siga.
 3. Falha **causada pelo diff** ou pedido de mudanca do PR (passo 0): leia o primeiro erro acionavel no log, ou o pedido, e aplique "Correcao por subagente" de `../task-comum/regras.md`, com o erro (inclui o ataque a correcao antes do push). No pedido, rode tambem o passo 1 sobre o commit novo antes do push. Push e espere de novo. No pedido, responda no PR com o commit da correcao: pedido respondido assim esta tratado, e a proxima chamada so trata pedido sem resposta. Pedido que muda o QUE (Contrato, escopo, produto): caso 1. Limite: tabela do mesmo arquivo; depois, caso 4.
-4. Falha **nao causada pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): siga a nota "CI vermelho nao causado pelo diff" de `../task-comum/regras.md`. Persistindo, comente no PR com a evidencia.
+4. Falha **nao causada pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): siga a nota "CI vermelho nao causado pelo diff" de `../task-comum/regras.md`, com a evidencia.
 5. Nunca mude o esperado de um teste para o CI passar.
 
 ## 7. Atualizar a nota

@@ -11,7 +11,7 @@ import shutil
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "task-comum")))
 
@@ -106,6 +106,22 @@ class EsperarChecksTest(unittest.TestCase):
     def test_sha_abreviado_casa_com_o_head_completo(self):
         codigo, _, _, tempo, _ = self.rodar([VERDE], heads=("237c22fbc16b9a27",), sha="237c22f")
         self.assertEqual((codigo, tempo), (0, 0))
+
+    def test_com_sha_pr_view_sem_head_e_erro_nao_espera(self):
+        codigo, saida, _, tempo, _ = self.rodar([VERDE], heads=({"codigo": 0, "stdout": ""},), sha="abc1234")
+        self.assertEqual((codigo, tempo), (2, 0))
+        self.assertIn("gh pr view sem headRefOid", saida)
+
+    def test_sha_que_nao_e_hexadecimal_ou_e_curto_e_erro_de_uso(self):
+        for valor in ("HEAD", "a", "abc12", "237c22g"):
+            with self.subTest(sha=valor), redirect_stderr(io.StringIO()) as erro:
+                with self.assertRaises(SystemExit) as saida:
+                    esperar_checks.main(["12", "--sha", valor])
+                self.assertEqual(saida.exception.code, 2)
+                self.assertIn("7 a 40 digitos hexadecimais", erro.getvalue())
+
+    def test_sha_em_maiusculas_ou_com_espaco_e_normalizado(self):
+        self.assertEqual(esperar_checks.sha_valido(" 237C22F "), "237c22f")
 
     def test_erro_do_gh_para_na_hora_com_a_mensagem(self):
         codigo, saida, chamadas, _, _ = self.rodar([SEM_LOGIN])
