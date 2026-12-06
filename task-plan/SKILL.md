@@ -85,7 +85,7 @@ Objetivo: o usuario entender o terreno antes de decidir. No chat, curto. O detal
 
 1. **Resumo em 1 minuto** (ate ~120 palavras, sem `arquivo:linha`, sem codigo):
    - **Problema:** o que doi hoje e por que importa.
-   - **Onde encaixa:** o caminho do pedido ou do dado em uma linha (ex.: botao -> service -> rota -> banco).
+   - **Onde acontece hoje:** o caminho do pedido ou do dado em uma linha (ex.: botao -> service -> rota -> banco).
    - **Por que e assim:** a razao historica, se o passo 3 encontrou.
 2. Pergunte: "quer o detalhe de alguma parte?". Aprofunde so o que o usuario pedir.
 
@@ -125,9 +125,8 @@ Objetivo: o usuario e o agente com o mesmo entendimento antes da spec. Bloqueant
 
 1. **Resumo em 1 minuto do que sera feito:**
    - **Problema** (1-2 frases).
-   - **Onde encaixa** (1 linha).
-   - **O que muda:** uma linha por peca nova ou alterada.
-   - **Caminho descartado:** a alternativa mais simples e por que nao.
+   - **O que muda para quem usa:** um comportamento novo ou alterado por linha, das frases da Definicao de pronto.
+   - **Fora do escopo:** o que foi decidido nao fazer agora (so se houver).
 2. Pergunte se o resumo descreve o que o usuario quer.
 3. Correcao do usuario: volte ao passo 5 so no ponto corrigido e mostre o resumo de novo.
 4. Nao avance sem a confirmacao.

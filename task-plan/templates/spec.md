@@ -19,7 +19,7 @@ tags: [task]
 <problema e resultado esperado, na visao de quem pediu. Origem da demanda.>
 
 ## Entendimento
-<Resumo em 1 minuto confirmado no passo 6 (problema, onde encaixa, o que muda, caminho descartado).>
+<Resumo em 1 minuto confirmado no passo 6 (problema, o que muda para quem usa, fora do escopo).>
 
 <Detalhe para o agente e para consulta: fluxo com arquivos, rotas e models reais; cada componente e por que existe; o que o historico explica; itens "a validar". Regra ou valor do Contrato: cite o item (`ver C3`), nao repita.>
 
