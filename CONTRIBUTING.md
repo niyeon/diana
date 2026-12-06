@@ -18,7 +18,7 @@ A checagem que existe hoje: `task-comum/conferir_nota.py`, que todo estagio roda
 python -m unittest discover scripts/tests
 ```
 
-Teste novo prova que pega o erro: rode uma vez com o codigo quebrado de proposito e veja o teste falhar.
+O CI (`.github/workflows/testes.yml`) roda os mesmos testes em Linux e Windows em todo PR. Teste novo prova que pega o erro: rode uma vez com o codigo quebrado de proposito e veja o teste falhar.
 
 ## Fontes
 

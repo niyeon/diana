@@ -126,7 +126,8 @@ class Git:
         # nao deixa o git atualizar o index nem pegar lock
         self.env["GIT_OPTIONAL_LOCKS"] = "0"
         self.env["GIT_TERMINAL_PROMPT"] = "0"
-        self.raiz = self.run("rev-parse", "--show-toplevel").strip()
+        # caminho real: o git resolve link simbolico e nome curto do Windows; a pasta do config pode nao
+        self.raiz = os.path.realpath(self.run("rev-parse", "--show-toplevel").strip())
 
     def run(self, *args):
         cmd = ["git", "-c", "core.quotepath=false", "-C", self.pasta] + list(args)
@@ -268,14 +269,14 @@ class Vault:
                 cheio = os.path.join(raiz, nome)
                 with open(cheio, encoding="utf-8", errors="replace") as f:
                     texto = f.read()
-                rel = os.path.relpath(cheio, self.git.raiz).replace("\\", "/")
+                rel = os.path.relpath(os.path.realpath(cheio), self.git.raiz).replace("\\", "/")
                 nota = Nota(rel, texto)
                 if nota.id:
                     self.notas.append(nota)
                 elif nota.fm:
                     self.sem_id += 1
         self.por_id = {n.id: n for n in self.notas}
-        pasta_rel = os.path.relpath(base, self.git.raiz).replace("\\", "/")
+        pasta_rel = os.path.relpath(os.path.realpath(base), self.git.raiz).replace("\\", "/")
         self._historicos = self.git.historicos(pasta_rel, [n.caminho for n in self.notas])
         self.por_stem = {normalizar(n.stem): n for n in self.notas}
         self._indexar_commits()
