@@ -19,6 +19,7 @@ Uma pergunta a responder. Somente leitura. Nao muda codigo.
 
 ## Formato da resposta
 
+- Lido em: <hash curto>
 - Visao geral
 - Conceitos-chave
 - Como funciona

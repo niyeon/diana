@@ -1,6 +1,6 @@
 # Regras comuns do fluxo
 
-Regras que valem para os estagios que rodam sem o humano: Build, Verify, Ship e Close. "Conferir a nota" vale tambem para Plan e Design. Cada regra fica so aqui. As skills citam este arquivo e acrescentam so o que e proprio do estagio. Esta pasta nao e skill: nao tem `SKILL.md` e vai junto na instalacao.
+Regras que valem para os estagios que rodam sem o humano: Build, Verify, Ship e Close. "Conferir a nota" e "Nomes e caminhos na nota" valem tambem para Plan e Design. Cada regra fica so aqui. As skills citam este arquivo e acrescentam so o que e proprio do estagio. Esta pasta nao e skill: nao tem `SKILL.md` e vai junto na instalacao.
 
 ## Quando parar
 
@@ -128,6 +128,13 @@ python <pasta das skills>/task-comum/conferir_nota.py <nota> --so <estagio>
 3. Script com erro ou sem Python 3: acrescente `conferir_nota indisponivel (<motivo>)` aos skips da linha do estagio e siga.
 
 Na parada, nao rode: o estagio nao escreveu a propria linha.
+
+## Nomes e caminhos na nota
+
+Caminho de arquivo do repositorio e `arquivo:linha` envelhecem quando o codigo muda. A nota tem dois tipos de texto:
+
+- **O que diz o que fazer e como** (Objetivo, Entendimento, Definicao de pronto, Contrato, Decisoes, Design, resumo do diff, Resultado): cite cada peca pelo nome real (componente, service, rota, model, colecao, modulo). Quem le acha a peca por busca no codigo. Sem caminho nem `arquivo:linha`. Excecao: o comando de reproducao do fix.
+- **O que registra o que foi visto ou feito** (evidencias e resposta da investigacao, Execucao, Verificacao, Entrega): caminho e `arquivo:linha` valem. Secao que ainda nao registra o commit diz uma vez em que codigo leu: `Lido em: <hash curto>` (sem PR: `mudancas fora de commit`). Task em dois repositorios: `<repositorio>/arquivo:linha`.
 
 ## Sem subagente
 
