@@ -21,6 +21,7 @@ Demanda -> 1 Receber -> 2 Classificar -> 3 Investigar -> 4 Explicar -> 5 Entrevi
 - **Nao escreva codigo de producao.** Codigo de investigacao (reproducao de bug, script de medicao) e permitido. Ele fica em pasta descartavel e nao entra no commit, exceto quando o Design decidir reaproveitar.
 - **Nenhum passo some em silencio.** Passo que nao se aplica fica na lista como `skip: <motivo>`.
 - **Um lugar por fato.** Cada regra ou valor que muda comportamento visivel (limite, unidade, formato, mensagem, quem pode o que) fica por extenso **so no Contrato**. O resto da nota cita o item (`ver C3`). Dois lugares com o mesmo fato acabam com valores diferentes.
+- **Nomes, nao caminhos.** A nota cita cada peca pelo nome real (componente, service, rota, model, colecao) e quem le a nota acha a peca por busca no codigo. Caminho de arquivo e `arquivo:linha` envelhecem e ficam fora da nota. Excecao: o comando de reproducao do fix.
 
 ## Skills e contexto de apoio
 
