@@ -37,7 +37,7 @@ Nota (plan concluido) -> 1 Ler -> 2 Prototipar -> 3 Nomear -> 4 Dar forma -> 5 P
 
 Pare e explique o motivo se:
 
-- a nota nao tem `estagio: plan` concluido ou o teach-back nao foi confirmado -> `/task-plan`;
+- a nota nao tem `estagio: plan` concluido ou o entendimento nao foi confirmado -> `/task-plan`;
 - `tamanho` e `epico` ou `mapa` -> o Design e feito em cada nota-filha com `tamanho: task`;
 - `tipo: investigacao` -> nao ha Design;
 - alguma nota de `depende-de` nao esta `concluida` -> avise e pergunte se continua.

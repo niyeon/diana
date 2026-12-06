@@ -14,7 +14,7 @@ Uma pergunta a responder. Somente leitura. Nao muda codigo.
 - Passo 3: investigue com subagentes. Para "por que e assim", use o historico.
 - Passo 4: a explicacao e a propria entrega.
 - Passo 5: entreviste so para delimitar a pergunta (escopo, profundidade, para que serve a resposta).
-- Passo 6: `skip: investigacao, o teach-back e a explicacao do passo 4`. Se o usuario quiser, faca o teach-back.
+- Passo 6: `skip: investigacao, a explicacao do passo 4 e a entrega`.
 - Passo 7: salve a resposta na nota de task com o formato abaixo. Status: `concluida`.
 
 ## Formato da resposta

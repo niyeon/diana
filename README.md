@@ -77,7 +77,7 @@ flowchart LR
 |                    | Plan                    | Design          | Build           | Verify                | Ship      | Close            |
 | ------------------ | ----------------------- | --------------- | --------------- | --------------------- | --------- | ---------------- |
 | **Pergunta**       | O que construir?        | Como construir? | Construir       | Está certo?           | Entregar  | Registrar        |
-| **Humano**         | entrevista + teach-back | aprovação única | —               | —                     | —         | —                |
+| **Humano**         | entrevista + confirmação | aprovação única | —               | —                     | —         | —                |
 | **Saída**          | spec                    | design aprovado | código + testes | achados classificados | PR aberto | docs atualizadas |
 | **Portão antes do PR?** | —                  | —               | confere o próprio trabalho | **sim** (único) | corrige o CI | —        |
 
@@ -87,7 +87,7 @@ flowchart LR
 
 ### 1. Plan — `task-plan`
 
-Entrar em acordo sobre **o que** construir antes de qualquer código. O agente investiga os fatos (como o código funciona hoje e por que ficou assim), explica o terreno, entrevista em rodadas (perguntas numeradas, cada uma com resposta recomendada) e confirma o entendimento com um **teach-back**: o humano precisa conseguir explicar a task sem IA. A saída é a spec com a **definição de pronto** no formato "quando…, então…".
+Entrar em acordo sobre **o que** construir antes de qualquer código. O agente investiga os fatos (como o código funciona hoje e por que ficou assim), explica o terreno, entrevista em rodadas (perguntas numeradas, cada uma com resposta recomendada) e confirma o entendimento com um **resumo de 1 minuto**. A saída é a spec com a **definição de pronto** no formato "quando…, então…".
 
 ### 2. Design — `task-design`
 
@@ -277,7 +277,7 @@ Confirme na documentação do Claude Code da sua versão o local exato das skill
 ## Uso
 
 ```text
-/task-plan <descreva a demanda>     # entrevista, teach-back, spec
+/task-plan <descreva a demanda>     # entrevista, confirmação, spec
 /task-design <nota>                 # protótipo se precisar, forma, testes, etapas, aprovação
                                     # do Build ao Ship, o orquestrador chama cada estágio:
 claude -p "/task-build <nota>"      # sessão nova; termina com RESULTADO
