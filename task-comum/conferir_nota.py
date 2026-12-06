@@ -8,7 +8,7 @@ Sem --estagio, vale o estagio da nota: `close` quando `status: concluida` (excet
 e mapa, que terminam no Plan), senao o campo `estagio`.
 Confere o estagio pedido e os anteriores que tem linha no Registro de etapas.
 Com --so, confere so o que o estagio escreve (secao, linha do Registro, skips dela; no frontmatter,
-status e estagio, exceto no Plan, que escreve o frontmatter inteiro). E o modo das skills.
+so os campos que o estagio escreve; o Plan escreve o frontmatter inteiro). E o modo das skills.
 
 Saida: uma linha por problema e a linha final `conferir_nota: ok` ou `conferir_nota: <N> problemas`.
 Codigo de saida: 0 sem problema, 1 com problema, 2 erro de uso. Nenhum texto da nota vai para a
@@ -96,13 +96,24 @@ def itens_de_atencao(texto):
     return itens
 
 
+# Campos do frontmatter que cada estagio depois do Plan escreve (o Plan escreve todos).
+CAMPOS_DO_ESTAGIO = {
+    "design": ("estagio",),
+    "build": ("estagio",),
+    "verify": ("estagio",),
+    "ship": ("status", "estagio"),
+    "close": ("status",),  # concluida_em: conferir_close, que vale tambem na nota inteira
+}
+
+
 def conferir_frontmatter(fm, so=None):
-    """Com `so` depois do Plan, so o que todo estagio escreve: status e estagio."""
+    """Com `so` depois do Plan, so os campos que esse estagio escreve (CAMPOS_DO_ESTAGIO)."""
     problemas = []
     if so not in (None, "plan"):
-        if fm.get("status") not in STATUS:
+        campos = CAMPOS_DO_ESTAGIO[so]
+        if "status" in campos and fm.get("status") not in STATUS:
             problemas.append("frontmatter: status fora da lista")
-        if fm.get("estagio") not in ESTAGIOS_NOVOS:
+        if "estagio" in campos and fm.get("estagio") not in ESTAGIOS_NOVOS:
             problemas.append("frontmatter: estagio fora da lista")
         return problemas
     if not fm.get("id"):
@@ -163,9 +174,12 @@ def conferir_ship(texto, fm):
 
 
 def conferir_close(texto, fm):
+    problemas = []
     if fm.get("status") != "concluida":
-        return ["close: status nao e concluida"]
-    return []
+        problemas.append("close: status nao e concluida")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(fm.get("concluida_em") or "")):
+        problemas.append("close: concluida_em ausente ou fora do formato AAAA-MM-DD")
+    return problemas
 
 
 CONFERENCIAS = {
