@@ -212,6 +212,31 @@ class ConferirNotaTest(unittest.TestCase):
         texto = nota(ate="build", registro=[LINHAS_REGISTRO[e] for e in ("plan", "design")] + [build])
         self.assertEqual(conferir_nota.conferir(texto, so="build"), ["registro: 1 skip(s) sem motivo"])
 
+    def test_so_o_estagio_confere_so_os_campos_do_frontmatter_que_ele_escreve(self):
+        texto = nota(ate="build").replace("status: ativa", "status: andando")
+        self.assertEqual(conferir_nota.conferir(texto, so="build"), [])
+        self.assertEqual(conferir_nota.conferir(texto, so="design"), [])
+        self.assertIn("frontmatter: status fora da lista", conferir_nota.conferir(nota(ate="ship").replace(
+            "status: em-revisao", "status: andando"), so="ship"))
+
+    def test_close_confere_status_e_concluida_em_e_nao_o_estagio(self):
+        fechada = nota(ate="close").replace("atualizado:", "concluida_em: 2026-12-06\natualizado:")
+        self.assertEqual(conferir_nota.conferir(fechada.replace("estagio: ship", "estagio: x"), so="close"), [])
+        self.assertEqual(conferir_nota.conferir(nota(ate="close"), so="close"),
+                         ["frontmatter: concluida_em ausente ou fora do formato AAAA-MM-DD"])
+
+    def test_so_design_aponta_frase_sem_linha_como_problema_do_design(self):
+        texto = nota(ate="design").replace("| erro esperado | quando C, entao D | integracao |\n", "")
+        problemas = conferir_nota.conferir(texto, so="design")
+        self.assertTrue(problemas)
+        self.assertTrue(all(p.startswith("design:") for p in problemas))
+
+    def test_estagio_e_so_juntos_e_erro_de_uso(self):
+        with redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as saida:
+                conferir_nota.main(["nota.md", "--estagio", "plan", "--so", "plan"])
+        self.assertEqual(saida.exception.code, 2)
+
     def test_so_plan_confere_o_frontmatter_inteiro(self):
         texto = nota(ate="plan").replace("tipo: feature", "tipo: melhoria")
         self.assertIn("frontmatter: tipo fora da lista", conferir_nota.conferir(texto, so="plan"))

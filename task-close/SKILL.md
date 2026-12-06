@@ -68,7 +68,7 @@ Para cada task, consulte cada PR da nota (`gh pr view <url> --json state,mergedA
   2. Devolva a nota a pasta de antes e ao estado de antes (`em-revisao`, `estagio: ship`).
   3. Marque `status: bloqueada` e registre a linha `Parada` na secao `## Resultado`.
   4. Nao sincronize essas notas.
-- Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
+- Task fechada: confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
 - Sincronize o vault (commit `<ID>: concluida`).
 
 ## Relatorio

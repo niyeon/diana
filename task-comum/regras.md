@@ -122,7 +122,8 @@ python <pasta das skills>/task-comum/conferir_nota.py <nota> --so <estagio>
 1. `conferir_nota: ok`: siga.
 2. Com problemas: corrija e rode de novo. Problema que continua depois de duas correcoes (nao e parada):
    - Plan e Design: mostre ao usuario e resolvam juntos;
-   - Build e Verify: vai para os candidatos a Atencao, com os problemas;
+   - Build: vai para os candidatos a Atencao, com os problemas;
+   - Verify: vira item da Atencao, dentro do limite de 5 (o excedente vai para a nota);
    - Ship e Close: vai para o relatorio final do estagio.
 3. Script com erro ou sem Python 3: acrescente `conferir_nota indisponivel (<motivo>)` aos skips da linha do estagio e siga.
 
