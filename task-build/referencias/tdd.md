@@ -12,14 +12,15 @@ Para **cada teste** do plano de testes da etapa, nesta ordem:
 
 Ao fim da etapa: testes da etapa e dos modulos tocados verdes + type check (se houver) -> commit local. A suite completa roda uma vez, no passo 5 do SKILL.md. Excecao: no fix, o teste de reproducao tem commit proprio antes da correcao, vermelho ou marcado como falha esperada (ver "Por tipo" no SKILL.md).
 
-Se o teste ja passa no passo 2 (ex.: teste de nao regressao do comportamento vizinho), registre "verde de inicio: protege comportamento existente" e siga.
+**Teste que nasce verde** (ja passa no passo 2, como o de nao regressao) ainda nao provou nada. Prove o vermelho por **mutacao temporaria**: quebre no codigo de producao o comportamento que o teste protege (valor errado, efeito pulado), veja o teste falhar pelo motivo certo, desfaca e confira com `git diff` que o codigo voltou. No relatorio: `mutacao: <o que mudou> | vermelho: <trecho>`.
 
 ## O que um bom teste e
 
 - Passa pela **interface publica** (o mesmo seam que o chamador usa), nunca por funcao privada ou detalhe interno.
 - Quebra quando o comportamento quebra. Continua passando quando so o interno muda.
 - Le como uma especificacao: o nome diz qual capacidade existe ("gera alerta quando a leitura e igual ao limite").
-- Uma ideia por teste.
+- Uma ideia por teste, com **uma assercao por verbo do `entao`**: em "registra o erro e segue com os outros", o registro do erro tambem e conferido.
+- Etapa que **troca ou remove uma validacao**: liste os casos que a antiga barrava (vazio, so espacos, nulo, formato) e mostre o teste que cobre cada um na nova.
 
 ## Anti-padroes (proibidos)
 
