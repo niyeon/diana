@@ -114,7 +114,7 @@ Mapeie as decisoes como uma arvore: cada decisao abre as decisoes que dependem d
 
     Categoria que nao se aplica: `nao se aplica - <motivo>`. Cada frase vira um teste com o mesmo titulo.
   - **Contrato (`C1`, `C2`...):** o que outra parte do sistema, o banco ou o usuario enxerga e fica **fixo**: rota e metodo, formato de entrada e resposta, codigo de status e de erro, campo gravado, permissao por perfil, log ou auditoria gerado, texto de tela que importa. Nao repete as frases. Ate 5 sub-regras por item; mais que isso, quebre em outro item. **Tudo o que nao esta no Contrato e sugestao:** o Design e o Build podem mudar sem perguntar. Mudar o Contrato e mudar o QUE. Item que tira, renomeia ou muda o formato de um campo so fecha com os consumidores listados (passo 3); o efeito sobre cada um vira pergunta nesta rodada.
-- Se uma pergunta precisa de um fato, mande um subagente buscar e continue com as outras perguntas. So as perguntas que dependem desse fato esperam.
+- Se uma pergunta precisa de um fato, mande um subagente buscar. A rodada sai depois que todos os subagentes em andamento voltarem, inclusive as perguntas que parecem nao depender do fato.
 - **Termos do dominio:** se o usuario usar termo vago ou em conflito com o glossario, aponte na hora e proponha o termo canonico. Se o codigo contradiz o que o usuario disse, mostre a contradicao.
 - **Decisao que e de outra pessoa** (gestor, cliente, outro time): nao decida na sessao. Gere um questionario com `templates/questionario.md`, salve na nota, marque `status: aguardando` e pare. A task continua quando a resposta chegar.
 - **Fim da entrevista:** a fronteira esta vazia. Nenhuma decisao ficou presumida em silencio.
