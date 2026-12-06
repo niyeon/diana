@@ -72,6 +72,30 @@ def frases_dod(texto):
             if FRASE_RE.match(l) and not frase_do_modelo(l) and "nao se aplica" not in normalizar(l)]
 
 
+def chave_da_frase(texto):
+    """Frase comparavel: sem caixa de marcar, anotacao `*(...)*`, referencia `(Cn)`/`(ver Cn)`, crase,
+    pontuacao, acento e maiusculas. O titulo do teste e a propria frase (template do Design)."""
+    s = normalizar(texto)
+    s = re.sub(r"^\s*[-*]\s*\[[ x]\]\s*", "", s)
+    s = re.sub(r"\*\([^)]*\)\*", " ", s)
+    s = re.sub(r"\((ver )?c\d+[^)]*\)", " ", s)
+    s = re.sub(r"[^\w\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def coluna_frase(corpo):
+    """Chaves da coluna "Frase" do Plano de testes, ou None se a tabela nao tem essa coluna."""
+    linhas = [l for l in (corpo or "").splitlines() if l.strip().startswith("|")]
+    if not linhas:
+        return set()
+    cabecalho = [normalizar(c).strip() for c in linhas[0].strip().strip("|").split("|")]
+    idx = next((i for i, c in enumerate(cabecalho) if c.startswith("frase")), None)
+    if idx is None:
+        return None
+    celulas = (l.strip().strip("|").split("|") for l in linhas_de_tabela(corpo))
+    return {chave_da_frase(c[idx]) for c in celulas if len(c) > idx}
+
+
 def linhas_de_tabela(corpo):
     linhas = [l for l in (corpo or "").splitlines() if l.strip().startswith("|")]
     return [l for l in linhas[1:] if not re.fullmatch(r"[\s|:-]+", l)]
@@ -141,10 +165,14 @@ def conferir_design(texto, fm):
     elif len(etapas) > MAX_ETAPAS:
         problemas.append("design: %d etapas (maximo %d)" % (len(etapas), MAX_ETAPAS))
     if tem_spec(fm):
-        testes = linhas_de_tabela(subsecao(texto, "Design", "Plano de testes"))
-        frases = frases_dod(texto)
-        if len(testes) < len(frases):
-            problemas.append("design: Plano de testes com %d linhas para %d frases" % (len(testes), len(frases)))
+        coluna = coluna_frase(subsecao(texto, "Design", "Plano de testes"))
+        if coluna is None:
+            problemas.append("design: Plano de testes sem a coluna Frase")
+        else:
+            sem_linha = [f for f in frases_dod(texto) if chave_da_frase(f) not in coluna]
+            if sem_linha:
+                problemas.append("design: %d frase(s) da Definicao de pronto sem linha com a mesma frase no "
+                                 "Plano de testes" % len(sem_linha))
     return problemas
 
 

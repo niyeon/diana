@@ -322,7 +322,7 @@ As regras de leitura da nota ficam em `task-comum/nota.py`, que o `metricas.py` 
 
 ### Conferir uma nota
 
-`task-comum/conferir_nota.py` confere uma nota só, até o estágio dela, com as mesmas regras de leitura do `metricas.py`: frontmatter, as 5 categorias da Definição de pronto, Contrato com `C1`, Prova com dado real, seção de cada estágio, linha do Registro em formato válido, skips com motivo, no máximo 7 etapas, uma linha do Plano de testes por frase, no máximo 5 itens de Atenção e PR registrado no Ship. Confere o estágio atual e os anteriores que têm linha no Registro: a mãe de épico vai do Plan ao Close, e investigação, decisão e mapa terminam no Plan.
+`task-comum/conferir_nota.py` confere uma nota só, até o estágio dela, com as mesmas regras de leitura do `metricas.py`: frontmatter, as 5 categorias da Definição de pronto, Contrato com `C1`, Prova com dado real, seção de cada estágio, linha do Registro em formato válido, skips com motivo, no máximo 7 etapas, cada frase com uma linha de mesma frase no Plano de testes, no máximo 5 itens de Atenção e PR registrado no Ship. Confere o estágio atual e os anteriores que têm linha no Registro: a mãe de épico vai do Plan ao Close, e investigação, decisão e mapa terminam no Plan.
 
 ```text
 python task-comum/conferir_nota.py <nota.md> [--estagio <estagio> | --so <estagio>]
