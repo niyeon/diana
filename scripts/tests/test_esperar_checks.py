@@ -21,9 +21,14 @@ GH_FALSO = r'''
 import json, sys
 roteiro = sys.argv[1]
 dados = json.load(open(roteiro, encoding="utf-8"))
-chamadas = dados["chamadas"]
-resposta = dados["respostas"][min(chamadas, len(dados["respostas"]) - 1)]
-dados["chamadas"] = chamadas + 1
+if sys.argv[3] == "view":
+    n = dados["chamadas_view"]
+    resposta = {"codigo": 0, "stdout": dados["heads"][min(n, len(dados["heads"]) - 1)] + "\n"}
+    dados["chamadas_view"] = n + 1
+else:
+    chamadas = dados["chamadas"]
+    resposta = dados["respostas"][min(chamadas, len(dados["respostas"]) - 1)]
+    dados["chamadas"] = chamadas + 1
 dados["args"].append(sys.argv[2:])
 json.dump(dados, open(roteiro, "w", encoding="utf-8"))
 sys.stdout.write(resposta.get("stdout", ""))
@@ -48,14 +53,15 @@ class EsperarChecksTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.pasta, ignore_errors=True)
 
-    def rodar(self, respostas, maximo=600, intervalo=15):
+    def rodar(self, respostas, maximo=600, intervalo=15, heads=("novo",), sha=None):
         with open(self.roteiro, "w", encoding="utf-8") as f:
-            json.dump({"chamadas": 0, "args": [], "respostas": respostas}, f)
+            json.dump({"chamadas": 0, "chamadas_view": 0, "args": [], "respostas": respostas,
+                       "heads": list(heads)}, f)
         relogio = {"agora": 0.0}
         saida = io.StringIO()
         with redirect_stdout(saida):
             codigo = esperar_checks.esperar(
-                "12", maximo=maximo, intervalo=intervalo,
+                "12", maximo=maximo, intervalo=intervalo, sha=sha,
                 gh=[sys.executable, "-I", self.gh, self.roteiro],
                 agora=lambda: relogio["agora"],
                 dormir=lambda s: relogio.__setitem__("agora", relogio["agora"] + s))
@@ -80,6 +86,16 @@ class EsperarChecksTest(unittest.TestCase):
         self.assertEqual(tempo, 600)
         self.assertEqual(chamadas, 41)
         self.assertIn("esperar_checks: nenhum check em 600 s", saida)
+
+    def test_com_sha_checks_do_commit_anterior_nao_contam(self):
+        codigo, saida, _, tempo, _ = self.rodar([VERDE], heads=("antigo", "antigo", "novo"), sha="novo")
+        self.assertEqual((codigo, tempo), (0, 30))
+        self.assertIn("esperar_checks: 1 checks registrados", saida)
+
+    def test_com_sha_pr_que_nao_chega_ao_commit_novo_esgota_o_prazo(self):
+        codigo, saida, _, _, _ = self.rodar([VERDE], maximo=60, heads=("antigo",), sha="novo")
+        self.assertEqual(codigo, 3)
+        self.assertIn("esperar_checks: nenhum check em 60 s", saida)
 
     def test_erro_do_gh_para_na_hora_com_a_mensagem(self):
         codigo, saida, chamadas, _, _ = self.rodar([SEM_LOGIN])
