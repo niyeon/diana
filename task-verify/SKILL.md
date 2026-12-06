@@ -115,7 +115,7 @@ Formato: problema, onde aparece, proposta, beneficio, esforco estimado (P/M/G).
 
 ## 6. Registrar e seguir
 
-1. Preencha a secao `## Verificacao` da nota com `templates/verificacao.md`.
+1. Preencha a secao `## Verificacao` da nota com `templates/verificacao.md` (caminhos: "Nomes e caminhos na nota" de `../task-comum/regras.md`).
 2. Se o codigo divergiu do Entendimento ou do Design, atualize o **Entendimento** para refletir o que foi construido.
 3. Escreva o **resumo do diff para o PR** (ate ~100 palavras, sem `arquivo:linha`): o que mudou (comportamento), onde mexeu (por area), o que divergiu do plano e por que, ou "nada divergiu".
 4. Frontmatter: `estagio: verify`, `atualizado`. Escreva a linha `verify` no "Registro de etapas", no formato do template da spec. `candidatos` e o total depois da deduplicacao; `refutados` sai desse total.

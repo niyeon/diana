@@ -19,6 +19,8 @@ Uma pergunta a responder. Somente leitura. Nao muda codigo.
 
 ## Formato da resposta
 
+Comece com `Lido em: <hash curto da base lida>`. Depois:
+
 - Visao geral
 - Conceitos-chave
 - Como funciona

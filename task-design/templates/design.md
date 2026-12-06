@@ -7,9 +7,9 @@
 | | A / B / C | | `prototype/<ID>` |
 
 ### Nomes
-| Termo (glossario) | Nome no codigo | Onde |
-|---|---|---|
-| | | |
+| Termo (glossario) | Nome no codigo |
+|---|---|
+| | |
 
 ### Forma
 **Escolhida:** <modulos, tipos, assinaturas, onde ficam os seams; trecho curto se ajudar>
@@ -24,7 +24,7 @@
 
 ### Etapas
 <!-- reaprovacao depois de parada "o que": marque cada etapa que mudou, ex.: "- [alterada em AAAA-MM-DD] 2. ..." -->
-1. <o que muda> - <onde> - fica verde: `<teste>`
+1. <o que muda> - <modulo> - fica verde: `<teste>`
 2. ...
 
 ### Desvios

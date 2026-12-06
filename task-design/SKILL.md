@@ -72,6 +72,7 @@ Prototipo existe para responder **uma pergunta**. Sem pergunta, `skip: sem pergu
 - Siga a convencao de nomes que o projeto ja usa.
 - Termo novo do dominio que nao esta no glossario: proponha a definicao, confirme com o usuario e atualize o glossario.
 - Um conceito, um nome. Nao use dois nomes para a mesma coisa.
+- Na nota: "Nomes e caminhos na nota" de `../task-comum/regras.md`.
 
 ## 4. Dar forma
 
@@ -112,7 +113,7 @@ Leia `referencias/vocabulario.md`.
   1. remocao de codigo morto e refatoracao previa ("torne a mudanca facil, depois faca a mudanca facil"). No fix: a refatoracao previa (se houver, com os testes verdes), depois o teste de reproducao (vermelho de proposito), depois a correcao. Na refatoracao, a etapa 1 e a trava (tabela do passo 5);
   2. a parte de maior risco ou incerteza;
   3. o resto.
-- Cada etapa diz: **o que muda**, **onde** (modulos), **qual teste fica verde** ao fim dela.
+- Cada etapa diz: **o que muda**, **onde** (modulo, pelo nome), **qual teste fica verde** ao fim dela.
 - **Changelog:** se o tipo da mudanca entra no changelog do projeto (contexto do projeto), a ultima etapa e o item, sem teste: uma linha para o usuario final, no formato do projeto, commit `docs(changelog): <assunto>`. A etapa diz: conferencia no Verify.
 - Cada etapa termina com os testes da etapa e dos modulos tocados verdes (excecao: o commit do teste de reproducao no fix, ver "Por tipo" do /task-build). Teste, lint e build nao sao etapas separadas: fazem parte de cada etapa.
 - Etapa bem escrita e uma instrucao clara para o subagente do Build.

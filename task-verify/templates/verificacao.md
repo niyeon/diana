@@ -1,5 +1,6 @@
 ## Verificacao
 
+**Lido em:** <hash curto do HEAD no passo 1 | mudancas fora de commit>
 **Modo:** <leve | completo> - <motivo>
 **Rodadas de correcao por subagente:** <n>
 **Testes:** `<comando>` -> <resultado>   **Lint:** <resultado nos arquivos/linhas do diff>
