@@ -170,7 +170,8 @@ class ConferirNotaTest(unittest.TestCase):
         self.assertEqual(conferir_nota.conferir(texto), [])
 
     def test_frase_com_reticencias_no_texto_nao_e_frase_do_modelo(self):
-        texto = nota(ate="design").replace("Quando A, entao B", "Quando A, entao o titulo e `chore: ...`")
+        texto = (nota(ate="design").replace("Quando A, entao B", "Quando A, entao o titulo e `chore: ...`")
+                 .replace("| quando A, entao B |", "| quando A, entao o titulo e `chore: ...` |"))
         self.assertEqual(conferir_nota.conferir(texto), [])
 
     def test_frase_do_modelo_nao_preenchida_nao_conta(self):
@@ -269,9 +270,39 @@ class ConferirNotaTest(unittest.TestCase):
         texto = nota(ate="design").replace("2. etapa 2", "- [alterada em 2026-12-03] 2. etapa 2")
         self.assertEqual(conferir_nota.conferir(texto), [])
 
-    def test_plano_de_testes_com_menos_linhas_que_frases(self):
+    SEM_LINHA = "design: 1 frase(s) da Definicao de pronto sem linha com a mesma frase no Plano de testes"
+
+    def test_frase_sem_linha_no_plano_de_testes(self):
         texto = nota(ate="design").replace("| erro esperado | quando C, entao D | integracao |\n", "")
-        self.assertIn("design: Plano de testes com 1 linhas para 2 frases", conferir_nota.conferir(texto))
+        self.assertIn(self.SEM_LINHA, conferir_nota.conferir(texto))
+
+    def test_linha_a_mais_nao_cobre_frase_que_falta(self):
+        texto = nota(ate="design").replace("| erro esperado | quando C, entao D |",
+                                           "| erro esperado | nao vira teste - depende de producao |")
+        texto = texto.replace("| feliz | quando A, entao B | integracao |",
+                              "| feliz | quando A, entao B | integracao |\n| contrato | log gravado (C1) | unidade |")
+        self.assertIn(self.SEM_LINHA, conferir_nota.conferir(texto))
+
+    def test_frase_resumida_na_tabela_e_apontada(self):
+        texto = nota(ate="design").replace("| quando C, entao D |", "| erro: D |")
+        self.assertIn(self.SEM_LINHA, conferir_nota.conferir(texto))
+
+    def test_anotacao_referencia_ao_contrato_e_crase_nao_impedem_o_casamento(self):
+        texto = (nota(ate="design")
+                 .replace("- [ ] Quando C, entao D", "- [x] Quando `C`, entao D. *(alterada no Design em 2026-12-02)*")
+                 .replace("| quando C, entao D |", "| Quando C, entao D (ver C1) |"))
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_parenteses_da_frase_nao_precisam_ir_para_a_tabela(self):
+        for anotacao in ("(alterado em 2026-12-03 no Design, aprovado por Fulano)", "(nao regressao, ver C1)",
+                         "(roteiro assistido)"):
+            with self.subTest(anotacao=anotacao):
+                texto = nota(ate="design").replace("- [ ] Quando C, entao D", "- [ ] Quando C, entao D " + anotacao)
+                self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_plano_de_testes_sem_a_coluna_frase(self):
+        texto = nota(ate="design").replace("| Categoria | Frase | Nivel |", "| Categoria | Teste | Nivel |")
+        self.assertIn("design: Plano de testes sem a coluna Frase", conferir_nota.conferir(texto))
 
     def test_mais_de_cinco_itens_de_atencao(self):
         self.assertIn("verify: 6 itens de Atencao (maximo 5 no PR; o excedente vai para a nota)",
