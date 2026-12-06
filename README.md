@@ -122,7 +122,7 @@ Depois do merge, atualiza a documentação de arquitetura para descrever **como 
 | `task-ship`   | Ship    | orquestrador, após o Verify | `referencias/commits.md`, `templates/` (PR, lições)                                                                   |
 | `task-close`  | Close   | orquestrador após o merge, ou rotina agendada (`/task-close [nota]`) | —                                                                                                                     |
 
-A pasta `task-comum/` não é skill: guarda as regras comuns (`task-comum/regras.md`).
+A pasta `task-comum/` não é skill: guarda as regras comuns (`task-comum/regras.md`) e o conferidor da nota (`task-comum/conferir_nota.py`), que todo estágio roda antes de sincronizar o vault.
 
 Todas usam `disable-model-invocation: true`: só rodam quando chamadas de fora (pelo humano ou por um orquestrador), nunca por iniciativa do modelo. Por isso **uma skill não chama a seguinte**: o Claude Code recusa a chamada de uma skill com essa opção pela ferramenta Skill (testado em 23/11/2026, Claude Code 2.1.330). Cada estágio autônomo termina com uma linha de resultado para o orquestrador (ver [Contrato do orquestrador](#contrato-do-orquestrador)).
 
@@ -255,7 +255,7 @@ Checklist do contexto que as skills leem (memória do agente ou `CLAUDE.md`):
 
 ## Instalação
 
-As skills se referenciam entre si (por exemplo, o Build usa o padrão de commit do Ship), então **instale as seis juntas, com a pasta `task-comum`**. Essa pasta não é skill (não tem `SKILL.md`): guarda as regras comuns (`task-comum/regras.md`), que as skills citam por caminho relativo. O `task-*` dos comandos abaixo já a inclui.
+As skills se referenciam entre si (por exemplo, o Build usa o padrão de commit do Ship), então **instale as seis juntas, com a pasta `task-comum`**. Essa pasta não é skill (não tem `SKILL.md`): guarda as regras comuns (`task-comum/regras.md`), que as skills citam por caminho relativo, e o conferidor da nota (`conferir_nota.py` e `nota.py`), que pede Python 3. O `task-*` dos comandos abaixo já a inclui.
 
 **Para todos os seus projetos** (pessoal):
 
@@ -318,15 +318,23 @@ A saída tem só IDs e números, nunca texto da nota. Com N < 10, não há perce
 
 **Os indicadores servem para achar onde olhar, não são meta.** Número fora do padrão é convite para ler a nota, não nota de desempenho.
 
+As regras de leitura da nota ficam em `task-comum/nota.py`, que o `metricas.py` e o `conferir_nota.py` usam. Mudou a regra, ela muda nos dois.
+
 ### Conferir uma nota
 
-`scripts/conferir_nota.py` confere uma nota só, até o estágio dela, com as mesmas regras de leitura do `metricas.py`: frontmatter, as 5 categorias da Definição de pronto, Contrato com `C1`, Prova com dado real, seção de cada estágio, linha do Registro em formato válido, skips com motivo, no máximo 7 etapas, uma linha do Plano de testes por frase, no máximo 5 itens de Atenção e PR registrado no Ship.
+`task-comum/conferir_nota.py` confere uma nota só, até o estágio dela, com as mesmas regras de leitura do `metricas.py`: frontmatter, as 5 categorias da Definição de pronto, Contrato com `C1`, Prova com dado real, seção de cada estágio, linha do Registro em formato válido, skips com motivo, no máximo 7 etapas, uma linha do Plano de testes por frase, no máximo 5 itens de Atenção e PR registrado no Ship. Confere o estágio atual e os anteriores que têm linha no Registro: a mãe de épico vai do Plan ao Close, e investigação, decisão e mapa terminam no Plan.
 
 ```text
-python scripts/conferir_nota.py <nota.md> [--estagio plan|design|build|verify|ship|close]
+python task-comum/conferir_nota.py <nota.md> [--estagio plan|design|build|verify|ship|close]
 ```
 
-Sai com 0 sem problema e 1 com problema, uma linha por problema. A saída tem só o nome de cada conferência, nunca texto da nota.
+Sai com 0 sem problema e 1 com problema, uma linha por problema. A saída tem só o nome de cada conferência, nunca texto da nota. Cada estágio roda o conferidor ao concluir ("Conferir a nota" em `task-comum/regras.md`).
+
+---
+
+## Contribuir
+
+Antes de acrescentar texto a uma skill, leia o [CONTRIBUTING.md](CONTRIBUTING.md): erro mecânico vira checagem, não instrução.
 
 ---
 

@@ -1,6 +1,6 @@
 # Regras comuns do fluxo
 
-Regras que valem para os estagios que rodam sem o humano: Build, Verify, Ship e Close. Cada regra fica so aqui. As skills citam este arquivo e acrescentam so o que e proprio do estagio. Esta pasta nao e skill: nao tem `SKILL.md` e vai junto na instalacao.
+Regras que valem para os estagios que rodam sem o humano: Build, Verify, Ship e Close. "Conferir a nota" vale tambem para Plan e Design. Cada regra fica so aqui. As skills citam este arquivo e acrescentam so o que e proprio do estagio. Esta pasta nao e skill: nao tem `SKILL.md` e vai junto na instalacao.
 
 ## Quando parar
 
@@ -108,6 +108,22 @@ Problema de **como** (bloqueante do Verify, vermelho depois de integrar a base, 
 5. Confira de novo so o que motivou a correcao.
 
 Cada correcao conta uma tentativa na tabela de limites.
+
+## Conferir a nota
+
+O formato da nota e conferido por script, nao por lista de conferencia. Todo estagio que conclui, Plan e Design inclusive, roda depois de escrever a propria linha no "Registro de etapas" e antes de sincronizar o vault:
+
+```bash
+python <pasta das skills>/task-comum/conferir_nota.py <nota>
+```
+
+`python` e o comando de Python 3 do sistema (no Windows, pode ser `py`).
+
+1. `conferir_nota: ok`: siga.
+2. Com problemas: corrija a nota e rode de novo. Problema que continua depois de duas correcoes: registre na secao do estagio, numa linha `Conferencia da nota: <problemas>`, e siga. Nao e parada.
+3. Script com erro ou sem Python 3: acrescente `conferir_nota indisponivel (<motivo>)` aos skips da linha do estagio e siga.
+
+Na parada, nao rode: o estagio nao escreveu a propria linha.
 
 ## Sem subagente
 

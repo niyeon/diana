@@ -131,7 +131,8 @@ Leia `referencias/vocabulario.md`.
    Pergunte: "Aprova forma, testes e etapas?". Ajuste ate aprovar.
 
 4. Atualize o frontmatter: `estagio: design`, `atualizado`. Escreva a linha `design` no "Registro de etapas", no formato do template da spec.
-5. Sincronize o vault.
+5. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
+6. Sincronize o vault.
 
 ## Escala
 
@@ -141,10 +142,10 @@ Fix focado ou ajuste pequeno: passo 2 `skip`; passo 4 com uma forma so e o motiv
 
 - [ ] Perguntas em aberto do Plan resolvidas ou registradas como fora do escopo.
 - [ ] Forma escolhida e descartada registradas.
-- [ ] Todo criterio de pronto tem teste e comprovacao no app.
-- [ ] Etapas (<=7) com o teste que fica verde em cada uma.
+- [ ] Todo criterio de pronto tem comprovacao no app.
+- [ ] Cada etapa com o teste que fica verde nela.
 - [ ] Aprovacao do usuario.
-- [ ] Vault sincronizado.
+- [ ] Nota conferida e vault sincronizado.
 
 Esta e a **ultima aprovacao do usuario antes do PR**. Diga isso na mensagem de aprovacao do passo 7.
 

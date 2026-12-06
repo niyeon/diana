@@ -2,29 +2,34 @@
 """Confere se uma nota de task esta bem formada ate o estagio dela.
 
 Uso:
-    python scripts/conferir_nota.py <nota.md> [--estagio plan|design|build|verify|ship|close]
+    python task-comum/conferir_nota.py <nota.md> [--estagio plan|design|build|verify|ship|close]
 
-Sem --estagio, vale o estagio da nota: `close` quando `status: concluida`, senao o campo `estagio`.
-Cada estagio confere o que ele e os anteriores escrevem na nota.
+Sem --estagio, vale o estagio da nota: `close` quando `status: concluida` (exceto investigacao, decisao
+e mapa, que terminam no Plan), senao o campo `estagio`.
+Confere o estagio pedido e os anteriores que tem linha no Registro de etapas.
 
 Saida: uma linha por problema e a linha final `conferir_nota: ok` ou `conferir_nota: <N> problemas`.
 Codigo de saida: 0 sem problema, 1 com problema, 2 erro de uso. Nenhum texto da nota vai para a
 saida (LGPD): so o nome de cada conferencia.
 
-Usa as mesmas regras de leitura do scripts/metricas.py. Somente biblioteca padrao.
+Usa as regras de leitura de task-comum/nota.py, as mesmas do scripts/metricas.py. Somente biblioteca padrao.
 """
 
 import argparse
+import os
 import re
 import sys
 
-from metricas import (
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from nota import (  # noqa: E402
     CATEGORIAS_DOD,
     ESTAGIOS_NOVOS,
     SECAO_DO_ESTAGIO,
     checar_contrato,
     checar_dod,
     checar_prova,
+    frase_do_modelo,
     normalizar,
     parse_frontmatter,
     parse_registro,
@@ -43,8 +48,13 @@ FRASE_RE = re.compile(r"^\s*[-*]\s*\[[ xX]\]\s*\S")
 ETAPA_RE = re.compile(r"^\s*(?:[-*]\s*\[alterada[^\]]*\]\s*)?\d+\.\s+\S")
 
 
+def conclui_no_plan(fm):
+    """Investigacao, decisao e mapa terminam no Plan, sem Design nem Close."""
+    return fm.get("tipo") in ("investigacao", "decisao") or fm.get("tamanho") == "mapa"
+
+
 def estagio_da_nota(fm):
-    if fm.get("status") == "concluida":
+    if fm.get("status") == "concluida" and not conclui_no_plan(fm):
         return "close"
     return fm.get("estagio")
 
@@ -56,7 +66,8 @@ def tem_spec(fm):
 
 def frases_dod(texto):
     corpo = secao(texto, "Definicao de pronto") or ""
-    return [l for l in corpo.splitlines() if FRASE_RE.match(l) and "..." not in l]
+    return [l for l in corpo.splitlines()
+            if FRASE_RE.match(l) and not frase_do_modelo(l) and "nao se aplica" not in normalizar(l)]
 
 
 def linhas_de_tabela(corpo):
@@ -78,7 +89,7 @@ def itens_de_atencao(texto):
             continue
         if dentro and (ln.startswith("**") or ln.startswith("#")):
             break
-        if dentro and re.match(r"^[-*]\s+\S", ln) and not ln.startswith(("- nada", "* nada")):
+        if dentro and re.match(r"^[-*]\s+\S", linha) and not ln.startswith(("- nada", "* nada")):
             itens += 1
     return itens
 
@@ -165,7 +176,10 @@ def conferir(texto, estagio=None):
     if estagio not in ESTAGIOS:
         return problemas
     registro = parse_registro(texto)
-    for est in ESTAGIOS[: ESTAGIOS.index(estagio) + 1]:
+    # O estagio atual e os que tem linha no Registro. A mae de epico vai do Plan ao Close; a linha que
+    # falta num estagio do meio e cobrada quando ele mesmo conclui e roda esta conferencia.
+    feitos = [e for e in ESTAGIOS if e == estagio or (e in registro and ESTAGIOS.index(e) < ESTAGIOS.index(estagio))]
+    for est in feitos:
         titulo = SECAO_DO_ESTAGIO.get(est)
         if titulo and est != "design" and secao(texto, titulo) is None:
             problemas.append("%s: falta a secao %s" % (est, titulo))

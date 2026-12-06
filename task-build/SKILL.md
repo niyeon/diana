@@ -120,8 +120,9 @@ Limpeza nao e refatoracao: nao mude estrutura que o Design nao previu. Unica exc
 2. Desvios: registre na secao "Desvios" do Design, com o motivo. Entra tambem nos candidatos a "Atencao" so o desvio que deixou uma frase **sem teste automatizado** (teste impraticavel). Os demais ficam so na nota.
 3. Falha esperada: cada uma com a linha correspondente na lista de debitos (ver `referencias/tdd.md`) e nos candidatos a "Atencao".
 4. Frontmatter: `estagio: build`, `atualizado`. Escreva a linha `build` no "Registro de etapas", no formato do template da spec.
-5. Sincronize o vault.
-6. **Encerre com a linha de resultado.** A ultima linha da resposta e `RESULTADO: build concluido - <resumo em uma linha>`. Nao chame o `/task-verify`: as skills do fluxo so rodam quando chamadas de fora. O orquestrador le essa linha e o estado da nota e chama o proximo estagio.
+5. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
+6. Sincronize o vault.
+7. **Encerre com a linha de resultado.** A ultima linha da resposta e `RESULTADO: build concluido - <resumo em uma linha>`. Nao chame o `/task-verify`: as skills do fluxo so rodam quando chamadas de fora. O orquestrador le essa linha e o estado da nota e chama o proximo estagio.
 
 ## Por tipo
 
