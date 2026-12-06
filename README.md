@@ -325,10 +325,10 @@ As regras de leitura da nota ficam em `task-comum/nota.py`, que o `metricas.py` 
 `task-comum/conferir_nota.py` confere uma nota só, até o estágio dela, com as mesmas regras de leitura do `metricas.py`: frontmatter, as 5 categorias da Definição de pronto, Contrato com `C1`, Prova com dado real, seção de cada estágio, linha do Registro em formato válido, skips com motivo, no máximo 7 etapas, uma linha do Plano de testes por frase, no máximo 5 itens de Atenção e PR registrado no Ship. Confere o estágio atual e os anteriores que têm linha no Registro: a mãe de épico vai do Plan ao Close, e investigação, decisão e mapa terminam no Plan.
 
 ```text
-python task-comum/conferir_nota.py <nota.md> [--estagio plan|design|build|verify|ship|close]
+python task-comum/conferir_nota.py <nota.md> [--estagio <estagio> | --so <estagio>]
 ```
 
-Sai com 0 sem problema e 1 com problema, uma linha por problema. A saída tem só o nome de cada conferência, nunca texto da nota. Cada estágio roda o conferidor ao concluir ("Conferir a nota" em `task-comum/regras.md`).
+Sai com 0 sem problema e 1 com problema, uma linha por problema. A saída tem só o nome de cada conferência, nunca texto da nota. Cada estágio roda o conferidor ao concluir com `--so <estagio>`, que confere só o que ele escreveu: um estágio nunca recebe para corrigir o que outro escreveu ("Conferir a nota" em `task-comum/regras.md`). Sem `--so`, o script confere a nota inteira, para revisão do vault.
 
 ---
 

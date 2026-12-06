@@ -2,11 +2,13 @@
 """Confere se uma nota de task esta bem formada ate o estagio dela.
 
 Uso:
-    python task-comum/conferir_nota.py <nota.md> [--estagio plan|design|build|verify|ship|close]
+    python task-comum/conferir_nota.py <nota.md> [--estagio <estagio> | --so <estagio>]
 
 Sem --estagio, vale o estagio da nota: `close` quando `status: concluida` (exceto investigacao, decisao
 e mapa, que terminam no Plan), senao o campo `estagio`.
 Confere o estagio pedido e os anteriores que tem linha no Registro de etapas.
+Com --so, confere so o que o estagio escreve (secao, linha do Registro, skips dela; no frontmatter,
+status e estagio, exceto no Plan, que escreve o frontmatter inteiro). E o modo das skills.
 
 Saida: uma linha por problema e a linha final `conferir_nota: ok` ou `conferir_nota: <N> problemas`.
 Codigo de saida: 0 sem problema, 1 com problema, 2 erro de uso. Nenhum texto da nota vai para a
@@ -94,8 +96,15 @@ def itens_de_atencao(texto):
     return itens
 
 
-def conferir_frontmatter(fm):
+def conferir_frontmatter(fm, so=None):
+    """Com `so` depois do Plan, so o que todo estagio escreve: status e estagio."""
     problemas = []
+    if so not in (None, "plan"):
+        if fm.get("status") not in STATUS:
+            problemas.append("frontmatter: status fora da lista")
+        if fm.get("estagio") not in ESTAGIOS_NOVOS:
+            problemas.append("frontmatter: estagio fora da lista")
+        return problemas
     if not fm.get("id"):
         problemas.append("frontmatter: falta id")
     if fm.get("status") not in STATUS:
@@ -168,17 +177,26 @@ CONFERENCIAS = {
 }
 
 
-def conferir(texto, estagio=None):
-    """Lista de problemas da nota ate o estagio (padrao: o estagio da propria nota)."""
+def conferir(texto, estagio=None, so=None):
+    """Lista de problemas da nota ate o estagio (padrao: o estagio da propria nota).
+
+    Com `so`, confere so o que esse estagio escreve: a propria secao, a propria linha do Registro e os
+    skips dela. E o modo do estagio que conclui: ele nunca recebe problema de estagio anterior para
+    corrigir (mudar o Plan e mudar o QUE).
+    """
     fm = parse_frontmatter(texto)
-    problemas = conferir_frontmatter(fm)
-    estagio = estagio or estagio_da_nota(fm)
-    if estagio not in ESTAGIOS:
-        return problemas
+    problemas = conferir_frontmatter(fm, so)
     registro = parse_registro(texto)
-    # O estagio atual e os que tem linha no Registro. A mae de epico vai do Plan ao Close; a linha que
-    # falta num estagio do meio e cobrada quando ele mesmo conclui e roda esta conferencia.
-    feitos = [e for e in ESTAGIOS if e == estagio or (e in registro and ESTAGIOS.index(e) < ESTAGIOS.index(estagio))]
+    if so:
+        feitos = [so]
+        registro = {e: r for e, r in registro.items() if e == so}
+    else:
+        estagio = estagio or estagio_da_nota(fm)
+        if estagio not in ESTAGIOS:
+            return problemas
+        # O estagio atual e os que tem linha no Registro. A mae de epico vai do Plan ao Close.
+        feitos = [e for e in ESTAGIOS
+                  if e == estagio or (e in registro and ESTAGIOS.index(e) < ESTAGIOS.index(estagio))]
     for est in feitos:
         titulo = SECAO_DO_ESTAGIO.get(est)
         if titulo and est != "design" and secao(texto, titulo) is None:
@@ -199,7 +217,9 @@ def conferir(texto, estagio=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Confere se uma nota de task esta bem formada.")
     parser.add_argument("nota")
-    parser.add_argument("--estagio", choices=ESTAGIOS)
+    grupo = parser.add_mutually_exclusive_group()
+    grupo.add_argument("--estagio", choices=ESTAGIOS, help="confere ate este estagio")
+    grupo.add_argument("--so", choices=ESTAGIOS, help="confere so o que este estagio escreve")
     args = parser.parse_args(argv)
     try:
         with open(args.nota, encoding="utf-8") as f:
@@ -207,7 +227,7 @@ def main(argv=None):
     except OSError as erro:
         print("conferir_nota: nao foi possivel ler a nota (%s)" % erro.strerror, file=sys.stderr)
         return 2
-    problemas = conferir(texto, args.estagio)
+    problemas = conferir(texto, args.estagio, args.so)
     for p in problemas:
         print(p)
     print("conferir_nota: ok" if not problemas else "conferir_nota: %d problemas" % len(problemas))

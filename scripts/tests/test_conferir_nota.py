@@ -193,6 +193,40 @@ class ConferirNotaTest(unittest.TestCase):
         fatia = texto.replace("atualizado:", 'pai: "[[Task - Mae]]"\natualizado:')
         self.assertIn("registro: 1 skip(s) sem motivo", conferir_nota.conferir(fatia))
 
+    def test_so_o_estagio_ignora_problema_de_estagio_anterior(self):
+        texto = (nota(ate="build")
+                 .replace("- **Limite:** nao se aplica - sem limite", "- **Limite:**")
+                 .replace("- **C1.** Resposta igual a hoje.", "- ...")
+                 .replace("tipo: feature", "tipo: melhoria")
+                 .replace("prova nao se aplica · skips: nenhum", "prova nao se aplica · skips: desenho"))
+        self.assertEqual(conferir_nota.conferir(texto, so="build"), [])
+        self.assertTrue(conferir_nota.conferir(texto))
+
+    def test_so_o_estagio_aponta_o_que_o_proprio_estagio_escreveu(self):
+        texto = nota(ate="build", sem=("build",)).replace("estagio: build", "estagio: construcao")
+        self.assertEqual(conferir_nota.conferir(texto, so="build"),
+                         ["frontmatter: estagio fora da lista", "build: falta a secao Execucao"])
+
+    def test_so_o_estagio_confere_os_skips_da_propria_linha(self):
+        build = LINHAS_REGISTRO["build"].replace("skips: nenhum", "skips: subagente")
+        texto = nota(ate="build", registro=[LINHAS_REGISTRO[e] for e in ("plan", "design")] + [build])
+        self.assertEqual(conferir_nota.conferir(texto, so="build"), ["registro: 1 skip(s) sem motivo"])
+
+    def test_so_plan_confere_o_frontmatter_inteiro(self):
+        texto = nota(ate="plan").replace("tipo: feature", "tipo: melhoria")
+        self.assertIn("frontmatter: tipo fora da lista", conferir_nota.conferir(texto, so="plan"))
+
+    def test_linha_de_comando_com_so(self):
+        texto = nota(ate="build").replace("- **C1.** Resposta igual a hoje.", "- ...")
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
+            f.write(texto)
+        try:
+            with redirect_stdout(io.StringIO()) as saida:
+                self.assertEqual(conferir_nota.main([f.name, "--so", "build"]), 0)
+            self.assertEqual(saida.getvalue(), "conferir_nota: ok\n")
+        finally:
+            os.remove(f.name)
+
     def test_estagio_atual_sem_linha_no_registro(self):
         texto = nota(ate="verify", registro=[LINHAS_REGISTRO[e] for e in ("plan", "design", "build")])
         self.assertIn("verify: falta a linha no Registro de etapas", conferir_nota.conferir(texto))
