@@ -12,13 +12,15 @@ commit anterior, e o `--watch` daria o resultado dele.
 
 Saida (codigo):
     0  apareceram checks: siga com `gh pr checks <pr> --watch`
-    2  o gh falhou por outro motivo (autenticacao, PR inexistente): a mensagem dele vai junto
+    2  o gh falhou por outro motivo (autenticacao, PR inexistente): a mensagem dele vai junto;
+       ou argumento invalido (--sha precisa de 7 a 40 digitos hexadecimais)
     3  nenhum check no prazo
 Somente biblioteca padrao; precisa do `gh` autenticado.
 """
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -52,7 +54,15 @@ def head_do_pr(pr, gh):
     if r.returncode == 0 and r.stdout.strip():
         return "head", r.stdout.strip()
     texto = ((r.stdout or "") + (r.stderr or "")).strip()
-    return "erro", texto or "gh saiu com codigo %d" % r.returncode
+    return "erro", texto or "gh pr view sem headRefOid (codigo %d)" % r.returncode
+
+
+def sha_valido(valor):
+    """Sha de 7 a 40 digitos hexadecimais, em minusculas. `HEAD` literal ou prefixo curto: erro de uso (saida 2)."""
+    v = valor.strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{7,40}", v):
+        raise argparse.ArgumentTypeError("7 a 40 digitos hexadecimais (git rev-parse HEAD), recebido %r" % valor)
+    return v
 
 
 def esperar(pr, maximo=600, intervalo=15, gh=("gh",), agora=time.monotonic, dormir=time.sleep, sha=None):
@@ -78,7 +88,7 @@ def esperar(pr, maximo=600, intervalo=15, gh=("gh",), agora=time.monotonic, dorm
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Espera os checks do PR aparecerem.")
     parser.add_argument("pr")
-    parser.add_argument("--sha", help="commit que acabou de subir (git rev-parse HEAD)")
+    parser.add_argument("--sha", type=sha_valido, help="commit que acabou de subir (git rev-parse HEAD)")
     parser.add_argument("--maximo", type=int, default=600, help="segundos (padrao 600)")
     parser.add_argument("--intervalo", type=int, default=15, help="segundos entre consultas (padrao 15)")
     args = parser.parse_args(argv)

@@ -93,10 +93,10 @@ Projeto sem CI: `skip: projeto sem CI`.
 
 1. Depois de cada push, espere os checks do commit novo aparecerem com `python <pasta das skills>/task-comum/esperar_checks.py <pr> --sha <git rev-parse HEAD>` (ate 10 min) e depois terminarem com `gh pr checks <pr> --watch`. A espera e so do script: nao feche nem reabra o PR, nem faca push so para disparar o CI.
    - Sem check no prazo (saida 3): veja o githubstatus.com (Actions, Webhooks). Com incidente aberto, rode o script uma vez mais; sem incidente, ou persistindo, vai para a Atencao do PR. Nao e tentativa de correcao.
-   - Erro do `gh` (saida 2): autenticacao e caso 7; outro erro, rode uma vez mais e, persistindo, vai para a Atencao.
+   - Saida 2: `--sha` invalido, corrija o comando; erro do `gh` de autenticacao e caso 7; outro erro, rode uma vez mais e, persistindo, vai para a Atencao.
 2. Verde: siga.
 3. Falha **causada pelo diff** ou pedido de mudanca do PR (passo 0): leia o primeiro erro acionavel no log, ou o pedido, e aplique "Correcao por subagente" de `../task-comum/regras.md`, com o erro (inclui o ataque a correcao antes do push). No pedido, rode tambem o passo 1 sobre o commit novo antes do push. Push e espere de novo. No pedido, responda no PR com o commit da correcao: pedido respondido assim esta tratado, e a proxima chamada so trata pedido sem resposta. Pedido que muda o QUE (Contrato, escopo, produto): caso 1. Limite: tabela do mesmo arquivo; depois, caso 4.
-4. Falha **nao causada pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): siga a nota "CI vermelho nao causado pelo diff" de `../task-comum/regras.md`. Persistindo, comente no PR com a evidencia.
+4. Falha **nao causada pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): siga a nota "CI vermelho nao causado pelo diff" de `../task-comum/regras.md`.
 5. Nunca mude o esperado de um teste para o CI passar.
 
 ## 7. Atualizar a nota
