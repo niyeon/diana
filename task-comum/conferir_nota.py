@@ -73,12 +73,12 @@ def frases_dod(texto):
 
 
 def chave_da_frase(texto):
-    """Frase comparavel: sem caixa de marcar, anotacao `*(...)*`, referencia `(Cn)`/`(ver Cn)`, crase,
-    pontuacao, acento e maiusculas. O titulo do teste e a propria frase (template do Design)."""
+    """Frase comparavel: sem caixa de marcar, trechos entre parenteses (anotacao "(alterado em ...)",
+    referencia "(ver Cn)"), crase, pontuacao, acento e maiusculas. O titulo do teste e a propria frase
+    (template do Design)."""
     s = normalizar(texto)
     s = re.sub(r"^\s*[-*]\s*\[[ x]\]\s*", "", s)
-    s = re.sub(r"\*\([^)]*\)\*", " ", s)
-    s = re.sub(r"\((ver )?c\d+[^)]*\)", " ", s)
+    s = re.sub(r"\([^)]*\)", " ", s)
     s = re.sub(r"[^\w\s]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 

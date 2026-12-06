@@ -262,6 +262,13 @@ class ConferirNotaTest(unittest.TestCase):
                  .replace("| quando C, entao D |", "| Quando C, entao D (ver C1) |"))
         self.assertEqual(conferir_nota.conferir(texto), [])
 
+    def test_parenteses_da_frase_nao_precisam_ir_para_a_tabela(self):
+        for anotacao in ("(alterado em 2026-12-03 no Design, aprovado por Fulano)", "(nao regressao, ver C1)",
+                         "(roteiro assistido)"):
+            with self.subTest(anotacao=anotacao):
+                texto = nota(ate="design").replace("- [ ] Quando C, entao D", "- [ ] Quando C, entao D " + anotacao)
+                self.assertEqual(conferir_nota.conferir(texto), [])
+
     def test_plano_de_testes_sem_a_coluna_frase(self):
         texto = nota(ate="design").replace("| Categoria | Frase | Nivel |", "| Categoria | Teste | Nivel |")
         self.assertIn("design: Plano de testes sem a coluna Frase", conferir_nota.conferir(texto))
