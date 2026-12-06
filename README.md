@@ -28,7 +28,7 @@ O humano trabalha onde o julgamento dele é insubstituível: **decidir o que con
 
 ## A ideia
 
-Todo problema de software tem a mesma forma: uma **entrada** (a demanda), um **caminho** e uma **saída** (a demanda atendida). Não existe um caminho único. Ele depende do projeto, da equipe e de quem desenvolve. Por isso este fluxo **não** tenta ser universal: ele é um caminho específico, montado a partir de duas referências e da experiência prática de quem o usa.
+Todo problema de software tem a mesma forma: uma **entrada** (a demanda), um **caminho** e uma **saída** (a demanda atendida). Não existe um caminho único. Ele depende do projeto, da equipe e de quem desenvolve. Por isso este fluxo **não** tenta ser universal: ele é um caminho específico, montado a partir de três referências e da experiência prática de quem o usa.
 
 ```mermaid
 flowchart LR
@@ -47,8 +47,6 @@ Princípios que atravessam todos os estágios:
 
 - **Os fatos são do agente; as decisões são do humano.** O agente nunca pergunta o que pode descobrir no código. Nunca decide no lugar do humano.
 - **Evidência, não relato.** "Os testes passaram" só vale com o comando e a saída.
-- **Teste primeiro, um teste por vez.**
-- **Nenhum passo some em silêncio.** O que não se aplica fica registrado como `skip: <motivo>`.
 - **O artefato escrito carrega o contexto, não a conversa.** Cada estágio pode começar numa sessão nova, lendo só a nota da task.
 
 ---
