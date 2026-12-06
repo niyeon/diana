@@ -236,6 +236,26 @@ def frase_do_modelo(linha):
     return re.search(r"\b(quando|entao)\s*\.\.\.", normalizar(linha)) is not None
 
 
+def itens_nao_preenchidos(corpo, marcador):
+    """Conta itens vazios ou com campos do modelo; permite conteudo em linhas seguintes.
+
+    `marcador` captura o corpo depois do identificador. A conferencia e de preenchimento,
+    nao de qualidade do texto. Chamado pelo conferidor, sem mudar os indicadores de metricas.
+    """
+    itens = []
+    for linha in re.sub(r"<!--.*?-->", "", corpo or "", flags=re.S).splitlines():
+        m = marcador.match(linha)
+        if m:
+            itens.append(m.group(1) or "")
+        elif itens:
+            itens[-1] += "\n" + linha
+    return sum(
+        not item.strip(" \t\r\n.*_`…-")
+        or bool(re.search(r"<(?:o que muda|modulo|teste|regra|contrato)>", normalizar(item)))
+        for item in itens
+    )
+
+
 def checar_dod(texto_nota):
     """Quantas das 5 categorias da Definicao de pronto estao preenchidas."""
     corpo = secao(texto_nota, "Definicao de pronto")
