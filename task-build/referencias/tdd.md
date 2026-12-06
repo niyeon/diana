@@ -12,7 +12,7 @@ Para **cada teste** do plano de testes da etapa, nesta ordem:
 
 Ao fim da etapa: testes da etapa e dos modulos tocados verdes + type check (se houver) -> commit local. A suite completa roda uma vez, no passo 5 do SKILL.md. Excecao: no fix, o teste de reproducao tem commit proprio antes da correcao, vermelho ou marcado como falha esperada (ver "Por tipo" no SKILL.md).
 
-**Teste que nasce verde** (ja passa no passo 2, como o de nao regressao) ainda nao provou nada. Prove o vermelho por **mutacao temporaria**: quebre no codigo de producao o comportamento que o teste protege (valor errado, efeito pulado), veja o teste falhar pelo motivo certo, desfaca e confira com `git diff` que o codigo voltou. No relatorio: `mutacao: <o que mudou> | vermelho: <trecho>`.
+**Teste que nasce verde** (ja passa no passo 2, como o de nao regressao) ainda nao provou nada. Prove o vermelho por **mutacao temporaria**: quebre no codigo de producao o comportamento que o teste protege (valor errado, efeito pulado), veja o teste falhar pelo motivo certo e desfaca. Antes da mutacao, rode `git add -N .` (arquivo novo da etapa entra no diff) e guarde o `git diff`; depois de desfazer, confira que ele e igual: a etapa tem mudancas sem commit, e desfazer demais apaga trabalho. No relatorio: `mutacao: <diff da mutacao> | vermelho: <trecho>`. Comportamento sem ponto de codigo proprio para quebrar (ex.: configuracao do framework): `mutacao impossivel: <motivo>`, que vai para os candidatos a Atencao.
 
 ## O que um bom teste e
 

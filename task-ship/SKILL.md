@@ -25,7 +25,7 @@ Nota (verify concluido) -> 1 Conferir -> 2 Integrar base -> 3 Changelog -> 4 Pus
 
 Siga "Quando parar", "Limites de tentativas" e "Saida de toda parada" de `../task-comum/regras.md`. Os casos proprios do Ship (5, 6 e 7) estao la.
 
-No Ship, o caso 2 aparece quando o push ou o PR exigiria acao sem volta ou em branch protegida. O caso 5 aparece no passo 1; o caso 6, no passo 2; o caso 7, nos passos 4 e 5. O caso 4 aparece quando a correcao por subagente dos passos 2 ou 6 passa do limite.
+No Ship, o caso 2 aparece quando o push ou o PR exigiria acao sem volta ou em branch protegida. O caso 5 aparece no passo 1; o caso 6, no passo 2; o caso 7, nos passos 4, 5 e 6. O caso 4 aparece quando a correcao por subagente dos passos 2 ou 6 passa do limite.
 
 **Sem subagente.** Siga "Sem subagente" de `../task-comum/regras.md`: o proprio Ship faz a correcao numa passagem separada.
 
@@ -91,7 +91,9 @@ Sem changelog no projeto: `skip: projeto sem changelog`.
 
 Projeto sem CI: `skip: projeto sem CI`.
 
-1. Espere os checks aparecerem com `python <pasta das skills>/task-comum/esperar_checks.py <pr>` (ate 10 min) e depois terminarem com `gh pr checks <pr> --watch`. Sem check no prazo (saida 3): veja o githubstatus.com (Actions, Webhooks) e trate como falha nao causada pelo diff (item 4). Erro do `gh` (saida 2): autenticacao e caso 7.
+1. Depois de cada push, espere os checks do commit novo aparecerem com `python <pasta das skills>/task-comum/esperar_checks.py <pr> --sha <git rev-parse HEAD>` (ate 10 min) e depois terminarem com `gh pr checks <pr> --watch`. A espera e so do script: nao feche nem reabra o PR, nem faca push so para disparar o CI.
+   - Sem check no prazo (saida 3): veja o githubstatus.com (Actions, Webhooks). Com incidente aberto, rode o script uma vez mais; sem incidente, ou persistindo, vai para a Atencao do PR. Nao e tentativa de correcao.
+   - Erro do `gh` (saida 2): autenticacao e caso 7; outro erro, rode uma vez mais e, persistindo, vai para a Atencao.
 2. Verde: siga.
 3. Falha **causada pelo diff** ou pedido de mudanca do PR (passo 0): leia o primeiro erro acionavel no log, ou o pedido, e aplique "Correcao por subagente" de `../task-comum/regras.md`, com o erro (inclui o ataque a correcao antes do push). No pedido, rode tambem o passo 1 sobre o commit novo antes do push. Push e espere de novo. No pedido, responda no PR com o commit da correcao: pedido respondido assim esta tratado, e a proxima chamada so trata pedido sem resposta. Pedido que muda o QUE (Contrato, escopo, produto): caso 1. Limite: tabela do mesmo arquivo; depois, caso 4.
 4. Falha **nao causada pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): siga a nota "CI vermelho nao causado pelo diff" de `../task-comum/regras.md`. Persistindo, comente no PR com a evidencia.

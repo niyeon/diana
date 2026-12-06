@@ -2,11 +2,13 @@
 """Espera os checks do PR aparecerem antes de acompanhar o CI.
 
 Uso:
-    python task-comum/esperar_checks.py <pr> [--maximo 600] [--intervalo 15]
+    python task-comum/esperar_checks.py <pr> [--sha <commit>] [--maximo 600] [--intervalo 15]
 
 Logo depois do push, o GitHub leva de segundos a minutos para registrar os checks, e nesse tempo
 `gh pr checks` responde "no checks reported". Em projeto com CI isso nao e verde: o script consulta
-de novo ate aparecer um check ou acabar o prazo.
+de novo ate aparecer um check ou acabar o prazo. Com --sha (o commit que acabou de subir), os checks
+so contam quando o PR ja esta nesse commit: logo depois do push, o PR ainda pode mostrar os checks do
+commit anterior, e o `--watch` daria o resultado dele.
 
 Saida (codigo):
     0  apareceram checks: siga com `gh pr checks <pr> --watch`
@@ -43,10 +45,23 @@ def consultar(pr, gh):
     return "erro", texto.strip() or "gh saiu com codigo %d" % r.returncode
 
 
-def esperar(pr, maximo=600, intervalo=15, gh=("gh",), agora=time.monotonic, dormir=time.sleep):
+def head_do_pr(pr, gh):
+    """("head", sha completo) | ("erro", mensagem)."""
+    r = subprocess.run(gh + ["pr", "view", str(pr), "--json", "headRefOid", "-q", ".headRefOid"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode == 0 and r.stdout.strip():
+        return "head", r.stdout.strip()
+    texto = ((r.stdout or "") + (r.stderr or "")).strip()
+    return "erro", texto or "gh saiu com codigo %d" % r.returncode
+
+
+def esperar(pr, maximo=600, intervalo=15, gh=("gh",), agora=time.monotonic, dormir=time.sleep, sha=None):
     inicio = agora()
     while True:
-        estado, valor = consultar(pr, list(gh))
+        estado, valor = head_do_pr(pr, list(gh)) if sha else ("head", "")
+        if estado == "head":
+            # sha abreviado casa com o head completo
+            estado, valor = consultar(pr, list(gh)) if valor.startswith(sha or "") else ("sem checks", 0)
         if estado == "checks":
             print("esperar_checks: %d checks registrados" % valor)
             return 0
@@ -63,10 +78,11 @@ def esperar(pr, maximo=600, intervalo=15, gh=("gh",), agora=time.monotonic, dorm
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Espera os checks do PR aparecerem.")
     parser.add_argument("pr")
+    parser.add_argument("--sha", help="commit que acabou de subir (git rev-parse HEAD)")
     parser.add_argument("--maximo", type=int, default=600, help="segundos (padrao 600)")
     parser.add_argument("--intervalo", type=int, default=15, help="segundos entre consultas (padrao 15)")
     args = parser.parse_args(argv)
-    return esperar(args.pr, args.maximo, args.intervalo)
+    return esperar(args.pr, args.maximo, args.intervalo, sha=args.sha)
 
 
 if __name__ == "__main__":
