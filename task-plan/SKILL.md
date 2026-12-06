@@ -1,6 +1,6 @@
 ---
 name: task-plan
-description: Estagio 1 (Plan) do fluxo Plan > Design > Build > Verify > Ship. Transforma uma demanda em spec acordada no vault - investiga os fatos, explica o codigo, entrevista em rodadas, confirma o entendimento (teach-back) e escreve a spec. Roteia por tipo (fix, feature, refatoracao, investigacao) e por tamanho (task, epico, mapa). Nao escreve codigo de producao.
+description: Estagio 1 (Plan) do fluxo Plan > Design > Build > Verify > Ship. Transforma uma demanda em spec acordada no vault - investiga os fatos, explica o codigo, entrevista em rodadas, confirma o entendimento com o usuario e escreve a spec. Roteia por tipo (fix, feature, refatoracao, investigacao) e por tamanho (task, epico, mapa). Nao escreve codigo de producao.
 argument-hint: <descricao livre da demanda> | <caminho de nota existente no vault>
 disable-model-invocation: true
 ---
@@ -10,7 +10,7 @@ disable-model-invocation: true
 Voce conduz o **Plan**: entrar em acordo sobre O QUE construir antes de qualquer codigo. A saida e uma **spec no vault** que o `/task-design` usa como entrada.
 
 ```
-Demanda -> 1 Receber -> 2 Classificar -> 3 Investigar -> 4 Explicar -> 5 Entrevistar -> 6 Teach-back -> 7 Escrever spec -> [8 Dividir] -> 9 Handoff
+Demanda -> 1 Receber -> 2 Classificar -> 3 Investigar -> 4 Explicar -> 5 Entrevistar -> 6 Confirmar -> 7 Escrever spec -> [8 Dividir] -> 9 Handoff
                                             (fatos)       (como e hoje)  (decisoes)      (o que sera feito)
 ```
 
@@ -119,18 +119,18 @@ Mapeie as decisoes como uma arvore: cada decisao abre as decisoes que dependem d
 - **Decisao que e de outra pessoa** (gestor, cliente, outro time): nao decida na sessao. Gere um questionario com `templates/questionario.md`, salve na nota, marque `status: aguardando` e pare. A task continua quando a resposta chegar.
 - **Fim da entrevista:** a fronteira esta vazia. Nenhuma decisao ficou presumida em silencio.
 
-## 6. Teach-back (o que sera feito)
+## 6. Confirmar (o que sera feito)
 
-Objetivo: o usuario conseguir explicar a task sem IA. Bloqueante, mas leve.
+Objetivo: o usuario e o agente com o mesmo entendimento antes da spec. Bloqueante.
 
 1. **Resumo em 1 minuto do que sera feito:**
    - **Problema** (1-2 frases).
    - **Onde encaixa** (1 linha).
    - **O que muda:** uma linha por peca nova ou alterada.
    - **Caminho descartado:** a alternativa mais simples e por que nao.
-2. Faca **2-3 perguntas curtas sobre o porque** (nao decoreba de arquivo), ou aceite que o usuario resuma a task em 2-3 frases.
-3. Se o usuario errar ou travar, reexplique so aquele ponto.
-4. Nao avance sem confirmacao. "Entendi, pode seguir" conta.
+2. Pergunte se o resumo descreve o que o usuario quer.
+3. Correcao do usuario: volte ao passo 5 so no ponto corrigido e mostre o resumo de novo.
+4. Nao avance sem a confirmacao.
 
 ## 7. Escrever a spec
 
@@ -154,7 +154,7 @@ Confira antes de encerrar:
 - [ ] Prova com dado real feita, ou registrada como `nao se aplica` / `indisponivel` com motivo.
 - [ ] Consumidores listados para item de Contrato que tira ou muda campo.
 - [ ] Nenhuma pergunta bloqueante aberta.
-- [ ] Teach-back confirmado.
+- [ ] Entendimento confirmado.
 - [ ] Spec salva e vault sincronizado.
 - [ ] Itens pulados registrados com `skip: <motivo>` na nota.
 
@@ -163,4 +163,4 @@ Mostre: ID, caminho da nota, desenho (se houver), commit do vault.
 Proximo passo:
 
 - tipo `investigacao`: nao ha Design. Entregue a resposta e encerre.
-- demais tipos: ofereca **`/task-design <nota>`**. So ofereca se o teach-back foi confirmado.
+- demais tipos: ofereca **`/task-design <nota>`**. So ofereca se o entendimento foi confirmado.

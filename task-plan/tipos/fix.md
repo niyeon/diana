@@ -34,7 +34,7 @@ Os artefatos de investigacao ficam numa pasta descartavel da task (ver contexto 
 
 ## Excecao: fix focado
 
-Pode reduzir a entrevista a uma rodada e o teach-back a uma pergunta quando **todas** as condicoes forem verdadeiras:
+Pode reduzir a entrevista a uma rodada quando **todas** as condicoes forem verdadeiras:
 
 - A evidencia de execucao mostra a causa em um subsistema so.
 - A correcao nao muda assinatura, schema, permissao, seguranca, concorrencia ou contrato de API.
