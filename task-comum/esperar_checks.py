@@ -61,7 +61,7 @@ def sha_valido(valor):
     """Sha de 7 a 40 digitos hexadecimais, em minusculas. `HEAD` literal ou prefixo curto: erro de uso (saida 2)."""
     v = valor.strip().lower()
     if not re.fullmatch(r"[0-9a-f]{7,40}", v):
-        raise argparse.ArgumentTypeError("--sha: 7 a 40 digitos hexadecimais (git rev-parse HEAD), recebido %r" % valor)
+        raise argparse.ArgumentTypeError("7 a 40 digitos hexadecimais (git rev-parse HEAD), recebido %r" % valor)
     return v
 
 

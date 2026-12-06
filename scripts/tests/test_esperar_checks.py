@@ -11,6 +11,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stderr, redirect_stdout
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "task-comum")))
@@ -115,7 +116,8 @@ class EsperarChecksTest(unittest.TestCase):
     def test_sha_que_nao_e_hexadecimal_ou_e_curto_e_erro_de_uso(self):
         for valor in ("HEAD", "a", "abc12", "237c22g"):
             with self.subTest(sha=valor), redirect_stderr(io.StringIO()) as erro:
-                with self.assertRaises(SystemExit) as saida:
+                # sem a validacao, main chamaria o gh real: o mock faz o teste falhar na hora
+                with mock.patch.object(esperar_checks, "esperar", side_effect=AssertionError("validacao nao barrou")),                         self.assertRaises(SystemExit) as saida:
                     esperar_checks.main(["12", "--sha", valor])
                 self.assertEqual(saida.exception.code, 2)
                 self.assertIn("7 a 40 digitos hexadecimais", erro.getvalue())
