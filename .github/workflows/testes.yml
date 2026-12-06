@@ -22,3 +22,5 @@ jobs:
           python-version: "3.x"
       - name: Testes dos scripts
         run: python -I -m unittest discover scripts/tests
+      - name: Tamanho dos textos das skills
+        run: python -I scripts/conferir_tamanho.py
