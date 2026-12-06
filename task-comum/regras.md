@@ -114,13 +114,16 @@ Cada correcao conta uma tentativa na tabela de limites.
 O formato da nota e conferido por script, nao por lista de conferencia. Todo estagio que conclui, Plan e Design inclusive, roda depois de escrever a propria linha no "Registro de etapas" e antes de sincronizar o vault:
 
 ```bash
-python <pasta das skills>/task-comum/conferir_nota.py <nota>
+python <pasta das skills>/task-comum/conferir_nota.py <nota> --so <estagio>
 ```
 
-`python` e o comando de Python 3 do sistema (no Windows, pode ser `py`).
+`python` e o comando de Python 3 do sistema (no Windows, pode ser `py`). Com `--so`, o script confere so o que o estagio escreveu; o que outro estagio escreveu fica como esta.
 
 1. `conferir_nota: ok`: siga.
-2. Com problemas: corrija a nota e rode de novo. Problema que continua depois de duas correcoes: registre na secao do estagio, numa linha `Conferencia da nota: <problemas>`, e siga. Nao e parada.
+2. Com problemas: corrija e rode de novo. Problema que continua depois de duas correcoes (nao e parada):
+   - Plan e Design: mostre ao usuario e resolvam juntos;
+   - Build e Verify: vai para os candidatos a Atencao, com os problemas;
+   - Ship e Close: vai para o relatorio final do estagio.
 3. Script com erro ou sem Python 3: acrescente `conferir_nota indisponivel (<motivo>)` aos skips da linha do estagio e siga.
 
 Na parada, nao rode: o estagio nao escreveu a propria linha.
