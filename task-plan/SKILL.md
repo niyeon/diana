@@ -30,7 +30,6 @@ Este arquivo descreve o metodo. Ferramentas e contexto do projeto ficam fora del
 - **Contexto do projeto** (caminhos do vault, prefixos de ID, pastas, convencoes): leia da memoria do agente e do `CLAUDE.md`. Se faltar, pergunte uma vez e sugira salvar na memoria.
 - **Sincronizacao do vault**: use a skill de sincronizacao do vault do projeto antes de ler e depois de escrever notas.
 - **Sintaxe das notas**: `obsidian-markdown`.
-- **Desenho de fluxo (opcional)**: `excalidraw`.
 
 ## 0. Abrir a lista de tarefas
 
@@ -138,10 +137,9 @@ Objetivo: o usuario e o agente com o mesmo entendimento antes da spec. Bloqueant
 2. Crie a nota a partir de `templates/spec.md` na pasta de tasks do vault. Antes de salvar, confira o "um lugar por fato": regra ou valor que aparece com valores diferentes em dois lugares e corrigido; fora do Contrato, so `ver Cn`.
 3. **Glossario:** acrescente ou corrija os termos resolvidos na entrevista. O glossario tem so termos, sem detalhe de implementacao.
 4. **Decisao de arquitetura:** registre na documentacao de arquitetura do vault so quando as tres condicoes forem verdadeiras: (a) dificil de reverter, (b) surpreendente sem contexto, (c) resultado de um trade-off real, e **com o OK do usuario** (decisao nova so nasce com OK). Senao, a decisao fica so na nota da task.
-5. **Desenho de fluxo (opcional):** pergunte se o usuario quer. Se sim, use a skill `excalidraw` e salve na pasta de desenhos do projeto.
-6. Escreva a linha `plan` no "Registro de etapas", no formato do template.
-7. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
-8. Sincronize o vault (commit e push das notas).
+5. Escreva a linha `plan` no "Registro de etapas", no formato do template.
+6. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
+7. Sincronize o vault (commit e push das notas).
 
 ## 8. Dividir (so epico e mapa)
 
@@ -157,7 +155,7 @@ Confira antes de encerrar:
 - [ ] Entendimento confirmado.
 - [ ] Nota conferida e vault sincronizado.
 
-Mostre: ID, caminho da nota, desenho (se houver), commit do vault.
+Mostre: ID, caminho da nota, commit do vault.
 
 Proximo passo:
 
