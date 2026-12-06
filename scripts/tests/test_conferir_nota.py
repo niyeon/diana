@@ -180,6 +180,19 @@ class ConferirNotaTest(unittest.TestCase):
         texto = nota(ate="verify", atencao=5).replace("- item 1", "- item 1\n  - detalhe a\n  - detalhe b")
         self.assertEqual(conferir_nota.conferir(texto), [])
 
+    def test_fatia_de_epico_pode_apontar_os_skips_do_plan_para_a_mae(self):
+        plan = LINHAS_REGISTRO["plan"].replace("skips: nenhum", "skips: ver nota-mae")
+        texto = nota(ate="design", registro=[plan, LINHAS_REGISTRO["design"]])
+        fatia = texto.replace("atualizado:", 'pai: "[[Task - Mae]]"\natualizado:')
+        self.assertEqual(conferir_nota.conferir(fatia), [])
+        self.assertIn("registro: 1 skip(s) sem motivo", conferir_nota.conferir(texto))
+
+    def test_ver_nota_mae_so_vale_na_linha_do_plan(self):
+        design = LINHAS_REGISTRO["design"].replace("skips: prototipo (sem pergunta aberta)", "skips: ver nota-mae")
+        texto = nota(ate="design", registro=[LINHAS_REGISTRO["plan"], design])
+        fatia = texto.replace("atualizado:", 'pai: "[[Task - Mae]]"\natualizado:')
+        self.assertIn("registro: 1 skip(s) sem motivo", conferir_nota.conferir(fatia))
+
     def test_estagio_atual_sem_linha_no_registro(self):
         texto = nota(ate="verify", registro=[LINHAS_REGISTRO[e] for e in ("plan", "design", "build")])
         self.assertIn("verify: falta a linha no Registro de etapas", conferir_nota.conferir(texto))

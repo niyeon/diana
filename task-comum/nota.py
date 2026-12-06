@@ -206,7 +206,12 @@ def skips_sem_motivo_na_nota(texto_nota, registro):
     da secao do estagio, como "skip: <motivo>". O texto do corpo e livre e nao repete o nome do passo,
     entao a conta e por quantidade, estagio a estagio: skips sem motivo na linha menos marcas de skip
     com motivo na secao do estagio (minimo 0). O Plan nao tem secao propria: vale o resto da nota.
+    Fatia de epico (`pai:`) herda o Plan da nota-mae: na linha `plan`, "ver nota-mae" e o motivo.
     """
+    plan = registro.get("plan")
+    if (plan and pais_da_fatia(parse_frontmatter(texto_nota))
+            and re.fullmatch(r"ver (a )?nota[- ]mae", normalizar(plan.get("skips") or "").strip())):
+        registro = {e: r for e, r in registro.items() if e != "plan"}
     secoes = {e: secao(texto_nota, titulo) or "" for e, titulo in SECAO_DO_ESTAGIO.items()}
     resto = texto_nota
     for s in list(secoes.values()) + [secao(texto_nota, "Registro de etapas") or ""]:

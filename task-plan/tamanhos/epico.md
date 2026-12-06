@@ -26,6 +26,7 @@ O caminho esta claro, mas o trabalho nao cabe em uma task. O epico e uma **nota-
    - `tamanho: task`, `pai: [[<nota-mae>]]`, `depende-de: [[<notas>]]` (vazio se nenhuma).
    - "Objetivo" = o que a fatia entrega. Criterios de aceite proprios da fatia.
    - Nao copie decisoes da nota-mae. Faca link.
+   - Linha `plan` do Registro: os passos pulados sao os da mae, entao `skips: ver nota-mae`.
 7. Na nota-mae, liste as filhas por onda, com o que cada uma entrega, e marque o caminho critico.
 
 ## Fronteira
