@@ -382,6 +382,73 @@ class TestRegraN(unittest.TestCase):
         self.assertEqual(ind["valor"], 20.0)
 
 
+class TestRevisaoConfianca(unittest.TestCase):
+    VERIFY = ("- verify: concluido em 2026-11-02 · modo leve · rodadas 1 · bloqueantes {n}"
+              " · atencao 2{candidatos} · refutados 2 · skips: nenhum")
+
+    def linha(self, n=0, candidatos=True):
+        return self.VERIFY.format(n=n, candidatos=" · candidatos 5" if candidatos else "")
+
+    def ler(self, registros):
+        with tempfile.TemporaryDirectory() as pasta:
+            for i, registro in enumerate(registros):
+                with open(os.path.join(pasta, "%d.md" % i), "w", encoding="utf-8") as f:
+                    f.write(nota("TST-%03d" % i, status="concluida", estagio="ship",
+                                 extra="concluida_em: 2026-11-02\n", registro=registro))
+            tarefas, ignoradas, fora = metricas.conf_ler_tarefas(
+                pasta, {"novo": ({}, {}), "antigo": ({}, {})})
+        self.assertEqual((ignoradas, fora), (0, 0))
+        return tarefas
+
+    def test_com_e_sem_candidatos_le_zero_e_bloqueantes(self):
+        for candidatos in (False, True):
+            for n in (0, 2):
+                with self.subTest(candidatos=candidatos, bloqueantes=n):
+                    tarefas = self.ler([self.linha(n, candidatos)])
+                    self.assertEqual(tarefas[0]["corrigir_agora"], n)
+                    resultado = metricas.conf_metricas(tarefas)
+                    self.assertEqual(resultado["revisao_sem_bloqueante"]["n"], 1)
+                    self.assertEqual(resultado["revisao_sem_bloqueante"]["contagem"], int(n == 0))
+                    self.assertEqual(resultado["sem_dado"]["revisao"], 0)
+
+    def test_primeira_revisao_valida_prevalece_sobre_a_ultima(self):
+        for candidatos in (False, True):
+            with self.subTest(candidatos=candidatos):
+                registro = self.linha(2, candidatos) + "\n" + self.linha(0)
+                self.assertEqual(self.ler([registro])[0]["corrigir_agora"], 2)
+
+    def test_invalida_antes_da_valida_e_ausencia_de_dado(self):
+        valida = self.linha(2)
+        invalidas = ("", valida.replace("bloqueantes 2", "bloqueantes abc"),
+                     valida.replace("bloqueantes 2 · ", ""),
+                     valida.replace("candidatos 5", "candidatos abc"),
+                     valida.replace("modo leve", "modo desconhecido"),
+                     valida.replace("atencao 2 · candidatos 5", "candidatos 5 · atencao 2"),
+                     valida.replace(" · skips: nenhum", ""), valida.replace("skips: nenhum", "skips:"))
+        for invalida in invalidas:
+            with self.subTest(invalida=invalida):
+                tarefas = self.ler([invalida])
+                self.assertIsNone(tarefas[0]["corrigir_agora"])
+                resultado = metricas.conf_metricas(tarefas)
+                self.assertEqual(resultado["revisao_sem_bloqueante"]["n"], 0)
+                self.assertEqual(resultado["sem_dado"]["revisao"], 1)
+                self.assertEqual(self.ler([invalida + "\n" + valida])[0]["corrigir_agora"], 2)
+
+    def test_skips_com_separador_no_texto_continua_valido(self):
+        for candidatos in (False, True):
+            with self.subTest(candidatos=candidatos):
+                linha = self.linha(0, candidatos).replace("skips: nenhum", "skips: revisores (sem tempo · prazo)")
+                self.assertEqual(self.ler([linha])[0]["corrigir_agora"], 0)
+
+    def test_percentual_inclui_registros_dos_dois_formatos(self):
+        registros = [self.linha(0 if i < 9 else 2, candidatos=i % 2 == 0) for i in range(12)]
+        resultado = metricas.conf_metricas(self.ler(registros))
+        self.assertEqual(resultado["revisao_sem_bloqueante"]["n"], 12)
+        self.assertEqual(resultado["revisao_sem_bloqueante"]["contagem"], 9)
+        self.assertEqual(resultado["revisao_sem_bloqueante"]["valor"], 75.0)
+        self.assertEqual(resultado["sem_dado"]["revisao"], 0)
+
+
 class TestMiniVault(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -492,13 +559,14 @@ class TestMiniVault(unittest.TestCase):
 
     def test_revisao_sem_bloqueante_e_divergencias(self):
         c = self.confianca_nov()
-        # NOV-001 tem `candidatos` na linha verify: a regex do confianca.py nao casa, fica sem dado
-        self.assertEqual(c["revisao_sem_bloqueante"]["ids"], ["OLD-003"])
+        # NOV-001 tem um bloqueante e candidatos; OLD-003 tem zero no formato anterior ao fluxo.
+        self.assertEqual(c["revisao_sem_bloqueante"]["ids"], ["NOV-001", "OLD-003"])
+        self.assertEqual(c["revisao_sem_bloqueante"]["ids_sim"], ["OLD-003"])
         self.assertEqual(c["revisao_sem_bloqueante"]["contagem"], 1)
         self.assertEqual(c["divergencias_por_task"]["detalhe"], {"NOV-001": 3, "OLD-003": 3})
         self.assertEqual(c["divergencias_por_task"]["valor"], 3.0)
         self.assertEqual(c["concluidas"]["n"], 6)
-        self.assertEqual(c["sem_dado"], {"revisao": 5, "exec": 4, "horas_ate_o_pr": 4, "escapes": 1})
+        self.assertEqual(c["sem_dado"], {"revisao": 4, "exec": 4, "horas_ate_o_pr": 4, "escapes": 1})
 
     def test_execucao_completa_so_le_o_vault_e_nao_vaza_texto(self):
         antes = self.v.git("status", "--porcelain") + self.v.git("rev-parse", "HEAD")
