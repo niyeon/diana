@@ -32,6 +32,7 @@ from nota import (  # noqa: E402
     checar_dod,
     checar_prova,
     frase_do_modelo,
+    itens_nao_preenchidos,
     normalizar,
     parse_frontmatter,
     parse_registro,
@@ -47,7 +48,11 @@ MAX_ETAPAS = 7
 MAX_ATENCAO = 5
 
 FRASE_RE = re.compile(r"^\s*[-*]\s*\[[ xX]\]\s*\S")
-ETAPA_RE = re.compile(r"^\s*(?:[-*]\s*\[alterada[^\]]*\]\s*)?\d+\.\s+\S")
+ETAPA_RE = re.compile(r"^[ \t]*(?:[-*][ \t]+\[alterada[^\]]*\][ \t]*)?\d+\.(?:[ \t]+(.*)|$)")
+CONTRATO_RE = re.compile(r"^[ \t]*(?:[-*][ \t]+)?(?:\*\*)?C\d+\b[.:]?(?:\*\*)?[.:]?[ \t]*(.*)$")
+ANOTACAO_RE = re.compile(
+    r"\((?:ver c\d+|alterado em \d{4}-\d{2}-\d{2} no design, aprovado por [^(),;\n<>]+)\)"
+)
 
 
 def conclui_no_plan(fm):
@@ -73,12 +78,14 @@ def frases_dod(texto):
 
 
 def chave_da_frase(texto):
-    """Frase comparavel: sem caixa de marcar, trechos entre parenteses (anotacao "(alterado em ...)",
-    referencia "(ver Cn)"), crase, pontuacao, acento e maiusculas. O titulo do teste e a propria frase
-    (template do Design)."""
+    """Ignora apenas `(ver Cn)` e a marca de alteracao aprovada documentada no Design.
+
+    Outros parenteses preservam seu conteudo. Caixa de marcar, crase, pontuacao, acento
+    e maiusculas nao distinguem frases (o titulo do teste e a propria frase).
+    """
     s = normalizar(texto)
     s = re.sub(r"^\s*[-*]\s*\[[ x]\]\s*", "", s)
-    s = re.sub(r"\([^)]*\)", " ", s)
+    s = ANOTACAO_RE.sub(" ", s)
     s = re.sub(r"[^\w\s]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -161,6 +168,9 @@ def conferir_plan(texto, fm):
         problemas.append("plan: Definicao de pronto sem as 5 categorias (frase ou 'nao se aplica - motivo')")
     if not checar_contrato(texto, fm):
         problemas.append("plan: Contrato sem C1")
+    incompletos = itens_nao_preenchidos(secao(texto, "Contrato"), CONTRATO_RE)
+    if incompletos:
+        problemas.append("plan: Contrato com %d item(ns) nao preenchido(s)" % incompletos)
     if not checar_prova(texto, fm):
         problemas.append("plan: Prova com dado real vazia")
     return problemas
@@ -175,6 +185,9 @@ def conferir_design(texto, fm):
         problemas.append("design: Etapas vazias")
     elif len(etapas) > MAX_ETAPAS:
         problemas.append("design: %d etapas (maximo %d)" % (len(etapas), MAX_ETAPAS))
+    incompletas = itens_nao_preenchidos(subsecao(texto, "Design", "Etapas"), ETAPA_RE)
+    if incompletas:
+        problemas.append("design: %d etapa(s) nao preenchida(s)" % incompletas)
     if tem_spec(fm):
         coluna = coluna_frase(subsecao(texto, "Design", "Plano de testes"))
         if coluna is None:

@@ -144,6 +144,40 @@ class ConferirNotaTest(unittest.TestCase):
         texto = nota(ate="plan").replace("- **C1.** Resposta igual a hoje.", "- ...")
         self.assertIn("plan: Contrato sem C1", conferir_nota.conferir(texto))
 
+    def test_contrato_com_item_nao_preenchido(self):
+        for corpo in ("", "...", "…", "<regra>"):
+            for numero in (1, 2):
+                with self.subTest(corpo=corpo, numero=numero):
+                    item = "- **C%d.** %s" % (numero, corpo)
+                    texto = nota(ate="plan").replace(
+                        "- **C1.** Resposta igual a hoje.",
+                        item if numero == 1 else "- **C1.** Resposta igual a hoje.\n" + item)
+                    self.assertIn("plan: Contrato com 1 item(ns) nao preenchido(s)",
+                                  conferir_nota.conferir(texto, so="plan"))
+
+    def test_task_curta_e_contrato_em_multiplas_linhas(self):
+        texto = nota(ate="design", etapas=1).replace(
+            "- **C1.** Resposta igual a hoje.", "- **C1.**\n  Resposta igual a hoje...")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_contrato_incompleto_com_separador_depois_do_negrito(self):
+        for marcador in ("C1:", "**C1**:", "**C1**.", "**C1:**"):
+            with self.subTest(marcador=marcador):
+                texto = nota(ate="plan").replace("**C1.** Resposta igual a hoje.", marcador + " ...")
+                self.assertIn("plan: Contrato com 1 item(ns) nao preenchido(s)",
+                              conferir_nota.conferir(texto, so="plan"))
+
+    def test_contrato_herdado_continua_valido(self):
+        for contrato in ("- Ver C6 da nota-mae.", "- Vale o Contrato de [[Task - Mae]]."):
+            with self.subTest(contrato=contrato):
+                texto = nota(ate="plan").replace("atualizado:", 'pai: "[[Task - Mae]]"\natualizado:')
+                texto = texto.replace("- **C1.** Resposta igual a hoje.", contrato)
+                self.assertEqual(conferir_nota.conferir(texto, so="plan"), [])
+
+    def test_so_design_nao_cobra_contrato_incompleto_do_plan(self):
+        texto = nota(ate="design").replace("- **C1.** Resposta igual a hoje.", "- **C1.** ...")
+        self.assertEqual(conferir_nota.conferir(texto, so="design"), [])
+
     def test_investigacao_nao_exige_definicao_de_pronto_nem_contrato(self):
         texto = nota(ate="plan", tipo="investigacao").replace("## Contrato", "## Outra")
         self.assertEqual(conferir_nota.conferir(texto), [])
@@ -270,6 +304,22 @@ class ConferirNotaTest(unittest.TestCase):
         texto = nota(ate="design").replace("2. etapa 2", "- [alterada em 2026-12-03] 2. etapa 2")
         self.assertEqual(conferir_nota.conferir(texto), [])
 
+    def test_etapa_nao_preenchida_mesmo_ao_lado_de_uma_valida(self):
+        for corpo in ("", "...", "…", "<o que muda> - <modulo> - fica verde: `<teste>`",
+                      "Aplicar permissao - modulo - fica verde: `<teste>`"):
+            for prefixo in ("", "- [alterada em 2026-12-03] "):
+                with self.subTest(corpo=corpo, prefixo=prefixo):
+                    texto = nota(ate="design").replace("2. etapa 2 - modulo - fica verde: `t2`",
+                                                       prefixo + "2. " + corpo)
+                    self.assertIn("design: 1 etapa(s) nao preenchida(s)",
+                                  conferir_nota.conferir(texto, so="design"))
+
+    def test_etapa_com_reticencias_em_texto_real_e_continuacao(self):
+        texto = nota(ate="design", etapas=1).replace(
+            "1. etapa 1 - modulo - fica verde: `t1`",
+            "1.\n   Mostrar 'Carregando...' - modulo - fica verde: `t1`")
+        self.assertEqual(conferir_nota.conferir(texto, so="design"), [])
+
     SEM_LINHA = "design: 1 frase(s) da Definicao de pronto sem linha com a mesma frase no Plano de testes"
 
     def test_frase_sem_linha_no_plano_de_testes(self):
@@ -289,16 +339,24 @@ class ConferirNotaTest(unittest.TestCase):
 
     def test_anotacao_referencia_ao_contrato_e_crase_nao_impedem_o_casamento(self):
         texto = (nota(ate="design")
-                 .replace("- [ ] Quando C, entao D", "- [x] Quando `C`, entao D. *(alterada no Design em 2026-12-02)*")
+                 .replace("- [ ] Quando C, entao D", "- [x] Quando `C`, entao D. *(alterado em 2026-12-02 no Design, aprovado por Fulano)*")
                  .replace("| quando C, entao D |", "| Quando C, entao D (ver C1) |"))
         self.assertEqual(conferir_nota.conferir(texto), [])
 
-    def test_parenteses_da_frase_nao_precisam_ir_para_a_tabela(self):
-        for anotacao in ("(alterado em 2026-12-03 no Design, aprovado por Fulano)", "(nao regressao, ver C1)",
-                         "(roteiro assistido)"):
+    def test_parenteses_desconhecidos_precisam_ir_para_a_tabela(self):
+        for anotacao in ("(somente administrador)", "(nao regressao, ver C1)", "(roteiro assistido)",
+                         "(ver C1, somente administrador)", "(alterado somente para administrador)"):
             with self.subTest(anotacao=anotacao):
                 texto = nota(ate="design").replace("- [ ] Quando C, entao D", "- [ ] Quando C, entao D " + anotacao)
-                self.assertEqual(conferir_nota.conferir(texto), [])
+                self.assertIn(self.SEM_LINHA, conferir_nota.conferir(texto, so="design"))
+                completo = texto.replace("| quando C, entao D |", "| quando C, entao D " + anotacao + " |")
+                self.assertEqual(conferir_nota.conferir(completo, so="design"), [])
+
+    def test_condicao_parentetica_alterada_na_tabela_e_apontada(self):
+        texto = (nota(ate="design")
+                 .replace("- [ ] Quando C, entao D", "- [ ] Quando C (somente administrador), entao D")
+                 .replace("| quando C, entao D |", "| quando C (qualquer usuario), entao D |"))
+        self.assertIn(self.SEM_LINHA, conferir_nota.conferir(texto, so="design"))
 
     def test_plano_de_testes_sem_a_coluna_frase(self):
         texto = nota(ate="design").replace("| Categoria | Frase | Nivel |", "| Categoria | Teste | Nivel |")
