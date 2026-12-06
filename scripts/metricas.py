@@ -1083,8 +1083,6 @@ def gerar_markdown(dados):
     out.append("")
     out.append("Detalhe completo (valores por ID): `metricas-%s.json`." % atual["mes"])
     out.append("")
-    out.append("Gerado por script elaborado com suporte de IA - Revisado por [Nome do Responsavel]")
-    out.append("")
     return "\n".join(out)
 
 
