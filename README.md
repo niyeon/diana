@@ -255,7 +255,7 @@ Checklist do contexto que as skills leem (memória do agente ou `CLAUDE.md`):
 
 ## Instalação
 
-As skills se referenciam entre si (por exemplo, o Build usa o padrão de commit do Ship), então **instale as seis juntas, com a pasta `task-comum`**. Essa pasta não é skill (não tem `SKILL.md`): guarda as regras comuns (`task-comum/regras.md`), que as skills citam por caminho relativo, e o conferidor da nota (`conferir_nota.py` e `nota.py`), que pede Python 3. O `task-*` dos comandos abaixo já a inclui.
+As skills se referenciam entre si (por exemplo, o Build usa o padrão de commit do Ship), então **instale as seis juntas, com a pasta `task-comum`**. Essa pasta não é skill (não tem `SKILL.md`): guarda as regras comuns (`task-comum/regras.md`), que as skills citam por caminho relativo, o conferidor da nota (`conferir_nota.py` e `nota.py`) e a espera dos checks do CI no Ship (`esperar_checks.py`). Os scripts pedem Python 3. O `task-*` dos comandos abaixo já a inclui.
 
 **Para todos os seus projetos** (pessoal):
 
