@@ -21,7 +21,7 @@ Voce implementa a task <ID> - <nome curto>.
 
 ## O que fazer
 1. Siga as etapas do Design na ordem.
-2. Para cada teste planejado da etapa: escreva o teste -> veja falhar pelo motivo certo -> codigo minimo -> veja passar. Guarde as duas saidas.
+2. Para cada teste planejado da etapa: escreva o teste -> veja falhar pelo motivo certo (nasceu verde: prova por mutacao, `referencias/tdd.md`) -> codigo minimo -> veja passar. Guarde as duas saidas.
 3. Fim da etapa: testes da etapa e dos modulos tocados verdes, mais o type check (se houver) -> commit local no padrao `tipo(escopo): assunto` com rodape `Task: <ID>` (ver `task-ship/referencias/commits.md`). Fix: o teste de reproducao e um commit `test(...)` antes da correcao, vermelho (com hook que roda testes, marcado como falha esperada); a correcao e um commit `fix(...)` com a causa no corpo, esses testes verdes e o teste sem a marca.
 4. Regras do tipo <tipo>: <linha da tabela "Por tipo" do SKILL.md>
 
@@ -41,7 +41,8 @@ Voce implementa a task <ID> - <nome curto>.
 Por etapa:
 - Etapa <n>: <feita | parcial | nao feita>
 - Commit: <hash>
-- Testes: <nome> | vermelho: <trecho da saida> | verde: <trecho da saida>
+- Testes: <nome> | vermelho: <trecho da saida> (ou mutacao: <o que mudou> | vermelho: <trecho>) | verde: <trecho da saida>
+- Validacao trocada: <caso da antiga> -> <teste que cobre> (ou "nenhuma")
 - Sem teste automatizado: <o que e por que>
 - Desvios: <lista ou "nenhum">; falhas esperadas: <lista ou "nenhuma">; ATENCAO: <lista ou "nenhum">
 Final: comando e saida dos testes da ultima etapa, do lint e do build.
