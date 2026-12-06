@@ -102,7 +102,7 @@ CAMPOS_DO_ESTAGIO = {
     "build": ("estagio",),
     "verify": ("estagio",),
     "ship": ("status", "estagio"),
-    "close": ("status", "concluida_em"),
+    "close": ("status",),  # concluida_em: conferir_close, que vale tambem na nota inteira
 }
 
 
@@ -115,8 +115,6 @@ def conferir_frontmatter(fm, so=None):
             problemas.append("frontmatter: status fora da lista")
         if "estagio" in campos and fm.get("estagio") not in ESTAGIOS_NOVOS:
             problemas.append("frontmatter: estagio fora da lista")
-        if "concluida_em" in campos and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(fm.get("concluida_em") or "")):
-            problemas.append("frontmatter: concluida_em ausente ou fora do formato AAAA-MM-DD")
         return problemas
     if not fm.get("id"):
         problemas.append("frontmatter: falta id")
@@ -176,9 +174,12 @@ def conferir_ship(texto, fm):
 
 
 def conferir_close(texto, fm):
+    problemas = []
     if fm.get("status") != "concluida":
-        return ["close: status nao e concluida"]
-    return []
+        problemas.append("close: status nao e concluida")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(fm.get("concluida_em") or "")):
+        problemas.append("close: concluida_em ausente ou fora do formato AAAA-MM-DD")
+    return problemas
 
 
 CONFERENCIAS = {

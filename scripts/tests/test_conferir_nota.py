@@ -98,6 +98,8 @@ def nota(ate="ship", tipo="feature", etapas=2, atencao=1, pr="[https://exemplo/p
     status = "concluida" if ate == "close" else ("em-revisao" if ate == "ship" else "ativa")
     estagio = "ship" if ate == "close" else ate
     partes = [FRONTMATTER.format(status=status, tipo=tipo, estagio=estagio, pr=pr)]
+    if ate == "close":
+        partes[0] = partes[0].replace("atualizado:", "concluida_em: 2026-12-06\natualizado:")
     blocos = {
         "plan": PLAN,
         "design": DESIGN.format(etapas="\n".join("%d. etapa %d - modulo - fica verde: `t%d`" % (i, i, i)
@@ -220,10 +222,14 @@ class ConferirNotaTest(unittest.TestCase):
             "status: em-revisao", "status: andando"), so="ship"))
 
     def test_close_confere_status_e_concluida_em_e_nao_o_estagio(self):
-        fechada = nota(ate="close").replace("atualizado:", "concluida_em: 2026-12-06\natualizado:")
+        fechada = nota(ate="close")
         self.assertEqual(conferir_nota.conferir(fechada.replace("estagio: ship", "estagio: x"), so="close"), [])
-        self.assertEqual(conferir_nota.conferir(nota(ate="close"), so="close"),
-                         ["frontmatter: concluida_em ausente ou fora do formato AAAA-MM-DD"])
+        sem_data = fechada.replace("concluida_em: 2026-12-06\n", "")
+        esperado = "close: concluida_em ausente ou fora do formato AAAA-MM-DD"
+        self.assertEqual(conferir_nota.conferir(sem_data, so="close"), [esperado])
+        self.assertIn(esperado, conferir_nota.conferir(sem_data))
+        self.assertIn(esperado, conferir_nota.conferir(fechada.replace("concluida_em: 2026-12-06",
+                                                                       "concluida_em: 06/12/2026")))
 
     def test_so_design_aponta_frase_sem_linha_como_problema_do_design(self):
         texto = nota(ate="design").replace("| erro esperado | quando C, entao D | integracao |\n", "")
