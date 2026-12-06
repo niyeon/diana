@@ -131,10 +131,10 @@ Na parada, nao rode: o estagio nao escreveu a propria linha.
 
 ## Nomes e caminhos na nota
 
-Caminho de arquivo do repositorio e `arquivo:linha` envelhecem quando o codigo muda. A nota tem dois tipos de texto:
+Caminho de arquivo do repositorio e `arquivo:linha` envelhecem quando o codigo muda. Na nota:
 
-- **O que diz o que fazer e como** (Objetivo, Entendimento, Definicao de pronto, Contrato, Decisoes, Design, resumo do diff, Resultado): cite cada peca pelo nome real (componente, service, rota, model, colecao, modulo). Quem le acha a peca por busca no codigo. Sem caminho nem `arquivo:linha`. Excecao: o comando de reproducao do fix.
-- **O que registra o que foi visto ou feito** (evidencias e resposta da investigacao, Execucao, Verificacao, Entrega): caminho e `arquivo:linha` valem. Secao que ainda nao registra o commit diz uma vez em que codigo leu: `Lido em: <hash curto>` (sem PR: `mudancas fora de commit`). Task em dois repositorios: `<repositorio>/arquivo:linha`.
+- **Texto que se rele para entender a task** (de Objetivo a Perguntas em aberto, Design, resumo do diff, Resultado): cite cada peca pelo nome real (componente, service, rota, model, colecao, modulo); peca nova, pelo modulo ou camada em que entra. Quem le acha a peca por busca no codigo. Sem caminho nem `arquivo:linha`. Excecao: o comando de reproducao do fix.
+- **Registro de um momento** (evidencias e resposta da investigacao, Execucao, desvios do Build, Verificacao, Entrega): caminho e `arquivo:linha` valem. Secao que cita `arquivo:linha` sem commit registrado diz uma vez em que codigo leu: `Lido em: <hash curto>` (sem PR: `mudancas fora de commit`). Task em dois repositorios: `<repositorio>/arquivo:linha` e um hash por repositorio.
 
 ## Sem subagente
 

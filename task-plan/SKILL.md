@@ -21,7 +21,7 @@ Demanda -> 1 Receber -> 2 Classificar -> 3 Investigar -> 4 Explicar -> 5 Entrevi
 - **Nao escreva codigo de producao.** Codigo de investigacao (reproducao de bug, script de medicao) e permitido. Ele fica em pasta descartavel e nao entra no commit, exceto quando o Design decidir reaproveitar.
 - **Nenhum passo some em silencio.** Passo que nao se aplica fica na lista como `skip: <motivo>`.
 - **Um lugar por fato.** Cada regra ou valor que muda comportamento visivel (limite, unidade, formato, mensagem, quem pode o que) fica por extenso **so no Contrato**. O resto da nota cita o item (`ver C3`). Dois lugares com o mesmo fato acabam com valores diferentes.
-- **Nomes, nao caminhos.** Regra e excecoes em "Nomes e caminhos na nota" de `../task-comum/regras.md`.
+- **Nomes e caminhos:** ver "Nomes e caminhos na nota" de `../task-comum/regras.md`.
 
 ## Skills e contexto de apoio
 

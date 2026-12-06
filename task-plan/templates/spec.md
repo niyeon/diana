@@ -56,7 +56,7 @@ tags: [task]
 <nao bloqueantes; o Design resolve ou ficam para depois>
 
 ## Evidencias da investigacao
-Lido em: <hash curto>
+Lido em: <hash curto da base lida>
 <fix: comando de reproducao, saida antes, causa e evidencia, hipoteses descartadas>
 <refatoracao: contrato, cobertura, estrutura que falta>
 <fatos externos: conclusao + fonte>

@@ -72,7 +72,7 @@ Prototipo existe para responder **uma pergunta**. Sem pergunta, `skip: sem pergu
 - Siga a convencao de nomes que o projeto ja usa.
 - Termo novo do dominio que nao esta no glossario: proponha a definicao, confirme com o usuario e atualize o glossario.
 - Um conceito, um nome. Nao use dois nomes para a mesma coisa.
-- Na nota, cite pelo nome, sem caminho ("Nomes e caminhos na nota" de `../task-comum/regras.md`).
+- Na nota: "Nomes e caminhos na nota" de `../task-comum/regras.md`.
 
 ## 4. Dar forma
 
