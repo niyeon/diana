@@ -23,7 +23,8 @@ roteiro = sys.argv[1]
 dados = json.load(open(roteiro, encoding="utf-8"))
 if sys.argv[3] == "view":
     n = dados["chamadas_view"]
-    resposta = {"codigo": 0, "stdout": dados["heads"][min(n, len(dados["heads"]) - 1)] + "\n"}
+    head = dados["heads"][min(n, len(dados["heads"]) - 1)]
+    resposta = head if isinstance(head, dict) else {"codigo": 0, "stdout": head + "\n"}
     dados["chamadas_view"] = n + 1
 else:
     chamadas = dados["chamadas"]
@@ -96,6 +97,15 @@ class EsperarChecksTest(unittest.TestCase):
         codigo, saida, _, _, _ = self.rodar([VERDE], maximo=60, heads=("antigo",), sha="novo")
         self.assertEqual(codigo, 3)
         self.assertIn("esperar_checks: nenhum check em 60 s", saida)
+
+    def test_com_sha_erro_do_gh_ao_ler_o_pr_para_na_hora(self):
+        codigo, saida, _, tempo, _ = self.rodar([VERDE], heads=(SEM_LOGIN,), sha="novo")
+        self.assertEqual((codigo, tempo), (2, 0))
+        self.assertIn("gh auth login", saida)
+
+    def test_sha_abreviado_casa_com_o_head_completo(self):
+        codigo, _, _, tempo, _ = self.rodar([VERDE], heads=("237c22fbc16b9a27",), sha="237c22f")
+        self.assertEqual((codigo, tempo), (0, 0))
 
     def test_erro_do_gh_para_na_hora_com_a_mensagem(self):
         codigo, saida, chamadas, _, _ = self.rodar([SEM_LOGIN])

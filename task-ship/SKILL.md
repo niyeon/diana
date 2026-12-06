@@ -91,7 +91,7 @@ Sem changelog no projeto: `skip: projeto sem changelog`.
 
 Projeto sem CI: `skip: projeto sem CI`.
 
-1. Depois de cada push, espere os checks do commit novo aparecerem com `python <pasta das skills>/task-comum/esperar_checks.py <pr> --sha <git rev-parse HEAD>` (ate 10 min) e depois terminarem com `gh pr checks <pr> --watch`. O PR fica como esta: a espera e so do script.
+1. Depois de cada push, espere os checks do commit novo aparecerem com `python <pasta das skills>/task-comum/esperar_checks.py <pr> --sha <git rev-parse HEAD>` (ate 10 min) e depois terminarem com `gh pr checks <pr> --watch`. A espera e so do script: nao feche nem reabra o PR, nem faca push so para disparar o CI.
    - Sem check no prazo (saida 3): veja o githubstatus.com (Actions, Webhooks). Com incidente aberto, rode o script uma vez mais; sem incidente, ou persistindo, vai para a Atencao do PR. Nao e tentativa de correcao.
    - Erro do `gh` (saida 2): autenticacao e caso 7; outro erro, rode uma vez mais e, persistindo, vai para a Atencao.
 2. Verde: siga.

@@ -46,18 +46,22 @@ def consultar(pr, gh):
 
 
 def head_do_pr(pr, gh):
+    """("head", sha completo) | ("erro", mensagem)."""
     r = subprocess.run(gh + ["pr", "view", str(pr), "--json", "headRefOid", "-q", ".headRefOid"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return r.stdout.strip() if r.returncode == 0 else None
+    if r.returncode == 0 and r.stdout.strip():
+        return "head", r.stdout.strip()
+    texto = ((r.stdout or "") + (r.stderr or "")).strip()
+    return "erro", texto or "gh saiu com codigo %d" % r.returncode
 
 
 def esperar(pr, maximo=600, intervalo=15, gh=("gh",), agora=time.monotonic, dormir=time.sleep, sha=None):
     inicio = agora()
     while True:
-        if sha and head_do_pr(pr, list(gh)) != sha:
-            estado, valor = "sem checks", 0
-        else:
-            estado, valor = consultar(pr, list(gh))
+        estado, valor = head_do_pr(pr, list(gh)) if sha else ("head", "")
+        if estado == "head":
+            # sha abreviado casa com o head completo
+            estado, valor = consultar(pr, list(gh)) if valor.startswith(sha or "") else ("sem checks", 0)
         if estado == "checks":
             print("esperar_checks: %d checks registrados" % valor)
             return 0
