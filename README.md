@@ -299,7 +299,7 @@ python -m unittest discover scripts/tests
 
 O config (modelo em `scripts/metricas.config.example.json`) tem o caminho do vault, a pasta das tasks, a pasta das concluídas, o ramo do git do vault (padrão `main`) e os repositórios GitHub (`dono/repo`).
 
-**Mesmas definições do painel de confiança.** Quatro indicadores usam exatamente as regras do `.scripts/confianca.py` do vault e saem marcados "(mesma definição do confianca.py)": revisão sem bloqueante, divergências por task, horas do início ao PR e escapes. O recorte também é o dele: notas da pasta de concluídas pela `concluida_em` no mês, fluxo novo e antigo somados, épico, mapa e decisão fora. Mudou a regra lá, mude aqui.
+**Mesmas definições do painel de confiança.** Quatro indicadores usam exatamente as regras do `.scripts/confianca.py` do vault e saem marcados "(mesma definição do confianca.py)": revisão sem bloqueante, divergências por task, horas do início ao PR e escapes. O recorte também é o dele: notas da pasta de concluídas pela `concluida_em` no mês, fluxo novo e antigo somados, épico, mapa e decisão fora. Mudou a regra lá, mude aqui. A linha `verify` vale com ou sem `candidatos`, como no painel; relatórios gerados antes dessa sincronização excluíam as notas com esse campo e podem mudar ao serem gerados novamente.
 
 - **Escapes:** fix concluído no mês com `origem` = ID de task conta como escape daquela task. Fix sem `origem`, ou com `anterior ao fluxo` ou `externa`, fica fora da conta e aparece em "sem dado".
 - **Horas do início ao PR:** do 1º commit `<ID>: plan` ou `<ID>: design` ao 1º `<ID>: ship` (novo); do 1º `<ID>: nova task` ao 1º `PR aberto` ou `publicada` (antigo).

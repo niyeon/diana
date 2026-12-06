@@ -515,7 +515,7 @@ CONF_ORIGEM_TEXTOS = ('anterior ao fluxo', 'externa')  # ORIGEM_TEXTOS do vault-
 CONF_REVISAO_LINHA = r'^Resultado da revisao: corrigir agora (\d+) · opcionais \d+ · descartados \d+ · modo (unica|pipeline)$'
 CONF_EXEC_LINHA = r'^Resultado do exec: precisa de decisao (\d+) · so registro (\d+) · decisoes do coder (\d+)$'
 CONF_VERIFY_LINHA = (r'^- verify: concluido em \d{4}-\d{2}-\d{2} · modo (leve|completo) · rodadas \d+ · bloqueantes (\d+)'
-                     r' · atencao \d+ · refutados \d+ · skips: \S.*$')
+                     r' · atencao \d+ · (?:candidatos \d+ · )?refutados \d+ · skips: \S.*$')
 CONF_BUILD_LINHA = (r'^- build: concluido em \d{4}-\d{2}-\d{2} · modelo \S+ · rodadas \d+ · desvios (\d+)'
                     r' · falhas esperadas \d+ · skips: \S.*$')
 CONF_COMMIT_ANTIGO = r'^(\S+): (nova task|PR aberto|publicada)\b'
