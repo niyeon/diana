@@ -397,6 +397,22 @@ class TestMiniVault(unittest.TestCase):
         self.assertEqual(self.vault.por_id["NOV-001"].fluxo, "novo")
         self.assertEqual(self.vault.por_id["OLD-001"].fluxo, "antigo")
 
+    def test_vault_por_outro_caminho_para_a_mesma_pasta_tem_historico(self):
+        # O git devolve a raiz com o caminho real; o config pode usar um link simbolico (o /tmp do macOS)
+        # ou o nome curto do Windows (C:\Users\RUNNER~1). As duas formas tem de achar o mesmo historico.
+        link = os.path.join(tempfile.mkdtemp(), "vault-por-link")
+        try:
+            os.symlink(self.v.dir, link, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("sistema sem permissao para link simbolico")
+        try:
+            vault = metricas.Vault(link, "Tarefas")
+            vault.carregar_historicos(vault.notas)
+            self.assertEqual(len(vault.por_id["NOV-001"].historico), 6)
+        finally:
+            os.remove(link) if os.path.islink(link) else None
+            shutil.rmtree(os.path.dirname(link), ignore_errors=True)
+
     def test_historico_segue_movimento_de_pasta(self):
         n = self.vault.por_id["NOV-001"]
         self.assertEqual(len(n.historico), 6)  # o 2o verify e commit vazio
