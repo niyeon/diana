@@ -140,7 +140,8 @@ Objetivo: o usuario e o agente com o mesmo entendimento antes da spec. Bloqueant
 4. **Decisao de arquitetura:** registre na documentacao de arquitetura do vault so quando as tres condicoes forem verdadeiras: (a) dificil de reverter, (b) surpreendente sem contexto, (c) resultado de um trade-off real, e **com o OK do usuario** (decisao nova so nasce com OK). Senao, a decisao fica so na nota da task.
 5. **Desenho de fluxo (opcional):** pergunte se o usuario quer. Se sim, use a skill `excalidraw` e salve na pasta de desenhos do projeto.
 6. Escreva a linha `plan` no "Registro de etapas", no formato do template.
-7. Sincronize o vault (commit e push das notas).
+7. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
+8. Sincronize o vault (commit e push das notas).
 
 ## 8. Dividir (so epico e mapa)
 
@@ -150,13 +151,11 @@ Siga o arquivo de tamanho. Para tamanho `task`: `skip: task unica`.
 
 Confira antes de encerrar:
 
-- [ ] Definicao de pronto nas 5 categorias (ou `nao se aplica - motivo`) e Contrato aprovados.
-- [ ] Prova com dado real feita, ou registrada como `nao se aplica` / `indisponivel` com motivo.
+- [ ] Definicao de pronto e Contrato aprovados pelo usuario.
 - [ ] Consumidores listados para item de Contrato que tira ou muda campo.
 - [ ] Nenhuma pergunta bloqueante aberta.
 - [ ] Entendimento confirmado.
-- [ ] Spec salva e vault sincronizado.
-- [ ] Itens pulados registrados com `skip: <motivo>` na nota.
+- [ ] Nota conferida e vault sincronizado.
 
 Mostre: ID, caminho da nota, desenho (se houver), commit do vault.
 

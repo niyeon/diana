@@ -1,4 +1,4 @@
-"""Testes do scripts/conferir_nota.py sobre notas sinteticas.
+"""Testes do task-comum/conferir_nota.py sobre notas sinteticas.
 
 Rodar: python -m unittest discover scripts/tests
 Todos os dados sao inventados.
@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "task-comum")))
 
 import conferir_nota  # noqa: E402
 
@@ -145,6 +145,44 @@ class ConferirNotaTest(unittest.TestCase):
     def test_investigacao_nao_exige_definicao_de_pronto_nem_contrato(self):
         texto = nota(ate="plan", tipo="investigacao").replace("## Contrato", "## Outra")
         self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_investigacao_concluida_no_plan_confere_so_o_plan(self):
+        texto = nota(ate="plan", tipo="investigacao").replace("status: ativa", "status: concluida")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_decisao_e_mapa_concluidos_no_plan_conferem_so_o_plan(self):
+        for troca in (("tipo: feature", "tipo: decisao"), ("tamanho: task", "tamanho: mapa")):
+            with self.subTest(troca=troca[1]):
+                texto = nota(ate="plan").replace("status: ativa", "status: concluida").replace(*troca)
+                self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_mae_de_epico_fecha_sem_build_verify_e_ship(self):
+        texto = nota(ate="close", sem=("design", "build", "verify", "ship"),
+                     registro=[LINHAS_REGISTRO["plan"], LINHAS_REGISTRO["close"]]).replace("tamanho: task",
+                                                                                         "tamanho: epico")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_categoria_nao_se_aplica_com_caixa_nao_conta_como_frase(self):
+        texto = nota(ate="design").replace("- **Limite:** nao se aplica - sem limite",
+                                           "- **Limite:**\n  - [ ] nao se aplica - sem limite")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_frase_com_reticencias_no_texto_nao_e_frase_do_modelo(self):
+        texto = nota(ate="design").replace("Quando A, entao B", "Quando A, entao o titulo e `chore: ...`")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_frase_do_modelo_nao_preenchida_nao_conta(self):
+        texto = nota(ate="plan").replace("- [ ] Quando C, entao D", "- [ ] Quando ..., entao ...")
+        self.assertIn("plan: Definicao de pronto sem as 5 categorias (frase ou 'nao se aplica - motivo')",
+                      conferir_nota.conferir(texto))
+
+    def test_subitem_de_atencao_nao_conta_como_item(self):
+        texto = nota(ate="verify", atencao=5).replace("- item 1", "- item 1\n  - detalhe a\n  - detalhe b")
+        self.assertEqual(conferir_nota.conferir(texto), [])
+
+    def test_estagio_atual_sem_linha_no_registro(self):
+        texto = nota(ate="verify", registro=[LINHAS_REGISTRO[e] for e in ("plan", "design", "build")])
+        self.assertIn("verify: falta a linha no Registro de etapas", conferir_nota.conferir(texto))
 
     def test_mais_de_sete_etapas(self):
         self.assertIn("design: 8 etapas (maximo 7)", conferir_nota.conferir(nota(ate="design", etapas=8)))

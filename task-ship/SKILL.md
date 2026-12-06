@@ -102,6 +102,7 @@ Projeto sem CI: `skip: projeto sem CI`.
 - Frontmatter: `status: em-revisao`, `estagio: ship`, `atualizado`, `pr: [<url>, ...]`.
 - Secao `## Entrega`: branch, PRs (URL), estado do CI, changelog (se houve). Escreva como fato: "PR #12 aberto para develop".
 - Escreva a linha `ship` no "Registro de etapas", no formato do template da spec.
+- Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
 - Sincronize o vault.
 
 ## 8. Licoes do processo
