@@ -24,4 +24,3 @@
 
 ---
 Task: <ID> - <link da nota, se o vault for acessivel> · PR relacionado: <#n no outro repositorio, se houver>
-Elaborado com suporte de IA - Revisado por <revisor do PR>

@@ -1,7 +1,5 @@
 # Contribuir com a Diana
 
-Elaborado com suporte de IA — Revisado por [Nome do Responsável]
-
 ## Principio: erro mecanico vira checagem, nao texto
 
 Cada linha de uma skill disputa a atencao do agente com as outras. Texto longo dilui a atencao, e regra que ninguem tira vira sedimento: fica porque acrescentar parece seguro e tirar parece arriscado.
