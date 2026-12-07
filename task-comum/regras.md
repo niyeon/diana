@@ -23,7 +23,7 @@ Nesses estágios, o agente não pergunta: decide, registra o motivo e segue. Ele
 | 5 | `segredo` | Ship | o diff contém segredo ou dado pessoal |
 | 6 | `conflito na base` | Ship | integrar a base ou publicar direto gera conflito na lógica da task. Conflito mecânico não conta |
 | 7 | `autenticacao` | Ship e Close | falta autenticação para push, PR, consulta do PR ou publicação, ou a ferramenta de publicação recusa |
-| 8 | `vault com erro` | Close | a verificação automática do vault continua com erro causado pelo fechamento, depois do limite de tentativas. O erro é numa nota que o Close editou ou um link quebrado por decisão apagada |
+| 8 | `vault com erro` | Close | a verificação automática do vault continua com erro causado pelo fechamento, depois do limite de tentativas. O erro está numa nota que o Close editou, ou é um link quebrado por uma decisão apagada |
 
 **Permissão negada pelo ambiente.** Sem humano na sessão, ninguém aprova uma permissão. Comando, pasta ou rede negados pelo ambiente param na hora, no caso 3, com o comando negado no motivo. Isso não conta como tentativa de correção, e o agente não tenta de novo.
 
@@ -47,7 +47,7 @@ A unidade é a **tentativa de correção**: uma correção completa e conferida.
 Duas situações não são linhas da tabela:
 
 - **Erro dentro do subagente:** o subagente tenta o mesmo erro no máximo 2 vezes e devolve o relatório. Isso faz parte da tentativa do líder, não é tentativa própria.
-- **CI vermelho não causado pelo diff,** como instabilidade, infraestrutura ou falha que já existe na base: rode de novo o que falhou, sem commit novo. No GitHub Actions, use `gh run rerun <run-id> --failed`. O run-id está no `link` de `gh pr checks <pr> --json name,state,link`, e o acompanhamento é com `gh run watch <run-id> --exit-status`. Sem como rodar de novo, ou se persistir, o fato vai para a Atenção do PR. Isso não é tentativa de correção e não para.
+- **CI vermelho não causado pelo diff,** como instabilidade, infraestrutura ou falha que já existe na base: rode de novo o que falhou **uma vez**, sem commit novo. No GitHub Actions, use `gh run rerun <run-id> --failed`. O run-id está no `link` de `gh pr checks <pr> --json name,state,link`, e o acompanhamento é com `gh run watch <run-id> --exit-status`. Sem como rodar de novo, ou se persistir, o fato vai para a Atenção do PR. Isso não é tentativa de correção e não para.
 
 ## Saída de toda parada
 
@@ -66,7 +66,7 @@ RESULTADO: <build|verify|ship|close> bloqueada - caso <n> (<nome>): <motivo em u
 
 **Caso 0 por estágio anterior não concluído:** deixe a nota como está. Ela pode estar no meio de outro estágio.
 
-**Build, Verify e Ship sem nota escolhida,** quando o passo 0 roda sem argumento e acha nenhuma candidata ou mais de uma: deixe todas as notas como estão. Liste as candidatas no motivo, ou diga que não há nenhuma: `RESULTADO: build bloqueada - caso 0 (entrada): nota ambigua: <nota 1>, <nota 2>`.
+**Build, Verify e Ship sem nota escolhida,** quando o passo 0 roda sem argumento e não acha nenhuma candidata ou acha mais de uma: deixe todas as notas como estão. Liste as candidatas no motivo, ou diga que não há nenhuma: `RESULTADO: build bloqueada - caso 0 (entrada): nota ambigua: <nota 1>, <nota 2>`.
 
 O estágio que conclui encerra com `RESULTADO: <estagio> concluido - <resumo>`, no formato do passo final da skill.
 
@@ -80,14 +80,17 @@ RESULTADO: close bloqueada - fechadas <N>, em revisao <N>, pausadas <N>, paradas
 
 ## Reentrada depois de `bloqueada`
 
-Por caso: quem resolve e quem roda de novo.
+| Caso | Quem resolve | Quem roda de novo |
+|---|---|---|
+| 0, nota ambígua ou ausente | o humano indica a nota | o orquestrador roda o mesmo estágio, com a nota como argumento |
+| 0, estágio anterior não concluído | ninguém: a nota não foi alterada | o orquestrador roda o estágio anterior. Se ele é Plan ou Design, chama o humano. O Close só roda depois do merge |
+| 0, os demais (dependência, branch, mudança fora de commit) | o humano resolve e marca `status: ativa`. Na mudança fora de commit, faz commit ou descarta | o orquestrador roda o mesmo estágio |
+| 1 (`o que`) | o humano roda o Plan e o Design de novo (abaixo) | o orquestrador roda o Build, na mesma branch ("Regras da retomada") |
+| 2 a 7 | o humano resolve o ambiente, a permissão ou o conflito e marca `status: ativa`. No Close, marca `status: em-revisao` | o orquestrador roda o mesmo estágio que parou |
+| 8 (Close) | o humano corrige o vault e marca `status: em-revisao` (abaixo) | o orquestrador ou a rotina agendada roda o Close |
 
-- **Caso 0, nota ambígua ou ausente:** o humano indica a nota. O orquestrador roda o mesmo estágio, com a nota como argumento.
-- **Caso 0, estágio anterior não concluído:** ninguém resolve, porque a nota não foi alterada. O orquestrador roda o estágio anterior. Se ele é Plan ou Design, o orquestrador chama o humano. O Close só roda depois do merge.
-- **Caso 0, os demais** (dependência, branch, mudança fora de commit): o humano resolve e marca `status: ativa`. Na mudança fora de commit, ele faz commit ou descarta. Roda de novo o mesmo estágio.
-- **Caso 1 (`o que`):** o humano roda `/task-plan <nota>` com o orquestrador. O Plan retoma a **mesma** nota e atualiza o Contrato, a `Definicao de pronto` e o que mais for preciso. Depois o humano roda `/task-design <nota>`, que revisa o Design e pede a aprovação de novo. Roda de novo o Build, na mesma branch ("Regras da retomada").
-- **Casos 2 a 7:** o humano resolve o ambiente, a permissão ou o conflito e marca `status: ativa`. No Close, marca `status: em-revisao`. Roda de novo o mesmo estágio que parou.
-- **Caso 8 (Close):** o Close já desfez o fechamento, no passo 6 do `/task-close`: a nota voltou à pasta e ao estado de antes, com `status: bloqueada`. O humano corrige o vault e marca `status: em-revisao`. O orquestrador ou a rotina agendada roda o Close de novo.
+- **Caso 1:** o humano roda `/task-plan <nota>` com o orquestrador. O Plan retoma a **mesma** nota e atualiza o Contrato, a `Definicao de pronto` e o que mais for preciso. Depois o humano roda `/task-design <nota>`, que revisa o Design e pede a aprovação de novo.
+- **Caso 8:** o Close já desfez o fechamento, no passo 6 do `/task-close`. A nota voltou à pasta e ao estado de antes, com `status: bloqueada`.
 
 **Regras da retomada:**
 
@@ -107,7 +110,7 @@ Por caso: quem resolve e quem roda de novo.
 Um problema de **como** não volta ao estágio anterior. São o bloqueante do Verify, o vermelho depois de integrar a base, o CI vermelho pelo diff e o pedido de mudança no PR aberto. O estágio que achou o problema corrige ali mesmo:
 
 1. Dispare um **subagente novo** com o brief do Build no **modo correção** (`../task-build/templates/brief-subagente.md`). O subagente anterior não continua.
-2. Confira a correção como no passo 4 do Build: os testes do plano estão intactos. Rode de novo testes, lint e build e compare com a linha de base. Registre o teste de regressão do relatório na seção `Desvios` do Design, com o título do modo correção do brief.
+2. Confira a correção como no passo 4 do Build. Confira que os testes do plano estão intactos. Rode de novo testes, lint e build e compare com a linha de base. Registre o teste de regressão do relatório na seção `Desvios` do Design, com o título do modo correção do brief.
 3. **Ataque à correção:** rode o Atacante do diff sobre o diff da correção, com o brief de `../task-verify/referencias/revisores.md`, numa cópia isolada ("Cópia isolada" do `/task-verify`, passo 3). No Ship, isso vem antes do push. Achado provado por execução: nova tentativa de correção.
 4. Cada commit da correção tem o rodapé `Task: <ID>` ("Conferencia do rodape" de `../task-ship/referencias/commits.md`).
 5. Confira de novo só o que motivou a correção.
