@@ -21,7 +21,7 @@ python -m unittest discover scripts/tests
 O CI (`.github/workflows/testes.yml`) roda os mesmos testes e o limite de tamanho em Linux e Windows em todo PR.
 
 - **Checagem nova:** prove que ela pega o erro. Rode uma vez com o codigo quebrado de proposito e veja o teste falhar.
-- **Texto de skill:** simule. Rode a skill antiga e a nova sobre a mesma nota ficticia, cada uma num agente novo, e compare as decisoes. Se a mudanca so simplifica o texto, as decisoes tem que ser iguais.
+- **Texto de skill:** escreva segundo o `ESTILO.md` e simule. Rode a skill antiga e a nova sobre a mesma nota ficticia, cada uma num agente novo, e compare as decisoes. Se a mudanca so simplifica o texto, as decisoes tem que ser iguais.
 - **Revisao:** um agente de contexto limpo revisa o diff com as fontes (issue, nota, referencias). Ele nao recebe a conclusao de quem escreveu.
 
 ## Depois do merge
