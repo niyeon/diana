@@ -59,7 +59,7 @@ Um teste, novo ou existente, falha por um **bug real que não é desta task**:
 
 1. Deixe o bug sem correção, porque o escopo cresceria. Deixe o teste sem alteração e sem pulo.
 2. Marque o teste como **falha esperada** no recurso do framework, como `test.fails` no Vitest ou `xfail` no pytest. Ponha um comentário que aponta a linha nos débitos do projeto.
-3. Acrescente a linha na lista de débitos do projeto, na seção de bugs conhecidos se houver, com link para a task.
+3. Acrescente a linha na lista de débitos do projeto, na seção de bugs conhecidos se houver. A linha se entende sozinha: o que falha, onde, por que importa e o ID da task. O Close troca o ID pelo link de origem.
 
 A falha esperada passa enquanto o bug existe e **quebra quando alguém o corrige**. Quem corrigir troca por teste normal e apaga a linha do débito.
 

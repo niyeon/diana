@@ -4,7 +4,7 @@ Uma entrada por licao. Acrescente no fim da nota de licoes do vault (local defin
 
 ```markdown
 ### <AAAA-MM-DD> - <ID da task> - <titulo curto>
-- **O que aconteceu:** <fato, com ponteiro: commit, secao da nota, rodada>
+- **O que aconteceu:** <fato, com ponteiro: commit, PR, rodada>
 - **Custo:** <rodadas extras, parada, tempo>
 - **Proposta:** <checagem automatica | contexto do projeto | ajuste na skill> - <o que exatamente>
 - **Status:** proposta

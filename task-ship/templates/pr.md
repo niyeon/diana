@@ -23,4 +23,4 @@
 <so se o Verify registrou alguma. Senao, a secao sai.>
 
 ---
-Task: <ID> - <link da nota, se o vault for acessivel> · PR relacionado: <#n no outro repositorio, se houver>
+Task: <ID> · PR relacionado: <#n no outro repositorio, se houver>
