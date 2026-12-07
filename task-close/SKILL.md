@@ -47,8 +47,8 @@ Para cada task, consulte cada PR da nota com `gh pr view <url> --json state,merg
 
 1. Abra só as notas de arquitetura que a task afetou.
 2. Escreva só o que o código não mostra sozinho. São as fronteiras entre módulos e sistemas, as integrações, os fluxos que atravessam repositórios, as convenções e as restrições que não aparecem no código. O detalhe que o código já diz fica no código.
-3. Descreva **como o sistema é hoje**. A história da mudança fica no PR.
-4. Acrescente o que é novo e corrija o que ficou desatualizado, no nível do item 2: um módulo novo entra como fronteira e papel, não com os detalhes dele. Mexa só no trecho afetado.
+3. Descreva **como o sistema é hoje**. A história da mudança fica no link de origem.
+4. Acrescente o que é novo e corrija o que ficou desatualizado, no nível do item 2. Um módulo novo entra como fronteira e papel, sem os detalhes dele. Mexa só no trecho afetado.
 5. O projeto usa mapas ou índices como gabarito de revisão, como pontos de log ou de auditoria? Atualize-os se a task mexeu neles.
 
 ## 3. Decisões
@@ -61,7 +61,11 @@ Uma decisão de arquitetura só nasce com o OK do usuário, no Plan ou no Design
    2. Confira que a decisão nova cita a abordagem antiga em "Opções consideradas", com o motivo de ter sido abandonada. Faltou: acrescente a linha com o motivo registrado na nota da task. Sem motivo registrado: siga o item 3.
    3. Apague a decisão antiga. O git guarda o texto dela.
    4. Troque os links para a decisão antiga pela decisão nova.
-3. **A task mudou uma decisão antiga, e não há decisão nova que a substitua por inteiro?** Mantenha a decisão antiga. Acrescente logo abaixo do título o aviso `> [!warning] Mudou em <link de origem>. Decisao nova proposta, aguardando o OK do usuario.` Liste no relatório a **proposta** de decisão nova, para o OK do usuário.
+3. **A task mudou uma decisão antiga, e nenhuma decisão nova a substitui por inteiro?** Mantenha a decisão antiga e acrescente um aviso logo abaixo do título:
+   - sem decisão nova registrada: `> [!warning] Mudou em <link de origem>. Decisao nova proposta, aguardando o OK do usuario.`;
+   - com decisão nova que não cobre tudo ou não tem o motivo: `> [!warning] Mudou em <link de origem>. A decisao [[<nova>]] nao cobre tudo; complemento proposto, aguardando o OK do usuario.`
+
+   Liste no relatório a **proposta**, de decisão nova ou de complemento da registrada, para o OK do usuário.
 
 ## 4. Débitos e pendências
 
