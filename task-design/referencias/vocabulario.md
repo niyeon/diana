@@ -1,25 +1,25 @@
-# Vocabulario de forma
+# Vocabulário de forma
 
-Use estes termos exatamente. Linguagem consistente e o objetivo.
+Use estes termos exatamente. Uma linguagem consistente é o objetivo.
 
 | Termo | Significado |
 |---|---|
-| **Modulo** | Qualquer coisa com interface e implementacao: funcao, classe, pacote, fatia que atravessa camadas. |
-| **Interface** | Tudo o que o chamador precisa saber para usar o modulo corretamente: assinatura, invariantes, ordem de chamada, modos de erro, configuracao obrigatoria, desempenho. Nao e so a assinatura. |
-| **Implementacao** | O codigo dentro do modulo. |
-| **Profundidade** | Quanto comportamento o chamador (ou o teste) acessa por unidade de interface que precisa aprender. **Profundo**: muito comportamento atras de interface pequena. **Raso**: interface quase tao complexa quanto a implementacao. Evite modulos rasos. |
-| **Seam** | Lugar onde o comportamento pode ser trocado sem editar o codigo daquele lugar. E onde fica a interface. Onde colocar o seam e uma decisao propria. |
-| **Adapter** | Coisa concreta que satisfaz a interface num seam (ex.: repositorio MongoDB, fake em memoria). |
+| **Módulo** | Qualquer coisa com interface e implementação: função, classe, pacote, fatia que atravessa camadas. |
+| **Interface** | Tudo o que o chamador precisa saber para usar o módulo corretamente: assinatura, invariantes, ordem de chamada, modos de erro, configuração obrigatória, desempenho. Não é só a assinatura. |
+| **Implementação** | O código dentro do módulo. |
+| **Profundidade** | Quanto comportamento o chamador ou o teste acessa por unidade de interface que precisa aprender. Um módulo **profundo** tem muito comportamento atrás de uma interface pequena. Um módulo **raso** tem interface quase tão complexa quanto a implementação. Evite módulos rasos. |
+| **Seam** | Lugar onde o comportamento pode ser trocado sem editar o código daquele lugar. É onde fica a interface. Onde pôr o seam é uma decisão própria. |
+| **Adapter** | Coisa concreta que satisfaz a interface num seam, como um repositório MongoDB ou um fake em memória. |
 
 ## Regras
 
-- **Teste da exclusao:** imagine apagar o modulo. Se a complexidade some, ele era so repasse. Se a complexidade reaparece em varios chamadores, ele se paga.
-- **A interface e a superficie de teste:** chamador e teste passam pelo mesmo seam. Se o teste precisa passar por tras da interface, a forma do modulo provavelmente esta errada.
-- **Um adapter = seam hipotetico. Dois adapters = seam real.** Nao crie seam se nada varia nele.
-- **Profundidade e propriedade da interface:** um modulo profundo pode ter partes pequenas por dentro. Elas so nao fazem parte da interface.
+- **Teste da exclusão:** imagine apagar o módulo. A complexidade some? Ele só repassava. A complexidade reaparece em vários chamadores? Ele se paga.
+- **A interface é a superfície de teste:** o chamador e o teste passam pelo mesmo seam. O teste precisa passar por trás da interface? A forma do módulo provavelmente está errada.
+- **Um adapter é um seam hipotético. Dois adapters são um seam real.** Crie seam só onde algo varia.
+- **Profundidade é propriedade da interface:** um módulo profundo pode ter partes pequenas por dentro. Elas só não fazem parte da interface.
 
 ## Para facilitar o teste
 
-1. **Receba dependencias, nao crie.** `processar(pedido, gateway)` e testavel; `new Gateway()` dentro da funcao nao e.
-2. **Retorne resultado, evite efeito colateral.** `calcularDesconto(carrinho): Desconto` e testavel; `aplicarDesconto(carrinho): void` que altera o carrinho e menos.
-3. **Interface pequena.** Menos metodos e menos parametros = menos testes e setup mais simples.
+1. **Receba as dependências, não as crie.** `processar(pedido, gateway)` é testável. `new Gateway()` dentro da função não é.
+2. **Retorne um resultado e evite efeito colateral.** `calcularDesconto(carrinho): Desconto` é testável. `aplicarDesconto(carrinho): void`, que altera o carrinho, é menos.
+3. **Interface pequena.** Menos métodos e menos parâmetros dão menos testes e um setup mais simples.

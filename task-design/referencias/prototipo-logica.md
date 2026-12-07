@@ -1,23 +1,23 @@
-# Prototipo de logica
+# Protótipo de lógica
 
-Responde "essa regra, esse modelo de estados ou essa forma de dados aguenta os casos reais?". Gera **um arquivo HTML unico** que qualquer pessoa abre com dois cliques e opera com botoes.
+Responde "essa regra, esse modelo de estados ou essa forma de dados aguenta os casos reais?". Gera **um arquivo HTML único**, que qualquer pessoa abre com dois cliques e opera com botões.
 
 ## Passos
 
-1. **Escreva a pergunta** no topo da pagina, visivel (nao so em comentario).
-2. **Isole a logica num modulo puro** dentro de um `<script>`: sem DOM, sem `document`. A pagina chama o modulo; nada vai no sentido contrario. Escolha a forma que responde a pergunta:
+1. **Escreva a pergunta** no topo da página, visível, e não só num comentário.
+2. **Isole a lógica num módulo puro** dentro de um `<script>`, sem DOM e sem `document`. A página chama o módulo, e nada vai no sentido contrário. Escolha a forma que responde à pergunta:
    - reducer `(estado, acao) => estado`, para eventos discretos;
-   - maquina de estados, quando "quais acoes sao permitidas agora" faz parte da pergunta;
-   - funcoes puras sobre um tipo simples, quando nao ha estado atual.
-3. **Monte a pagina** em linguagem do dominio, nao do codigo:
-   1. titulo e a pergunta em uma linha;
-   2. **estado atual** em painel legivel (campos com rotulo, nao JSON cru), atualizado a cada clique, destacando o que mudou;
-   3. **botoes livres**, um por acao, sempre disponiveis;
-   4. **roteiros guiados**, um por aba: descricao do cenario e os botoes na ordem. Cada roteiro comeca de um estado inicial conhecido. Inclua: caminho feliz, caso de borda dificil, tentativa de algo que deveria ser proibido.
-4. HTML, CSS e JS inline, sem framework, sem servidor. Visual limpo, sem animacao.
-5. Entregue o arquivo. Os momentos uteis sao "espera, isso nao deveria ser possivel" e "eu achava que X seria diferente": sao erros na ideia, encontrados antes do codigo.
+   - máquina de estados, quando "quais ações são permitidas agora" faz parte da pergunta;
+   - funções puras sobre um tipo simples, quando não há estado atual.
+3. **Monte a página** em linguagem do domínio, não do código:
+   1. o título e a pergunta numa linha;
+   2. o **estado atual** num painel legível, com campos rotulados em vez de JSON cru. Ele se atualiza a cada clique e destaca o que mudou;
+   3. **botões livres**, um por ação, sempre disponíveis;
+   4. **roteiros guiados**, um por aba, com a descrição do cenário e os botões na ordem. Cada roteiro começa de um estado inicial conhecido. Inclua o caminho feliz, um caso de borda difícil e a tentativa de algo que deveria ser proibido.
+4. Use HTML, CSS e JS inline, sem framework e sem servidor. O visual é limpo e sem animação.
+5. Entregue o arquivo. Os momentos úteis são "espera, isso não deveria ser possível" e "eu achava que X seria diferente". São erros na ideia, encontrados antes do código.
 
 ## Depois da resposta
 
-- Registre na nota: pergunta, cenarios testados, resposta.
-- O modulo puro validado pode ser levado para o codigo real no Build (com testes). A pagina HTML fica na branch `prototype/<ID>`.
+- Registre na nota a pergunta, os cenários testados e a resposta.
+- O módulo puro validado pode ser levado ao código real no Build, com testes. A página HTML fica na branch `prototype/<ID>`.
