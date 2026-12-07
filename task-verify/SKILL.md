@@ -30,7 +30,7 @@ Nota (build concluido) -> 1 Preparar -> 2 App real -> 3 Revisar (paralelo) -> 4 
 
 ## 0. Conferir a entrada
 
-Toda parada deste passo é o caso 0, com a linha de resultado.
+Toda parada deste passo é o caso 0 de `../task-comum/regras.md`, com a linha de resultado.
 
 1. Sem argumento: resolva a task ativa como no Build.
 2. Confira que a nota tem `estagio: build` concluído. Senão, pare: o Build não terminou.
@@ -49,7 +49,7 @@ Toda parada deste passo é o caso 0, com a linha de resultado.
 Este é o portão. Siga `referencias/app-real.md`.
 
 1. Para cada critério de pronto, use a linha da coluna `Comprovacao no app` do Design e a skill `verify` do projeto.
-2. O resultado de cada critério é `comprovado`, `falhou` ou `nao comprovado`, com o motivo e a evidência.
+2. O resultado de cada critério é `comprovado`, `falhou` ou `nao comprovado`, com a evidência. Para `nao comprovado`, registre também o motivo.
 3. `falhou` é bloqueante. Vá direto ao passo 5, sem gastar revisão.
 4. `nao comprovado` porque o projeto não tem skill `verify` ou o caminho não é alcançável não bloqueia. Vira item de Atenção, com o roteiro manual pronto.
 5. A task produziu um número, como tempo, throughput ou tamanho? Aplique as perguntas de números de `referencias/app-real.md`.
@@ -65,7 +65,7 @@ Dispare os revisores **ao mesmo tempo**, cada um em contexto limpo, com os brief
 | Ataque ao diff | sempre | Sonnet. No modo completo, Opus e Sonnet |
 | Raio de impacto | só se o diff toca módulo compartilhado, contrato de API, schema, configuração ou dependência | Sonnet |
 
-**Modo completo:** use quando o diff é grande ou a área é sensível, como autenticação, permissão, pagamento, migração e dados de cliente. Escolha sozinho e registre o motivo.
+**Modo completo:** use quando o diff é grande ou a área é sensível: autenticação, permissão, pagamento, migração ou dados de cliente. Escolha sozinho e registre o motivo.
 
 **Cópia isolada.** Revisor ou verificador que executa código trabalha numa cópia isolada do código. A branch da task fica intocada.
 
@@ -85,7 +85,7 @@ Dispare os revisores **ao mesmo tempo**, cada um em contexto limpo, com os brief
 
 1. **Deduplique** os candidatos dos revisores.
 2. **Refute de graça,** você mesmo e sem agente, o que contradiz uma decisão registrada na nota ou um desvio já registrado. Guarde o motivo.
-3. Para cada sobrevivente, dispare um **verificador** de contexto limpo, com o brief de `referencias/revisores.md`. Use Sonnet, e Opus para segurança ou dados. O veredito é `CONFIRMADO`, com prova por `arquivo:linha` ou execução; `REFUTADO`, com prova; ou `PLAUSIVEL`, sem prova.
+3. Para cada sobrevivente, dispare um **verificador** de contexto limpo, com o brief de `referencias/revisores.md`. Use Sonnet, e Opus para segurança ou dados. O veredito é um destes três: `CONFIRMADO`, com prova por `arquivo:linha` ou execução. `REFUTADO`, com prova. `PLAUSIVEL`, sem prova.
 4. Achado do ataque ao diff só existe se veio com uma execução que mostra a falha.
 
 ## 5. Classificar
@@ -132,4 +132,4 @@ Formato: problema, onde aparece, proposta, benefício e esforço estimado (P, M 
 4. Frontmatter: `estagio: verify` e `atualizado`. Escreva a linha `verify` no `Registro de etapas`, no formato do template da spec. `candidatos` é o total depois da deduplicação, e `refutados` sai desse total.
 5. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
 6. Sincronize o vault.
-7. **Encerre com a linha de resultado.** A última linha da resposta é `RESULTADO: verify concluido - <bloqueantes corrigidos N, atencao N>`. Quem chama o `/task-ship` é o orquestrador: ele lê essa linha e o estado da nota.
+7. **Encerre com a linha de resultado.** A última linha da resposta é `RESULTADO: verify concluido - <bloqueantes corrigidos N, atencao N>`. Termine nessa linha, sem chamar o `/task-ship`: as skills do fluxo só rodam quando chamadas de fora. O orquestrador lê essa linha e o estado da nota.

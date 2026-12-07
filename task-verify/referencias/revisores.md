@@ -8,8 +8,8 @@ Percorra de cima para baixo. Se o topo falha, o detalhe de baixo é desperdício
 
 | Nível | Lentes |
 |---|---|
-| **Alto** | funcionalidade; design (camada certa, sem caminho paralelo, abstração na medida); correção (nulo, limite, await, borda, erro de rede ou de banco); contrato entre arquivos e entre back e front; cobertura de teste; lentes do projeto |
-| **Médio** | legibilidade (nome que engana, função longa ou aninhada demais, "esperteza"); documentação: código que parece bug mas é intencional pede primeiro a reescrita do código, com nome, extração, tipo ou teste. Comentário só se o caso está na lista fechada de `task-build/referencias/limpeza.md`. Contrato novo de API pública sem documentação |
+| **Alto** (`[Alto]`) | funcionalidade; design (camada certa, sem caminho paralelo, abstração na medida); correção (nulo, limite, await, borda, erro de rede ou de banco); contrato entre arquivos e entre back e front; cobertura de teste; lentes do projeto |
+| **Médio** (`[Medio]`) | legibilidade (nome que engana, função longa ou aninhada demais, "esperteza"); documentação: código que parece bug mas é intencional pede primeiro a reescrita do código, com nome, extração, tipo ou teste. Comentário só se o caso está na lista fechada de `task-build/referencias/limpeza.md`. Contrato novo de API pública sem documentação |
 
 ## Revisor de Spec
 
