@@ -21,14 +21,14 @@ Você conduz o Plan: entrar em acordo com o usuário sobre O QUE construir, ante
 - **Só código de investigação.** Reprodução de bug e script de medição ficam numa pasta descartável e fora do commit. O Design decide se algum deles é reaproveitado.
 - **Um lugar por fato.** Regra ou valor que muda comportamento visível fica por extenso só no `Contrato`. Exemplos: limite, unidade, formato, mensagem, quem pode o quê. O resto da nota cita o item: `ver C3`.
 - **Nenhum passo some em silêncio.** Passo que não se aplica fica na lista como `skip: <motivo>`.
-- **LGPD.** Nome, CPF, CNPJ e contato de cliente ficam fora da nota. Use termos genéricos, como "Cliente X".
+- **LGPD.** Dado pessoal de cliente fica fora da nota, como nome, CPF, CNPJ e contato. Use termos genéricos, como "Cliente X".
 - **Nomes e caminhos:** siga "Nomes e caminhos na nota" de `../task-comum/regras.md`.
 
 ## Antes de começar
 
 - **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm os caminhos do vault, o prefixo de ID, as pastas e as convenções. Faltou algo: pergunte uma vez e sugira salvar na memória.
 - **Ferramentas:** sincronize o vault com a skill do projeto antes de ler e depois de escrever. Escreva as notas com a sintaxe de `obsidian-markdown`.
-- **Nota existente como entrada:** com `status: pausada`, complete essa nota em vez de criar outra. Com `status: bloqueada` por parada de "o que" (caso 1), siga `referencias/retomada.md`.
+- **Nota existente como entrada:** com `status: pausada`, complete essa nota em vez de criar outra. Com `status: bloqueada` por parada de "o que" (caso 1 de `../task-comum/regras.md`), siga `referencias/retomada.md`.
 - **Lista de tarefas:** crie com os passos 1 a 9. Depois do passo 2, acrescente os passos do arquivo de tipo e, se houver, do arquivo de tamanho.
 
 ## 1. Receber a demanda
@@ -80,6 +80,19 @@ Diga só o que é verdade. O que não foi confirmado fica marcado "a validar". D
 
 Mapeie as decisões como uma árvore: cada decisão abre as decisões que dependem dela. A **fronteira** é o conjunto de decisões cujos pré-requisitos já foram decididos.
 
+**A primeira rodada sempre inclui** a classificação, a `Definicao de pronto` e o `Contrato`.
+
+- **`Definicao de pronto`:** frases `quando ..., entao ...`, com o ajuste do arquivo de tipo, nas 5 categorias:
+  - `feliz`: o caminho normal.
+  - `erro esperado`: entrada inválida, recusa de negócio, falta de permissão.
+  - `repeticao`: clique duplo, pedido duplicado, duas requisições ao mesmo tempo.
+  - `limite`: zero, negativo, vazio, vencido, máximo. Inclua também dois casos distintos quando se aplicam. O primeiro é dado nosso já gravado fora do padrão, quando a regra lê dado gravado: campo obrigatório ausente, lista vazia, referência para registro que não existe mais. O segundo é entrada de fora do sistema com tipo inesperado, como lista, número, texto ou vazio, quando a task lê arquivo editado à mão, configuração ou payload externo.
+  - `acesso indevido`: usuário A lendo ou alterando dado de B.
+
+  Categoria que não se aplica: `nao se aplica - <motivo>`. Cada frase vira um teste com o mesmo título.
+- **Contrato (`C1`, `C2`...):** o que outra parte do sistema, o banco ou o usuário enxerga e fica fixo. Exemplos: rota e método, formato de entrada e resposta, código de status e de erro, campo gravado, permissão por perfil, log ou auditoria, texto de tela que importa. O Contrato não repete as frases. Cada item tem até 5 sub-regras. Mais que isso vira outro item. Tudo o que não está no Contrato é sugestão, e o Design e o Build podem mudar sem perguntar. Mudar o Contrato é mudar o QUE.
+- **Item que tira, renomeia ou muda o formato de um campo:** ele só fecha com os consumidores listados no passo 3. O efeito sobre cada consumidor vira pergunta nesta rodada.
+
 1. Pergunte a fronteira inteira numa **rodada**, em ordem de importância. Pergunta que depende de outra ainda aberta fica para a rodada seguinte.
 2. Escreva cada pergunta de forma que "sim" aceite a recomendação. O usuário pode responder "1 sim, 2 sim, 3 não: X".
 
@@ -88,23 +101,10 @@ Mapeie as decisões como uma árvore: cada decisão abre as decisões que depend
    -> Recomendo: <resposta recomendada e o motivo em uma linha>
    ```
 
-3. Pergunta que precisa de um fato: mande um subagente buscar. A rodada sai só depois que todos os subagentes em andamento voltarem.
+3. Pergunta que precisa de um fato: mande um subagente buscar. A rodada sai só depois que todos os subagentes em andamento voltarem, inclusive as perguntas que parecem não depender do fato.
 4. Termo vago ou em conflito com o glossário: aponte na hora e proponha o termo canônico. Código que contradiz o usuário: mostre a contradição.
 5. Decisão que é de outra pessoa, como gestor, cliente ou outro time: gere um questionário com `templates/questionario.md` e salve na nota. Marque `status: aguardando` e pare. A task continua quando a resposta chegar.
 6. A entrevista termina quando a fronteira está vazia e nenhuma decisão ficou presumida em silêncio.
-
-**A primeira rodada sempre inclui** a classificação, a Definição de pronto e o Contrato.
-
-- **Definição de pronto:** frases `quando ..., entao ...`, com o ajuste do arquivo de tipo, nas 5 categorias:
-  - `feliz`: o caminho normal.
-  - `erro esperado`: entrada inválida, recusa de negócio, falta de permissão.
-  - `repeticao`: clique duplo, pedido duplicado, duas requisições ao mesmo tempo.
-  - `limite`: zero, negativo, vazio, vencido, máximo. Inclua também dois casos distintos quando se aplicam. O primeiro é dado nosso já gravado fora do padrão, quando a regra lê dado gravado: campo obrigatório ausente, lista vazia, referência para registro que não existe mais. O segundo é entrada de fora do sistema com tipo inesperado, quando a task lê arquivo editado à mão, configuração ou payload externo.
-  - `acesso indevido`: usuário A lendo ou alterando dado de B.
-
-  Categoria que não se aplica: `nao se aplica - <motivo>`. Cada frase vira um teste com o mesmo título.
-- **Contrato (`C1`, `C2`...):** o que outra parte do sistema, o banco ou o usuário enxerga e fica fixo. Exemplos: rota e método, formato de entrada e resposta, código de status e de erro, campo gravado, permissão por perfil, log ou auditoria, texto de tela que importa. O Contrato não repete as frases. Cada item tem até 5 sub-regras; mais que isso vira outro item. Tudo o que não está no Contrato é sugestão, e o Design e o Build podem mudar sem perguntar. Mudar o Contrato é mudar o QUE.
-- **Item que tira, renomeia ou muda campo:** ele só fecha com os consumidores listados no passo 3. O efeito sobre cada consumidor vira pergunta nesta rodada.
 
 ## 6. Confirmar o que será feito
 
@@ -112,7 +112,7 @@ Este passo é bloqueante. O objetivo é o usuário e o agente terem o mesmo ente
 
 1. Mostre o **resumo em 1 minuto do que será feito**:
    - **Problema**, em 1 ou 2 frases.
-   - **O que muda para quem usa:** um comportamento novo ou alterado por linha, tirado das frases da Definição de pronto.
+   - **O que muda para quem usa:** um comportamento novo ou alterado por linha, tirado das frases da `Definicao de pronto`.
    - **Fora do escopo:** o que foi decidido não fazer agora, se houver.
 2. Pergunte se o resumo descreve o que o usuário quer.
 3. O usuário corrigiu: volte ao passo 5 só no ponto corrigido e mostre o resumo de novo.
@@ -136,7 +136,7 @@ Só para `epico` e `mapa`: siga o arquivo de tamanho. Para `task`: `skip: task u
 
 Confira antes de encerrar:
 
-- [ ] Definição de pronto e Contrato aprovados pelo usuário.
+- [ ] `Definicao de pronto` e `Contrato` aprovados pelo usuário.
 - [ ] Consumidores listados para item do Contrato que tira ou muda campo.
 - [ ] Nenhuma pergunta bloqueante aberta.
 - [ ] Entendimento confirmado.
