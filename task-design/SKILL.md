@@ -109,7 +109,9 @@ Leia `referencias/vocabulario.md` antes deste passo.
 
 1. **No máximo 7 etapas de trabalho.** Precisa de mais? A task é grande demais: volte ao `/task-plan` e divida em épico.
 2. Ordene assim:
-   1. remoção de código morto e refatoração prévia: "torne a mudança fácil, depois faça a mudança fácil". No `fix`, a ordem é: a. a refatoração prévia, se houver, com os testes verdes. b. O teste de reprodução, vermelho de propósito. c. A correção. Na `refatoracao`, a etapa 1 é a trava;
+   1. remoção de código morto e refatoração prévia: "torne a mudança fácil, depois faça a mudança fácil".
+      - No `fix`: a) refatoração prévia, se houver, com os testes verdes; b) teste de reprodução, vermelho de propósito; c) correção.
+      - Na `refatoracao`, a etapa 1 é a trava.
    2. a parte de maior risco ou incerteza;
    3. o resto.
 3. Cada etapa diz **o que muda**, **onde** (o módulo, pelo nome) e **qual teste fica verde** ao fim dela.
