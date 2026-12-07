@@ -103,7 +103,7 @@ Problema de **como** (bloqueante do Verify, vermelho depois de integrar a base, 
 
 1. Dispare um **subagente novo** com o brief do Build no **modo correcao** (`../task-build/templates/brief-subagente.md`). Nao continue um subagente anterior.
 2. Confira a correcao como no passo 4 do Build: testes do plano intactos; rode de novo testes, lint e build e compare com a linha de base. Registre o teste de regressao do relatorio na secao "Desvios" do Design (titulo: modo correcao do brief).
-3. **Ataque a correcao:** rode o Atacante do diff sobre o diff da correcao, com o brief de `../task-verify/referencias/revisores.md`, numa copia isolada (ver "Copia isolada" do `/task-verify` passo 3). No Ship, isso vem antes do push. Achado provado por execucao: nova tentativa de correcao.
+3. **Ataque a correcao:** rode o Atacante do diff sobre o diff da correcao, com o brief de `../task-verify/referencias/revisores.md`, numa copia isolada (ver "Cópia isolada" do `/task-verify` passo 3). No Ship, isso vem antes do push. Achado provado por execucao: nova tentativa de correcao.
 4. Cada commit da correcao tem o rodape `Task: <ID>` ("Conferencia do rodape" de `../task-ship/referencias/commits.md`).
 5. Confira de novo so o que motivou a correcao.
 
