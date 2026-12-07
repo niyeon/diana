@@ -1,24 +1,24 @@
-# Prototipo de UI
+# Protótipo de UI
 
-Responde "como deve parecer?". Gera **3 variantes estruturalmente diferentes** (maximo 5) para o usuario comparar no navegador.
+Responde "como deve parecer?". Gera **3 variantes estruturalmente diferentes**, no máximo 5, para o usuário comparar no navegador.
 
 ## Onde montar
 
-- **Preferido: dentro da pagina real.** As variantes ficam na rota que ja existe, com os dados, o cabecalho e o menu reais, trocadas por `?variant=A|B|C`. Variante isolada numa pagina vazia parece boa sempre e esconde problemas.
-- Algo novo que vai morar dentro de uma pagina existente (nova secao, novo card, novo passo de um fluxo): monte dentro dessa pagina.
-- **Ultimo caso: rota nova** com `prototype` no nome, seguindo a convencao de rotas do projeto.
+- **Preferido: dentro da página real.** As variantes ficam na rota que já existe, com os dados, o cabeçalho e o menu reais, trocadas por `?variant=A|B|C`. Uma variante isolada numa página vazia parece sempre boa e esconde problemas.
+- Algo novo que vai morar dentro de uma página existente, como uma nova seção, um novo card ou um novo passo de fluxo: monte dentro dessa página.
+- **Último caso: uma rota nova**, com `prototype` no nome, seguindo a convenção de rotas do projeto.
 
 ## Passos
 
-1. Escreva a pergunta e o plano em uma linha no topo do arquivo. Ex.: "3 variantes do painel do sensor via `?variant=`, na rota `/sensores/:id`".
-2. Gere as variantes. Elas precisam diferir em **layout, hierarquia da informacao ou acao principal**, nao so em cor ou texto. Use a biblioteca de componentes do projeto. Se duas sairem parecidas, refaca uma com restricao explicita (ex.: "sem grade de cards").
-3. Ligue as variantes a um seletor unico: os dados continuam sendo buscados acima do seletor; so a renderizacao muda.
-4. Barra flutuante no rodape: seta anterior, nome da variante, seta seguinte; setas do teclado tambem trocam (exceto com foco em campo de texto). A barra atualiza o `?variant=` na URL. A barra nao aparece em build de producao.
-5. Somente leitura. Se uma variante precisar gravar, use stub.
-6. Entregue a URL e as chaves das variantes. O retorno mais util costuma ser "o cabecalho da B com a lateral da C".
+1. Escreva a pergunta e o plano numa linha, no topo do arquivo. Exemplo: "3 variantes do painel do sensor via `?variant=`, na rota `/sensores/:id`".
+2. Gere as variantes. Elas precisam diferir em **layout, hierarquia da informação ou ação principal**, não só em cor ou texto. Use a biblioteca de componentes do projeto. Duas saíram parecidas? Refaça uma com uma restrição explícita, como "sem grade de cards".
+3. Ligue as variantes a um seletor único. Os dados continuam sendo buscados acima do seletor. Só a renderização muda.
+4. Ponha uma barra flutuante no rodapé, com seta anterior, nome da variante e seta seguinte. As setas do teclado também trocam a variante, exceto com foco num campo de texto. A barra atualiza o `?variant=` na URL e não aparece no build de produção.
+5. O protótipo é só de leitura. Uma variante que precise gravar usa stub.
+6. Entregue a URL e as chaves das variantes. O retorno mais útil costuma ser "o cabeçalho da B com a lateral da C".
 
 ## Depois da escolha
 
-- Registre na nota: variante escolhida e motivo.
-- Todas as variantes e o seletor ficam na branch `prototype/<ID>`. A main nao recebe nada do prototipo.
-- O Build reescreve a variante escolhida com testes e tratamento de erro. Nao promova o codigo do prototipo direto.
+- Registre na nota a variante escolhida e o motivo.
+- Todas as variantes e o seletor ficam na branch `prototype/<ID>`. A main não recebe nada do protótipo.
+- O Build reescreve a variante escolhida com testes e tratamento de erro. O código do protótipo nunca é promovido direto.
