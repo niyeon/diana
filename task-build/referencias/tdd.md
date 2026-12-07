@@ -18,10 +18,10 @@ Um teste que já passa no passo 2, como o de não regressão, ainda não provou 
 
 1. Copie cada arquivo que vai mutar para uma pasta temporária fora do repositório.
 2. Quebre, no código de produção, o comportamento que o teste protege, com um valor errado ou um efeito pulado.
-3. Rode o teste e veja o vermelho pelo motivo certo.
+3. Rode o teste e veja o vermelho pelo motivo certo. Guarde a saída e o `diff -u` da cópia para o arquivo mutado.
 4. Desfaça copiando o arquivo de volta. Desfaça sempre pela cópia, nunca com `git checkout`, `git restore`, `git stash` ou `git reset`: a etapa tem mudanças sem commit, e o git as desfaz ou esconde junto com a mutação.
 5. Confira byte a byte que o arquivo é igual à cópia, por exemplo com `cmp`.
-6. No relatório, escreva `mutacao: <diff -u da copia para o arquivo mutado> | vermelho: <trecho>`.
+6. No relatório, escreva `mutacao: <diff guardado no passo 3> | vermelho: <trecho>`.
 
 Comportamento sem código do projeto para quebrar, da etapa ou antigo, como o comportamento padrão do framework sem nenhuma linha do projeto: escreva `mutacao impossivel: <motivo>`. Isso vai para os candidatos a Atenção.
 
