@@ -331,7 +331,7 @@ Sai com 0 sem problema e 1 com problema, uma linha por problema. A saída tem s�
 
 ## Contribuir
 
-Antes de acrescentar texto a uma skill, leia o [CONTRIBUTING.md](CONTRIBUTING.md): erro mecânico vira checagem, não instrução.
+Antes de mudar uma skill, leia o [CONTRIBUTING.md](CONTRIBUTING.md): os princípios para evoluir a Diana e o que rodar antes do PR.
 
 ---
 
