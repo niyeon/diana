@@ -123,7 +123,7 @@ Uma etapa bem escrita é uma instrução clara para o subagente do Build.
 ## 7. Escrever e aprovar
 
 1. Preencha a seção `## Design` da nota com `templates/design.md`.
-2. **Decisão de arquitetura:** só quando é difícil de reverter, surpreende sem contexto e resulta de um trade-off real. Ela entra na aprovação única e só é registrada no vault com o OK do usuário. Se ela substitui uma decisão antiga, cubra o que continua valendo da antiga e cite a abordagem antiga em "Opções consideradas", com o motivo do abandono. Com isso, o Close apaga a antiga. Decisão que não cumpre as três condições fica só na nota da task, de propósito.
+2. **Decisão de arquitetura:** só quando é difícil de reverter, surpreende sem contexto e resulta de um trade-off real. Ela entra na aprovação única e só é registrada no vault com o OK do usuário. Se ela substitui uma decisão antiga, cubra o que continua valendo da antiga. Cite a abordagem antiga em "Opções consideradas", com o motivo do abandono. Com isso, o Close apaga a antiga. Decisão que não cumpre as três condições fica só na nota da task, de propósito.
 3. **Aprovação única.** Numa mensagem só, mostre:
    - a forma escolhida e a descartada, em 2 a 4 linhas;
    - a tabela do plano de testes;
