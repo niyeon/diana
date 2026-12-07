@@ -117,7 +117,7 @@ Depois do merge, atualiza a documentação de arquitetura para descrever **como 
 | `task-design` | Design  | `/task-design <nota>`    | `referencias/` (vocabulário de forma, protótipo de UI, protótipo de lógica, design duas vezes), `templates/design.md` |
 | `task-build`  | Build   | orquestrador, após o Design aprovado | `referencias/` (TDD, limpeza), `templates/` (brief do subagente, execução)                                            |
 | `task-verify` | Verify  | orquestrador, após o Build  | `referencias/` (app real, revisores), `templates/verificacao.md`                                                      |
-| `task-ship`   | Ship    | orquestrador, após o Verify | `referencias/commits.md`, `templates/` (PR, lições)                                                                   |
+| `task-ship`   | Ship    | orquestrador, após o Verify | `referencias/` (commits, CI, sem PR), `templates/` (PR, lições)                                                                   |
 | `task-close`  | Close   | orquestrador após o merge, ou rotina agendada (`/task-close [nota]`) | —                                                                                                                     |
 
 A pasta `task-comum/` não é skill: guarda as regras comuns (`task-comum/regras.md`) e o conferidor da nota (`task-comum/conferir_nota.py`), que todo estágio roda antes de sincronizar o vault.
