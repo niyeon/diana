@@ -1,26 +1,26 @@
-# Tipo: refatoracao
+# Tipo: refatoração
 
-A estrutura muda. O comportamento nao muda. Diferente de feature (acrescenta comportamento) e de fix (corrige comportamento).
+A estrutura muda, o comportamento não. A feature acrescenta comportamento e o fix corrige comportamento. A refatoração não faz nenhum dos dois.
 
-## Definicao de pronto
+## Definição de pronto
 
-- **Comportamento igual:** a trava de comportamento passa antes e depois da mudanca.
-- **Leitura mais facil:** um ganho concreto e verificavel. Exemplos: menos camadas entre a chamada e a regra; menos ramificacoes; wrapper de um so chamador removido; tipo que impede estado invalido. "Codigo mais limpo" nao serve.
-- Formato dos criterios:
-  - `Quando <entrada ou acao>, entao <mesma saida de hoje>.`
-  - `<ganho de leitura mensuravel>.`
+- **Comportamento igual:** a trava de comportamento passa antes e depois da mudança.
+- **Leitura mais fácil:** um ganho concreto e verificável. "Código mais limpo" não serve. Exemplos: menos camadas entre a chamada e a regra; menos ramificações; wrapper de um só chamador removido; tipo que impede estado inválido.
+- Formato das frases:
+  - `Quando <entrada ou ação>, entao <mesma saída de hoje>.`
+  - `<ganho de leitura mensurável>.`
 
-## Investigacao (passo 3)
+## Investigação (passo 3)
 
-1. **Mapeie o contrato:** o que os chamadores observam hoje (entradas, saidas, erros, efeitos colaterais).
-2. **Mapeie a cobertura:** quais testes ja cobrem esse contrato. Type check e lint nao contam como trava.
-3. Se a cobertura nao for suficiente, registre: "a trava de comportamento e a primeira etapa do Build". O Design define a trava (teste de caracterizacao, snapshot ou comparacao antigo x novo).
-4. **Nomeie a estrutura que falta** (ex.: maquina de estados no lugar de booleanos espalhados, tabela no lugar de if/else). A forma alvo e decidida no Design.
-5. Liste codigo morto e wrappers que podem sair antes da mudanca (remover antes de acrescentar).
+1. **Mapeie o contrato:** o que os chamadores observam hoje. São as entradas, as saídas, os erros e os efeitos colaterais.
+2. **Mapeie a cobertura:** quais testes já cobrem esse contrato. Type check e lint não contam como trava.
+3. A cobertura não basta? Registre: "a trava de comportamento é a primeira etapa do Build". O Design define a trava: teste de caracterização, snapshot ou comparação antigo x novo.
+4. **Nomeie a estrutura que falta.** Exemplos: máquina de estados no lugar de booleanos espalhados, tabela no lugar de if/else. O Design decide a forma alvo.
+5. Liste o código morto e os wrappers que podem sair antes da mudança. Remova antes de acrescentar.
 
 ## Regras de escopo
 
-- Bug encontrado durante a refatoracao: vira task `fix` separada. Nao corrija dentro da refatoracao.
-- Comportamento novo: vira task `feature` separada.
-- Escreva os dois casos em "Fora do escopo" com link para a nova nota.
-- Refatoracao ampla (renomear ou trocar tipo usado no projeto inteiro): tamanho `epico`, com a sequencia expandir -> migrar em lotes -> contrair (ver `tamanhos/epico.md`).
+- Bug encontrado durante a refatoração vira task `fix` separada. A refatoração não o corrige.
+- Comportamento novo vira task `feature` separada.
+- Escreva os dois casos em `Fora do escopo`, com link para a nota nova.
+- Refatoração ampla, como renomear ou trocar um tipo usado no projeto inteiro, tem tamanho `epico`. Ela segue a sequência expandir → migrar em lotes → contrair (`tamanhos/epico.md`).

@@ -1,33 +1,33 @@
-# Tipo: investigacao
+# Tipo: investigação
 
-Uma pergunta a responder. Somente leitura. Nao muda codigo.
+Uma pergunta a responder, só com leitura. O código não muda.
 
-## Definicao de pronto
+## Definição de pronto
 
-- A pergunta esta respondida com fontes (`arquivo:linha`, commit, PR, documentacao).
-- O que e inferencia esta marcado como inferencia.
-- O que nao foi possivel responder esta listado.
-- Se a pergunta e uma escolha entre alternativas: recomendacao com tabela de trade-offs.
+- A pergunta está respondida com fontes: `arquivo:linha`, commit, PR ou documentação.
+- O que é inferência está marcado como inferência.
+- O que não foi possível responder está listado.
+- A pergunta é uma escolha entre alternativas? A resposta traz uma recomendação com tabela de trade-offs.
 
 ## Fluxo
 
-- Passo 3: investigue com subagentes. Para "por que e assim", use o historico.
-- Passo 4: a explicacao e a propria entrega.
-- Passo 5: entreviste so para delimitar a pergunta (escopo, profundidade, para que serve a resposta).
-- Passo 6: `skip: investigacao, a explicacao do passo 4 e a entrega`.
-- Passo 7: salve a resposta na nota de task com o formato abaixo. Status: `concluida`.
+- **Passo 3:** investigue com subagentes. Para "por que é assim", use o histórico.
+- **Passo 4:** a explicação é a própria entrega.
+- **Passo 5:** entreviste só para delimitar a pergunta: escopo, profundidade e para que serve a resposta.
+- **Passo 6:** `skip: investigacao, a explicacao do passo 4 e a entrega`.
+- **Passo 7:** salve a resposta na nota da task, no formato abaixo, com `status: concluida`.
 
 ## Formato da resposta
 
-Comece com `Lido em: <hash curto da base lida>`. Depois:
+Comece com `Lido em: <hash curto da base lida>`. Depois, estas partes:
 
-- Visao geral
+- Visão geral
 - Conceitos-chave
 - Como funciona
 - Onde cada coisa fica
 - Armadilhas
-- (se for decisao) Alternativas e trade-offs, com recomendacao
+- Alternativas e trade-offs, com recomendação, se a pergunta é uma decisão
 
-## Se a investigacao levar a uma mudanca
+## Investigação que leva a uma mudança
 
-Nao implemente. Encerre a investigacao e abra uma nova task com `/task-plan`, com o tipo certo (fix, feature ou refatoracao) e link para esta nota.
+Encerre a investigação sem implementar. Abra uma nova task com `/task-plan`, com o tipo certo (`fix`, `feature` ou `refatoracao`) e um link para esta nota.

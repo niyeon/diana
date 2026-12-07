@@ -113,7 +113,7 @@ Depois do merge, atualiza a documentação de arquitetura para descrever **como 
 
 | Skill         | Estágio | Invocação                | Arquivos de apoio                                                                                                     |
 | ------------- | ------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `task-plan`   | Plan    | `/task-plan <demanda>`   | `tipos/` (fix, feature, refatoração, investigação), `tamanhos/` (épico, mapa), `templates/` (spec, questionário)      |
+| `task-plan`   | Plan    | `/task-plan <demanda>`   | `tipos/` (fix, feature, refatoração, investigação), `tamanhos/` (épico, mapa), `referencias/` (retomada, prova com dado real), `templates/` (spec, questionário)      |
 | `task-design` | Design  | `/task-design <nota>`    | `referencias/` (vocabulário de forma, protótipo de UI, protótipo de lógica, design duas vezes), `templates/design.md` |
 | `task-build`  | Build   | orquestrador, após o Design aprovado | `referencias/` (TDD, limpeza), `templates/` (brief do subagente, execução)                                            |
 | `task-verify` | Verify  | orquestrador, após o Build  | `referencias/` (app real, revisores), `templates/verificacao.md`                                                      |
