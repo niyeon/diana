@@ -40,7 +40,7 @@ A unidade e a **tentativa de correcao**: uma correcao completa, conferida (ver "
 | Verify  | correcao por subagente dos bloqueantes                                | 2      |
 | Ship    | correcao por subagente depois de integrar a base                      | 1      |
 | Ship    | correcao por subagente de CI vermelho causado pelo diff, de pedido de mudanca no PR ou de changelog ausente | 3 |
-| Close   | correcao das proprias edicoes depois de erro da verificacao do vault numa nota que o Close tocou | 2 |
+| Close   | correcao das proprias edicoes depois de erro da verificacao do vault causado pelo fechamento | 2 |
 
 **Modelo:** a segunda tentativa de correcao usa o modelo forte da tabela de modelo do Build (passo 2).
 
