@@ -14,15 +14,15 @@ Para esperar o CI, rode só o script. Não feche nem reabra o PR, e não faça p
 ## CI vermelho
 
 1. Decida a causa pelo primeiro erro acionável do log.
-2. **Falha causada pelo diff:** faça a "Correcao por subagente" de `../../task-comum/regras.md` com esse erro. Ela inclui o ataque à correção antes do push. Depois, faça push e volte ao passo 6 do Ship.
-3. **Falha não causada pelo diff,** como instabilidade, infraestrutura ou falha que já existe na base: siga "CI vermelho nao causado pelo diff" de `../../task-comum/regras.md`.
+2. **Falha causada pelo diff:** faça a "Correção por subagente" de `../../task-comum/regras.md` com esse erro. Ela inclui o ataque à correção antes do push. Depois, faça push e volte ao passo 6 do Ship.
+3. **Falha não causada pelo diff,** como instabilidade, infraestrutura ou falha que já existe na base: siga "CI vermelho não causado pelo diff" de `../../task-comum/regras.md`.
 
 ## Pedido de mudança no PR
 
 O PR é a fonte: um pedido é um comentário ou uma revisão sem resposta.
 
 1. Pedido que muda o QUE, como o Contrato, o escopo ou o produto: pare no caso 1.
-2. Pedido de COMO: faça a "Correcao por subagente" de `../../task-comum/regras.md` com o pedido.
+2. Pedido de COMO: faça a "Correção por subagente" de `../../task-comum/regras.md` com o pedido.
 3. Rode o passo 1 do Ship sobre o commit novo.
 4. Faça push e responda o pedido no PR com o commit da correção. Pedido respondido assim está tratado: a próxima chamada do Ship trata só pedido sem resposta.
 5. Volte ao passo 6 do Ship.

@@ -25,7 +25,7 @@ Nota (build concluido) -> 1 Preparar -> 2 App real -> 3 Revisar (paralelo) -> 4 
 
 ## Antes de começar
 
-- **Quando parar:** siga "Quando parar", "Limites de tentativas" e "Saida de toda parada" de `../task-comum/regras.md`. O Verify não tem caso próprio. Nele, o caso 1 aparece quando corrigir um bloqueante exige mudar um item do Contrato, o escopo ou o produto. O caso 4 aparece quando o mesmo bloqueante persiste depois do limite da correção por subagente.
+- **Quando parar:** siga "Quando parar", "Limites de tentativas" e "Saída de toda parada" de `../task-comum/regras.md`. O Verify não tem caso próprio. Nele, o caso 1 aparece quando corrigir um bloqueante exige mudar um item do Contrato, o escopo ou o produto. O caso 4 aparece quando o mesmo bloqueante persiste depois do limite da correção por subagente.
 - **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm os comandos de teste e lint, a branch base, os documentos de padrão do repositório, as **lentes próprias do projeto**, a skill `verify` do projeto com o ambiente de verificação e a lista de débitos técnicos. Exemplo de lente: "ação de negócio precisa gerar log de auditoria".
 
 ## 0. Conferir a entrada
@@ -102,7 +102,7 @@ Dispare os revisores **ao mesmo tempo**, cada um em contexto limpo, com os brief
 - bug provado por execução;
 - violação `CONFIRMADO` de padrão documentado do repositório.
 
-Corrija com a "Correcao por subagente" de `../task-comum/regras.md`, com a lista objetiva dos bloqueantes. Depois, rode de novo o passo 2 e verifique de novo só os bloqueantes. A conferência da correção, no passo 2 de "Correcao por subagente", vale como a suíte e o lint do passo 1. O limite está na tabela do mesmo arquivo. Passou dele: caso 4.
+Corrija com a "Correção por subagente" de `../task-comum/regras.md`, com a lista objetiva dos bloqueantes. Depois, rode de novo o passo 2 e verifique de novo só os bloqueantes. A conferência da correção, no passo 2 de "Correção por subagente", vale como a suíte e o lint do passo 1. O limite está na tabela do mesmo arquivo. Passou dele: caso 4.
 
 **Atenção:** vai para o PR, no máximo 5 itens. O excedente vai para a nota. É o que precisa de decisão do usuário, ou que ele precisa saber antes do merge:
 

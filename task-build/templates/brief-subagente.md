@@ -2,7 +2,7 @@
 
 O lider preenche e envia. Ponteiros, nao copias. Todo `<caminho>` e preenchido pelo lider com o caminho absoluto: o subagente nao resolve caminho relativo a skill. Isso vale tambem para o arquivo de regras comuns (`task-comum/regras.md`, ao lado da pasta desta skill).
 
-Dois modos: **etapas** (o Build, passo 3) e **correcao** ("Correcao por subagente" de `task-comum/regras.md`, no Verify ou no Ship).
+Dois modos: **etapas** (o Build, passo 3) e **correcao** ("Correção por subagente" de `task-comum/regras.md`, no Verify ou no Ship).
 
 ## Modo etapas
 
