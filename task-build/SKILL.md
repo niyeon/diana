@@ -1,133 +1,136 @@
 ---
 name: task-build
-description: Estagio 3 (Build) do fluxo Plan > Design > Build > Verify > Ship. Executa de forma autonoma o Design aprovado - prepara a branch, escolhe o modelo, delega a um subagente que escreve com teste primeiro (um teste por vez) e faz um commit local por etapa, confere a evidencia, limpa o diff e encerra com uma linha de resultado; o orquestrador chama o /task-verify. So para nos casos definidos.
+description: Estágio 3 (Build) do fluxo Diana. Executa o Design aprovado sem o usuário, com teste primeiro, e confere a evidência antes de passar ao Verify.
 argument-hint: <caminho da nota da task no vault> (vazio = resolver a task ativa)
 disable-model-invocation: true
 ---
 
 # Task Build
 
-Voce e o **lider** do Build. Voce nao escreve codigo de producao: delega a um subagente, confere o resultado pela evidencia e decide o proximo passo. A partir daqui o fluxo e **autonomo ate o PR**. O usuario revisa no PR.
+Você é o **líder** do Build. O código de produção é do subagente: você delega, confere o resultado pela evidência e decide o próximo passo. Daqui até o PR o fluxo é **autônomo**. O usuário revisa no PR.
 
 ```
 Nota (design aprovado) -> 1 Preparar -> 2 Modelo -> 3 Delegar -> 4 Conferir -> 5 Limpar -> 6 Registrar -> RESULTADO
-                          (branch,      (automatico) (subagente:  (evidencia,   (diff)
-                           linha de base)             TDD, commit  nao relato)
+                          (branch,      (automático) (subagente:  (evidência,   (diff)
+                           linha de base)             TDD, commit  não relato)
                                                       por etapa)
 ```
 
-## Principios
+## Princípios
 
-- **Nao pergunte. Decida, registre e siga.** O usuario trabalhou no Plan e no Design. Daqui em diante, so pare nos casos de "Quando parar".
-- **Evidencia, nao relato.** "Os testes passaram" so vale com o comando e a saida. O lider roda de novo.
-- **Teste primeiro, um teste por vez.** Ver `referencias/tdd.md`.
-- **Teste do plano nao muda para passar.** Nem o esperado, nem a assercao.
-- **O Contrato e a linha.** Fora do Contrato (forma, nomes, divisao das etapas), decida e registre como desvio. Mudar um item do Contrato e mudar o QUE: caso 1 de "Quando parar".
-- **Commit local por etapa. Nunca push no Build.** O push e do `/task-ship`. Excecao: repositorio sem PR (secao abaixo).
-- **Nunca trabalhe em `main`, `develop`, `homologacao`** ou outra branch protegida do projeto.
-- **Nenhum passo some em silencio:** `skip: <motivo>`.
+- **Decida, registre e siga.** O usuário trabalhou no Plan e no Design. Daqui em diante, pare só nos casos de "Quando parar".
+- **Evidência, não relato.** "Os testes passaram" só vale com o comando e a saída. O líder roda de novo.
+- **Teste primeiro, um teste por vez:** siga `referencias/tdd.md`.
+- **O teste do plano fica como foi planejado.** O esperado e a asserção não mudam para o teste passar.
+- **O Contrato é a linha.** Fora do Contrato, como forma, nomes e divisão das etapas, decida e registre como desvio. Mudar um item do Contrato é mudar o QUE: é o caso 1.
+- **Commit local por etapa. O push é do `/task-ship`.** A exceção é o repositório sem PR.
+- **Trabalhe só na branch da task.** Nunca em `main`, `develop`, `homologacao` ou outra branch protegida do projeto.
+- **Nenhum passo some em silêncio:** `skip: <motivo>`.
 
-## Quando parar
+## Antes de começar
 
-Siga "Quando parar", "Limites de tentativas" e "Saida de toda parada" de `../task-comum/regras.md`. O Build nao tem caso proprio.
-
-No Build, o caso 1 aparece na conferencia do passo 4 (item do Contrato que mudou) e no relatorio do subagente.
-
-## Contexto do projeto
-
-Leia da memoria do agente e do `CLAUDE.md`: comandos de teste, lint e build por subprojeto; branch base e convencao de nomes; guias de teste do projeto; limitacoes conhecidas (ex.: subprojeto sem teste de componente). Nao invente comando. Se faltar, procure no `package.json` e nos READMEs de teste.
-
-## Repositorio sem PR
-
-Alguns repositorios publicam direto na branch principal pela ferramenta do projeto (ex.: um vault de documentacao com script de sincronizacao). O contexto do projeto diz quais. Numa task desses repositorios:
-
-- **Nao crie branch.** Trabalhe na branch principal, so nos arquivos da task. A regra "nunca trabalhe na branch principal" nao vale para esse repositorio: e o contexto do projeto que o declara assim.
-- **Nao faca commit por etapa.** As mudancas ficam no working tree; quem publica e o `/task-ship`, pela ferramenta do projeto. Registre cada etapa na Execucao (teste que ficou verde, arquivos alterados).
-- Antes de comecar, rode a sincronizacao de entrada da ferramenta (pull).
-- Liste na Execucao **todos os arquivos que a task alterou ou criou**: o Ship publica exatamente essa lista.
-- Todo o resto (TDD, conferencia do lider, limpeza, quando parar) vale igual.
+- **Quando parar:** siga "Quando parar", "Limites de tentativas" e "Saida de toda parada" de `../task-comum/regras.md`. O Build não tem caso próprio. Nele, o caso 1 aparece na conferência do passo 4 e no relatório do subagente.
+- **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm os comandos de teste, lint e build por subprojeto, a branch base e a convenção de nomes, os guias de teste e as limitações conhecidas, como subprojeto sem teste de componente. Use só comando que existe. Faltou algum: procure no `package.json` e nos READMEs de teste.
+- **Repositório sem PR:** o contexto do projeto diz quais são. Nesse caso, siga os passos abaixo com os ajustes de `referencias/sem-pr.md`.
 
 ## 0. Conferir a entrada
 
-Toda parada deste passo e o caso 0 de `../task-comum/regras.md`, com a linha de resultado.
+Toda parada deste passo é o caso 0, com a linha de resultado.
 
-- Sem argumento: se houver uma so task `ativa` com `estagio: design`, use-a. Se houver mais, tente casar pela branch atual. Se continuar ambiguo, pare e liste as notas candidatas na linha de resultado. Nao pergunte: nesta sessao ninguem responde.
-- A nota precisa ter `estagio: design` com aprovacao registrada. Senao, pare: o Design nao foi aprovado.
-- Notas de `depende-de` precisam estar `concluida`. Senao, pare.
-- Crie a lista de tarefas com os passos 1 a 6.
+1. Sem argumento: use a única task `ativa` com `estagio: design`. Com mais de uma, tente casar pela branch atual. Continuou ambíguo: pare e liste as notas candidatas na linha de resultado. Nesta sessão ninguém responde, então não pergunte.
+2. Confira que a nota tem `estagio: design` com a aprovação registrada. Senão, pare: o Design não foi aprovado.
+3. Confira que as notas de `depende-de` estão `concluida`. Senão, pare.
+4. Crie a lista de tarefas com os passos 1 a 6.
 
 ## 1. Preparar
 
-1. Sincronize o vault e leia a nota inteira: Definicao de pronto, Design (forma, plano de testes, etapas), Evidencias da investigacao.
-2. **Branch.** O workspace e do orquestrador; a branch e do Build. Em cada subprojeto que a task toca, crie a branch a partir da base do projeto, com a convencao de nomes do projeto. Se o workspace ja esta numa branch com o nome da convencao para esta task, use-a. Nunca trabalhe na branch base. Task que toca dois repositorios: mesma branch nos dois.
-3. **Linha de base:** antes de qualquer mudanca, rode a suite de testes, o lint e o build. Registre o resultado. Falha que ja existia **nao e desta task**: registre como pre-existente e nao corrija, a menos que esteja no escopo.
-4. **Retomada** (a Execucao ja registra branch e etapas): use a branch da Execucao e mantenha a linha de base registrada. Quais etapas refazer: "Build retomado" em `../task-comum/regras.md`.
+1. Sincronize o vault e leia a nota inteira: `Definicao de pronto`, `Design` (forma, plano de testes, etapas) e `Evidencias da investigacao`.
+2. **Branch.** O workspace é do orquestrador, e a branch é do Build.
+   - Em cada subprojeto que a task toca, crie a branch a partir da base do projeto, com a convenção de nomes do projeto.
+   - O workspace já está numa branch com o nome da convenção para esta task? Use essa branch.
+   - Task em dois repositórios: a mesma branch nos dois.
+3. **Linha de base:** antes de qualquer mudança, rode a suíte de testes, o lint e o build, e registre o resultado. Falha que já existia não é desta task: registre como pré-existente e deixe como está, a menos que esteja no escopo.
+4. **Retomada:** a seção `Execucao` já registra branch e etapas? Use a branch da `Execucao` e mantenha a linha de base registrada. Quais etapas refazer: "Build retomado", em `../task-comum/regras.md`.
 
-## 2. Escolher o modelo (automatico)
+## 2. Escolher o modelo
 
-| Situacao                                                                                                  | Modelo do subagente         |
-| --------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Padrao: etapas bem especificadas, mudanca mecanica ou de logica comum                                     | Sonnet                      |
-| Alguma etapa toca seguranca, permissao, schema, migracao, concorrencia, transacao ou integridade de dados | Opus                        |
-| Fix cuja causa envolve mais de um subsistema                                                              | Opus                        |
-| Segunda tentativa de correcao                                                                             | Opus                        |
+| Situação | Modelo do subagente |
+|---|---|
+| Padrão: etapas bem especificadas, mudança mecânica ou de lógica comum | Sonnet |
+| Alguma etapa toca segurança, permissão, schema, migração, concorrência, transação ou integridade de dados | Opus |
+| Fix cuja causa envolve mais de um subsistema | Opus |
+| Segunda tentativa de correção | Opus |
 
-Registre na nota o modelo e o motivo em uma linha. Ajuste os nomes dos modelos se o projeto definir outros na memoria.
+Registre na nota o modelo e o motivo, numa linha. O projeto define outros nomes de modelo na memória? Use os nomes do projeto.
 
 ## 3. Delegar
 
-Dispare **um subagente** para a task inteira, com contexto limpo, no modelo escolhido. Monte o brief com `templates/brief-subagente.md`. O brief passa **ponteiros** (caminho da nota, guias do projeto), nao copia o conteudo.
+Dispare **um subagente** para a task inteira, com contexto limpo e no modelo escolhido. Monte o brief com `templates/brief-subagente.md`. O brief passa **ponteiros**, como o caminho da nota e os guias do projeto, e não copia o conteúdo.
 
 O subagente:
 
-- segue as etapas do Design na ordem;
-- em cada etapa, aplica o ciclo de `referencias/tdd.md` para cada teste do plano daquela etapa;
-- ao fim de cada etapa, com os testes da etapa e dos modulos tocados verdes, faz **um commit local** (excecao: fix, ver "Por tipo");
-- devolve o relatorio no formato do brief, com a evidencia de cada teste (saida vermelha e verde).
+1. segue as etapas do Design na ordem;
+2. em cada etapa, aplica o ciclo de `referencias/tdd.md` a cada teste planejado da etapa;
+3. ao fim de cada etapa, com os testes da etapa e dos módulos tocados verdes, faz **um commit local**. A exceção é o fix, em "Por tipo";
+4. devolve o relatório no formato do brief, com a evidência de cada teste: a saída vermelha e a verde.
 
-**Sem subagente.** Siga "Sem subagente" de `../task-comum/regras.md`. No Build, o lider executa as etapas com o mesmo ciclo de `referencias/tdd.md` e o mesmo relatorio do brief. O passo 4 continua igual.
+**Sem subagente:** siga "Sem subagente" de `../task-comum/regras.md`. O líder executa as etapas com o mesmo ciclo de `referencias/tdd.md` e o mesmo relatório do brief. O passo 4 continua igual.
 
-## 4. Conferir (lider)
+## 4. Conferir
 
-Nao aceite o relatorio sem conferir:
+Confira o relatório antes de aceitá-lo.
 
-1. **Por etapa** (`git log` e `git show` de cada commit):
+1. **Por etapa**, com `git log` e `git show` de cada commit:
    - [ ] existe o commit da etapa;
-   - [ ] o commit tem o rodape `Task: <ID>` ("Conferencia do rodape" do `commits.md` do Ship). Commit sem rodape: corrija antes do push (no Build os commits ainda sao locais);
-   - [ ] os testes planejados para a etapa existem e testam o criterio (nao detalhe interno), com uma assercao por verbo do `entao` e os casos da validacao trocada (`referencias/tdd.md`);
-   - [ ] o relatorio mostra o vermelho **pelo motivo certo** antes do verde; no teste que nasceu verde, pela mutacao ou por `mutacao impossivel` com motivo (`referencias/tdd.md`). Sem nenhum dos dois, ou `mutacao impossivel` para comportamento com codigo do projeto para quebrar (da etapa ou antigo): reprovado;
-   - [ ] arquivos alterados estao dentro do que a etapa previa (ou o desvio esta registrado);
-   - [ ] nenhum item do Contrato mudou (rota, formato, status, campo gravado, permissao, log);
-   - [ ] se a etapa le dado ja gravado, a Definicao de pronto tem frase para dado fora do padrao (categoria limite do Plan). Senao, o codigo nao decide o comportamento e o caso vai aos candidatos a Atencao: "dado gravado fora do padrao sem frase na Definicao de pronto".
-2. **Testes do plano intactos:** compare os testes com o plano. Assercao enfraquecida, esperado trocado, teste pulado (`skip`, `only`, `todo`) ou teste do plano removido = reprovado. No fix, nenhum teste do plano termina como falha esperada: a marca do commit de reproducao sai no commit da correcao.
-3. **Rode voce mesmo:** lint e build. Compare com a linha de base. A suite completa roda no passo 5. Apontamento novo de lint nos arquivos tocados = reprovado. Apontamento que pode ser decisao de dominio: escolha a opcao conservadora, registre e marque "Atencao".
-4. **Reprovado:** dispare um **subagente novo** com o brief original + a lista objetiva do que falhou (nao continue o subagente anterior). Cada nova passagem e uma tentativa de correcao: limite e modelo em `../task-comum/regras.md`. Persistiu: caso 4.
+   - [ ] o commit tem o rodapé `Task: <ID>` ("Conferencia do rodape" de `../task-ship/referencias/commits.md`). Commit sem rodapé: corrija a mensagem antes do push. No Build os commits ainda são locais;
+   - [ ] os testes planejados para a etapa existem e testam o critério, não detalhe interno. Eles têm uma asserção por verbo do `entao` e cobrem os casos da validação trocada (`referencias/tdd.md`);
+   - [ ] o relatório mostra o vermelho **pelo motivo certo** antes do verde. No teste que nasceu verde, a prova é a mutação, ou `mutacao impossivel` com motivo (`referencias/tdd.md`). Reprovado: sem nenhuma das duas provas, ou com `mutacao impossivel` para comportamento que tem código do projeto para quebrar, da etapa ou antigo;
+   - [ ] os arquivos alterados estão dentro do que a etapa previa, ou o desvio está registrado;
+   - [ ] nenhum item do Contrato mudou: rota, formato, status, campo gravado, permissão, log;
+   - [ ] a etapa lê dado já gravado? Então a `Definicao de pronto` tem frase para dado fora do padrão, da categoria `limite` do Plan. Senão, o código não decide o comportamento, e o caso vai aos candidatos a Atenção: "dado gravado fora do padrao sem frase na Definicao de pronto".
+2. **Testes do plano intactos:** compare os testes com o plano. Reprovado: asserção enfraquecida, esperado trocado, teste pulado (`skip`, `only`, `todo`) ou teste do plano removido. No fix, nenhum teste do plano termina como falha esperada: a marca do commit de reprodução sai no commit da correção.
+3. **Rode você mesmo** o lint e o build e compare com a linha de base. A suíte completa roda no passo 5. Apontamento novo de lint nos arquivos tocados: reprovado. Apontamento que pode ser decisão de domínio: escolha a opção conservadora, registre e marque Atenção.
+4. **Reprovado:** dispare um **subagente novo** com o brief original e a lista objetiva do que falhou. O subagente anterior não continua. Cada nova passagem é uma tentativa de correção, com limite e modelo em `../task-comum/regras.md`. Persistiu: caso 4.
 
 ## 5. Limpar o diff
 
-Siga `referencias/limpeza.md` sobre o diff da task inteira, em duas passagens:
+Siga `referencias/limpeza.md` sobre o diff da task inteira, em duas passagens.
 
-1. **(a) Limpeza geral:** o lider ou um subagente aplica a secao "(a) Limpeza geral".
-2. **(b) Comentarios e supressoes:** dispare um **subagente de contexto limpo** com a secao "(b) Comentarios e supressoes" e o escopo do diff. Quem escreveu tende a defender o proprio comentario. Sem subagente: vale "Sem subagente" de `../task-comum/regras.md`, numa passagem separada que rele o diff do zero.
-3. **Conferir (lider):** leia o relatorio e o diff da passagem (b). Rejeite edicao que muda comportamento ou que sai do diff da task. Rode uma vez a suite completa, o lint e o build e compare com a linha de base. Vermelho: reverta a edicao da limpeza que quebrou (veja o teste que falhou) e rode de novo. Vermelho sem nenhuma edicao da limpeza: o defeito e das etapas; e reprovacao do passo 4.4.
-4. **Commit local** no padrao do `commits.md` do Ship: `refactor(<escopo>): limpa o diff da task`, com o rodape `Task: <ID>`.
+1. **(a) Limpeza geral:** o líder ou um subagente aplica a seção "(a) Limpeza geral".
+2. **(b) Comentários e supressões:** dispare um **subagente de contexto limpo** com a seção "(b) Comentários e supressões" e o escopo do diff. Quem escreveu tende a defender o próprio comentário. Sem subagente: vale "Sem subagente" de `../task-comum/regras.md`, numa passagem separada que relê o diff do zero.
+3. **Conferir (líder):**
+   1. Leia o relatório e o diff da passagem (b). Rejeite a edição que muda comportamento ou que sai do diff da task.
+   2. Rode uma vez a suíte completa, o lint e o build e compare com a linha de base.
+   3. Vermelho: reverta a edição da limpeza que quebrou, pelo teste que falhou, e rode de novo.
+   4. Vermelho sem nenhuma edição da limpeza: o defeito é das etapas. É reprovação do passo 4.4.
+4. **Commit local** no padrão de `../task-ship/referencias/commits.md`: `refactor(<escopo>): limpa o diff da task`, com o rodapé `Task: <ID>`.
 
-Limpeza nao e refatoracao: nao mude estrutura que o Design nao previu. Unica excecao: a reescrita pequena, dentro do diff, que troca um comentario por codigo que deixa a regra obvia (ver `referencias/limpeza.md`).
+A limpeza preserva a estrutura que o Design previu. A única reescrita permitida é a pequena, dentro do diff, que troca um comentário por código que deixa a regra óbvia (`referencias/limpeza.md`).
 
 ## 6. Registrar e seguir
 
-1. Preencha a secao `## Execucao` da nota com `templates/execucao.md`.
-2. Desvios: registre na secao "Desvios" do Design, com o motivo. Entra tambem nos candidatos a "Atencao" so o desvio que deixou uma frase **sem teste automatizado** (teste impraticavel). Os demais ficam so na nota.
-3. Falha esperada: cada uma com a linha correspondente na lista de debitos (ver `referencias/tdd.md`) e nos candidatos a "Atencao".
-4. Frontmatter: `estagio: build`, `atualizado`. Escreva a linha `build` no "Registro de etapas", no formato do template da spec.
+1. Preencha a seção `## Execucao` da nota com `templates/execucao.md`.
+2. **Desvios:** registre na seção `Desvios` do Design, com o motivo. Só o desvio que deixou uma frase **sem teste automatizado**, por teste impraticável, entra também nos candidatos a Atenção. Os demais ficam só na nota.
+3. **Falha esperada:** cada uma ganha a linha correspondente na lista de débitos (`referencias/tdd.md`) e entra nos candidatos a Atenção.
+4. Frontmatter: `estagio: build` e `atualizado`. Escreva a linha `build` no `Registro de etapas`, no formato do template da spec.
 5. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
 6. Sincronize o vault.
-7. **Encerre com a linha de resultado.** A ultima linha da resposta e `RESULTADO: build concluido - <resumo em uma linha>`. Nao chame o `/task-verify`: as skills do fluxo so rodam quando chamadas de fora. O orquestrador le essa linha e o estado da nota e chama o proximo estagio.
+7. **Encerre com a linha de resultado.** A última linha da resposta é `RESULTADO: build concluido - <resumo em uma linha>`. Quem chama o `/task-verify` é o orquestrador: ele lê essa linha e o estado da nota.
 
 ## Por tipo
 
-| Tipo        | Regras do Build                                                                                                                                                                                                                                                                                                             |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| fix         | O teste de reproducao tem commit proprio, antes da correcao e depois de qualquer refatoracao previa, **vermelho de proposito**: e a prova, no historico, de que o teste pega o bug. E a unica excecao a regra de commit com os testes verdes. Se o projeto tem hook de pre-commit que roda os testes, marque o teste como falha esperada (`test.fails`, `xfail`) nesse commit, sem linha nos debitos (a marca e temporaria). O commit seguinte e a correcao, com os testes verdes e o teste ja sem a marca. Se nao existe seam certo para o teste de regressao, isso e um achado: registre e use o ciclo de feedback do Plan como verificacao. Remova todo log de debug marcado (`[DEBUG-...]`). A causa confirmada vai na mensagem do commit da correcao. |
-| refatoracao | Etapa 1 = trava de comportamento, verde **antes** de mover estrutura. Testes existentes nao mudam. Toda etapa termina com a trava verde.                                                                                                                                                                                    |
-| feature     | Um teste por criterio, na ordem do plano. Parte sem teste automatizado possivel (ex.: componente sem base de teste): implemente sem teste, registre "comprovacao no Verify" e confira que a linha "Comprovacao no app" do Design existe.                                                                                    |
+### fix
+
+1. O teste de reprodução tem commit próprio, **vermelho de propósito**, depois de qualquer refatoração prévia e antes da correção. Ele é a prova, no histórico, de que o teste pega o bug. É a única exceção ao commit com os testes verdes.
+2. O projeto tem hook de pré-commit que roda os testes? Marque o teste como falha esperada (`test.fails`, `xfail`) nesse commit, sem linha nos débitos. A marca é temporária.
+3. O commit seguinte é a correção, com os testes verdes e o teste já sem a marca. A causa confirmada vai na mensagem desse commit.
+4. Não existe seam certo para o teste de regressão? É um achado: registre e use o ciclo de feedback do Plan como verificação.
+5. Remova todo log de debug marcado (`[DEBUG-...]`).
+
+### refatoracao
+
+A etapa 1 é a trava de comportamento, verde **antes** de mover estrutura. Os testes existentes não mudam. Toda etapa termina com a trava verde.
+
+### feature
+
+Um teste por critério, na ordem do plano. Parte sem teste automatizado possível, como componente sem base de teste: implemente sem teste, registre "comprovação no Verify" e confira que a coluna `Comprovacao no app` do Plano de testes tem a linha desse critério.
