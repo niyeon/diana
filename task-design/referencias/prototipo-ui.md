@@ -11,7 +11,7 @@ Responde "como deve parecer?". Gera **3 variantes estruturalmente diferentes**, 
 ## Passos
 
 1. Escreva a pergunta e o plano numa linha, no topo do arquivo. Exemplo: "3 variantes do painel do sensor via `?variant=`, na rota `/sensores/:id`".
-2. Gere as variantes. Elas diferem em **layout, hierarquia da informação ou ação principal**, não só em cor ou texto. Use a biblioteca de componentes do projeto. Duas saíram parecidas? Refaça uma com uma restrição explícita, como "sem grade de cards".
+2. Gere as variantes. Elas precisam diferir em **layout, hierarquia da informação ou ação principal**, não só em cor ou texto. Use a biblioteca de componentes do projeto. Duas saíram parecidas? Refaça uma com uma restrição explícita, como "sem grade de cards".
 3. Ligue as variantes a um seletor único. Os dados continuam sendo buscados acima do seletor. Só a renderização muda.
 4. Ponha uma barra flutuante no rodapé, com seta anterior, nome da variante e seta seguinte. As setas do teclado também trocam a variante, exceto com foco num campo de texto. A barra atualiza o `?variant=` na URL e não aparece no build de produção.
 5. O protótipo é só de leitura. Uma variante que precise gravar usa stub.

@@ -1,6 +1,6 @@
 ---
 name: task-design
-description: Estágio 2 (Design) do fluxo Diana. Define como construir uma task já planejada e termina com a última aprovação do usuário antes do PR.
+description: Estágio 2 (Design) do fluxo Diana. Define como construir uma task já planejada, sem código de produção, e termina com a última aprovação do usuário antes do PR.
 argument-hint: <caminho da nota da task no vault>
 disable-model-invocation: true
 ---
@@ -17,14 +17,14 @@ Você conduz o Design: definir a estrutura antes da implementação. A entrada �
 
 ## Princípios
 
-- **O Plan decidiu O QUE, o Design decide COMO.** O Design mostra que o Plan está errado, por um critério impossível, um escopo grande demais ou uma pergunta de produto sem dono? Pare e volte ao `/task-plan`. O Plan só muda lá.
+- **O Plan decidiu O QUE, o Design decide COMO.** O Design mostra que o Plan está errado, por um critério impossível, um escopo grande demais ou uma pergunta de produto sem decisão? Pare e volte ao `/task-plan`. Não mude o Plan sem registro. A única exceção é o Contrato, no item abaixo.
 - **O Contrato é fixo.** A forma do código pode ser qualquer uma que cumpra o Contrato e as frases. Mudar um item do Contrato é mudar o QUE, e isso exige o OK do usuário na própria nota:
   1. marque o item `(alterado em AAAA-MM-DD no Design, aprovado por <humano>)`;
-  2. atualize as frases e o Plano de testes que dependem dele;
+  2. atualize as frases e o `Plano de testes` que dependem dele;
   3. siga as regras do Contrato do passo 5 do `/task-plan`;
   4. item que tira ou muda campo: siga também "Consumidores do campo", do passo 3 do `/task-plan`.
 - **Os fatos são seus, as decisões são do usuário.** É a mesma regra do Plan.
-- **Só código descartável.** O protótipo vive numa branch descartável. Na nota, um trecho curto de tipo ou de assinatura vale quando descreve a decisão melhor que o texto.
+- **Escreva só código descartável. O código de produção é do Build.** O protótipo vive numa branch descartável. Na nota, um trecho curto de tipo ou de assinatura vale quando descreve a decisão melhor que o texto.
 - **Siga o precedente.** O projeto já resolve algo parecido? Use o mesmo padrão, a menos que haja motivo registrado para não usar.
 - **Nenhum passo some em silêncio.** Passo que não se aplica fica como `skip: <motivo>`.
 - **O tamanho do Design acompanha o risco.** Fix focado ou ajuste pequeno: o passo 2 é `skip`, o passo 4 tem uma forma só com o motivo de não haver alternativa, e o Design inteiro cabe em poucas linhas.
@@ -33,7 +33,6 @@ Você conduz o Design: definir a estrutura antes da implementação. A entrada �
 
 - **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm os caminhos, as convenções e os comandos de teste.
 - **Ferramentas:** sincronize o vault e escreva as notas com as mesmas skills de ferramenta do `/task-plan`.
-- **Arquivos de apoio:** `referencias/vocabulario.md` antes do passo 4; `referencias/prototipo-ui.md` ou `referencias/prototipo-logica.md` no passo 2; `referencias/design-duas-vezes.md` no passo 4, só para decisão sem volta; `templates/design.md` no passo 7.
 
 ## 0. Conferir a entrada
 
@@ -97,7 +96,7 @@ Leia `referencias/vocabulario.md` antes deste passo.
 ## 5. Plano de testes
 
 1. **Escolha os seams de teste.** Prefira os que já existem e teste no nível mais alto possível. Quanto menos seams, melhor. O ideal é um.
-2. **Escreva um teste por frase da Definição de pronto, com o título igual à frase.** Para cada frase, defina o nível (unidade, integração ou e2e), o seam e o dado de entrada. Frase `nao se aplica` não gera teste.
+2. **Escreva um teste por frase da `Definicao de pronto`, com o título igual à frase.** Para cada frase, defina o nível (unidade, integração ou e2e), o seam e o dado de entrada. Frase `nao se aplica` não gera teste.
 3. Item do Contrato que nenhuma frase cobre, como log gerado ou campo gravado: acrescente a verificação à frase mais próxima ou crie um teste próprio.
 4. **Teste o comportamento, não a implementação.** O teste verifica o que o chamador observa. Ele quebra quando o comportamento quebra e continua passando quando só o interno muda.
 5. **Comprovação no app:** para cada critério, escreva uma linha de como o Verify vai comprovar no aplicativo real: tela, ação e resultado esperado.
@@ -110,7 +109,7 @@ Leia `referencias/vocabulario.md` antes deste passo.
 
 1. **No máximo 7 etapas de trabalho.** Precisa de mais? A task é grande demais: volte ao `/task-plan` e divida em épico.
 2. Ordene assim:
-   1. remoção de código morto e refatoração prévia: "torne a mudança fácil, depois faça a mudança fácil". No `fix`, a ordem é a refatoração prévia, se houver, com os testes verdes; depois o teste de reprodução, vermelho de propósito; depois a correção. Na `refatoracao`, a etapa 1 é a trava;
+   1. remoção de código morto e refatoração prévia: "torne a mudança fácil, depois faça a mudança fácil". No `fix`, a ordem é: a. a refatoração prévia, se houver, com os testes verdes. b. O teste de reprodução, vermelho de propósito. c. A correção. Na `refatoracao`, a etapa 1 é a trava;
    2. a parte de maior risco ou incerteza;
    3. o resto.
 3. Cada etapa diz **o que muda**, **onde** (o módulo, pelo nome) e **qual teste fica verde** ao fim dela.
