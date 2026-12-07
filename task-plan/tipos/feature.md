@@ -1,33 +1,32 @@
 # Tipo: feature
 
-Comportamento novo. Tambem vale para `docs` e `infra` ate existir arquivo proprio.
+Comportamento novo. Vale também para `docs` e `infra`, até existir arquivo próprio.
 
-## Definicao de pronto
+## Definição de pronto
 
-- As 5 categorias completas (feliz, erro esperado, repeticao, limite, acesso indevido), do ponto de vista de quem usa:
-  - `Quando <ator> <faz acao> <em condicao>, entao <resultado observavel>.`
-- Uma frase por comportamento. Toda frase e verificavel no aplicativo real ou na API; evite frase que depende de detalhe interno.
-- **Acesso indevido** e obrigatoria quando a feature le ou grava dado com dono (outro cliente, outra entidade, outro local).
-- **Repeticao** e obrigatoria quando a feature grava algo (clique duplo, duas requisicoes simultaneas).
-- O Contrato fixa o que a tela, a API e o banco expoem: rotas, campos, status, permissoes, logs.
+- Preencha as 5 categorias do ponto de vista de quem usa: `Quando <ator> <faz ação> <em condição>, entao <resultado observável>.`
+- Escreva uma frase por comportamento. Toda frase é verificável no aplicativo real ou na API. Evite frase que depende de detalhe interno.
+- `acesso indevido` é obrigatória quando a feature lê ou grava dado com dono, como outro cliente, outra entidade ou outro local.
+- `repeticao` é obrigatória quando a feature grava algo: clique duplo, duas requisições simultâneas.
+- O Contrato fixa o que a tela, a API e o banco expõem: rotas, campos, status, permissões e logs.
 
-## Investigacao (passo 3)
+## Investigação (passo 3)
 
-1. Encontre o **precedente**: funcionalidade parecida ja existente no projeto. Ela indica padrao de codigo e de teste.
-2. Identifique onde a feature encosta: telas, rotas, services, colecoes ou tabelas.
-3. Liste os termos novos do dominio que a feature cria.
+1. Encontre o **precedente**: uma funcionalidade parecida que já existe no projeto. Ela indica o padrão de código e de teste.
+2. Identifique onde a feature encosta: telas, rotas, services, coleções ou tabelas.
+3. Liste os termos novos do domínio que a feature cria.
 
 ## Entrevista (passo 5)
 
 Garanta que a fronteira cobre:
 
-- Quem usa e o que muda para essa pessoa.
-- Comportamento nos casos de borda (lista vazia, erro de rede, permissao negada, dado invalido).
-- Termos do dominio novos ou alterados.
-- O que fica **fora da v1**.
+- quem usa e o que muda para essa pessoa;
+- o comportamento nos casos de borda, como lista vazia, erro de rede, permissão negada e dado inválido;
+- os termos do domínio novos ou alterados;
+- o que fica **fora da v1**.
 
-Pergunta de forma ou comportamento que so se resolve vendo ("como deve parecer", "como deve se comportar"): registre como pergunta em aberto para o Design resolver com prototipo descartavel. Nao force a decisao no Plan.
+Pergunta de forma ou de comportamento que só se resolve vendo, como "como deve parecer": registre em `Perguntas em aberto`. O Design resolve com protótipo descartável.
 
 ## Tamanho
 
-Se a feature tem mais de um comportamento entregavel de forma independente, considere `epico` e divida em fatias verticais.
+A feature tem mais de um comportamento que pode ser entregue sozinho? Considere `epico` e divida em fatias verticais.

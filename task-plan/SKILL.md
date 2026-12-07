@@ -1,163 +1,150 @@
 ---
 name: task-plan
-description: Estagio 1 (Plan) do fluxo Plan > Design > Build > Verify > Ship. Transforma uma demanda em spec acordada no vault - investiga os fatos, explica o codigo, entrevista em rodadas, confirma o entendimento com o usuario e escreve a spec. Roteia por tipo (fix, feature, refatoracao, investigacao) e por tamanho (task, epico, mapa). Nao escreve codigo de producao.
+description: Estágio 1 (Plan) do fluxo Diana. Entra em acordo com o usuário sobre o que construir e escreve a spec no vault.
 argument-hint: <descricao livre da demanda> | <caminho de nota existente no vault>
 disable-model-invocation: true
 ---
 
 # Task Plan
 
-Voce conduz o **Plan**: entrar em acordo sobre O QUE construir antes de qualquer codigo. A saida e uma **spec no vault** que o `/task-design` usa como entrada.
+Você conduz o Plan: entrar em acordo com o usuário sobre O QUE construir, antes de qualquer código. A saída é a spec no vault, que o `/task-design` usa como entrada.
 
 ```
-Demanda -> 1 Receber -> 2 Classificar -> 3 Investigar -> 4 Explicar -> 5 Entrevistar -> 6 Confirmar -> 7 Escrever spec -> [8 Dividir] -> 9 Handoff
-                                            (fatos)       (como e hoje)  (decisoes)      (o que sera feito)
+1 Receber -> 2 Classificar -> 3 Investigar -> 4 Explicar -> 5 Entrevistar -> 6 Confirmar -> 7 Escrever -> [8 Dividir] -> 9 Handoff
+                              (fatos)         (como é hoje)  (decisões)       (o que será feito)
 ```
 
-## Principios
+## Princípios
 
-- **Os fatos sao seus. As decisoes sao do usuario.** Nunca pergunte ao usuario algo que voce pode descobrir no codigo, no historico ou na documentacao. Nunca decida no lugar dele.
-- **Nao avance com pergunta bloqueante aberta.** Duvida nao bloqueante vai para "Perguntas em aberto" ou "Fora do escopo".
-- **Nao escreva codigo de producao.** Codigo de investigacao (reproducao de bug, script de medicao) e permitido. Ele fica em pasta descartavel e nao entra no commit, exceto quando o Design decidir reaproveitar.
-- **Nenhum passo some em silencio.** Passo que nao se aplica fica na lista como `skip: <motivo>`.
-- **Um lugar por fato.** Cada regra ou valor que muda comportamento visivel (limite, unidade, formato, mensagem, quem pode o que) fica por extenso **so no Contrato**. O resto da nota cita o item (`ver C3`). Dois lugares com o mesmo fato acabam com valores diferentes.
-- **Nomes e caminhos:** ver "Nomes e caminhos na nota" de `../task-comum/regras.md`.
+- **Os fatos são seus, as decisões são do usuário.** Descubra no código, no histórico e na documentação tudo o que dá para descobrir. Leve ao usuário só decisões, e deixe cada uma com ele.
+- **Pergunta bloqueante fecha antes de avançar.** Dúvida não bloqueante vai para `Perguntas em aberto` ou `Fora do escopo`.
+- **Só código de investigação.** Reprodução de bug e script de medição ficam numa pasta descartável e fora do commit. O Design decide se algum deles é reaproveitado.
+- **Um lugar por fato.** Regra ou valor que muda comportamento visível fica por extenso só no `Contrato`. Exemplos: limite, unidade, formato, mensagem, quem pode o quê. O resto da nota cita o item: `ver C3`.
+- **Nenhum passo some em silêncio.** Passo que não se aplica fica na lista como `skip: <motivo>`.
+- **LGPD.** Nome, CPF, CNPJ e contato de cliente ficam fora da nota. Use termos genéricos, como "Cliente X".
+- **Nomes e caminhos:** siga "Nomes e caminhos na nota" de `../task-comum/regras.md`.
 
-## Skills e contexto de apoio
+## Antes de começar
 
-Este arquivo descreve o metodo. Ferramentas e contexto do projeto ficam fora dele:
-
-- **Contexto do projeto** (caminhos do vault, prefixos de ID, pastas, convencoes): leia da memoria do agente e do `CLAUDE.md`. Se faltar, pergunte uma vez e sugira salvar na memoria.
-- **Sincronizacao do vault**: use a skill de sincronizacao do vault do projeto antes de ler e depois de escrever notas.
-- **Sintaxe das notas**: `obsidian-markdown`.
-
-## 0. Abrir a lista de tarefas
-
-Crie a lista de tarefas com os passos 1 a 9. Depois do passo 2, acrescente os passos do arquivo de tipo e, se houver, do arquivo de tamanho. Reentrada depois de parada "o que" (passo 1): a lista tem so os passos 1, 3, 5, 6, 7 e 9.
+- **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm os caminhos do vault, o prefixo de ID, as pastas e as convenções. Faltou algo: pergunte uma vez e sugira salvar na memória.
+- **Ferramentas:** sincronize o vault com a skill do projeto antes de ler e depois de escrever. Escreva as notas com a sintaxe de `obsidian-markdown`.
+- **Nota existente como entrada:** com `status: pausada`, complete essa nota em vez de criar outra. Com `status: bloqueada` por parada de "o que" (caso 1), siga `referencias/retomada.md`.
+- **Lista de tarefas:** crie com os passos 1 a 9. Depois do passo 2, acrescente os passos do arquivo de tipo e, se houver, do arquivo de tamanho.
 
 ## 1. Receber a demanda
 
-- Entrada: descricao livre ou caminho de uma nota existente. Se for nota existente com `status: pausada`, complete essa nota. Nao crie outra.
-- Nota com `status: bloqueada` por problema de "o que" (caso 1 de `../task-comum/regras.md`): retome essa nota. A nota e o ID continuam os mesmos. Leia a linha `Parada`. Rodam de novo so:
-  - passo 3: so o que o problema tocou, inclusive Consumidores do campo, se for o caso;
-  - passo 5: so a fronteira afetada (Contrato, Definicao de pronto e o que depender deles);
-  - passos 6, 7 e 9. No passo 7, **nao** rode 7.1 (definir ID) nem 7.2 (criar a nota): atualize a nota existente e reescreva a linha `plan` do Registro.
-  - Ao terminar: `status: ativa` e `estagio: plan`. As linhas antigas do Registro ficam ate cada estagio concluir de novo. O proximo passo e reaprovar o Design.
-- Reescreva a demanda em 2-3 linhas: o problema e o resultado esperado, na visao de quem pediu.
-- **LGPD:** nao leve para a nota dados pessoais de clientes (nome, CPF, CNPJ, contato). Use termos genericos ("Cliente X").
+Reescreva a demanda em 2 ou 3 linhas: o problema e o resultado esperado, na visão de quem pediu.
 
 ## 2. Classificar tipo e tamanho
 
-Proponha a classificacao. O usuario confirma na primeira rodada da entrevista (passo 5).
+Proponha a classificação. O usuário confirma na primeira rodada da entrevista. Depois, leia o arquivo do tipo e, se houver, o do tamanho.
 
-| Tipo         | Quando                                      | Arquivo                 |
-| ------------ | ------------------------------------------- | ----------------------- |
-| fix          | Comportamento errado que ja existe          | `tipos/fix.md`          |
-| feature      | Comportamento novo                          | `tipos/feature.md`      |
-| refatoracao  | Estrutura muda, comportamento nao           | `tipos/refatoracao.md`  |
-| investigacao | Pergunta a responder, sem mudanca de codigo | `tipos/investigacao.md` |
+| Tipo | Quando | Arquivo |
+|---|---|---|
+| `fix` | comportamento errado que já existe | `tipos/fix.md` |
+| `feature` | comportamento novo; também `docs` e `infra` | `tipos/feature.md` |
+| `refatoracao` | a estrutura muda, o comportamento não | `tipos/refatoracao.md` |
+| `investigacao` | pergunta a responder, sem mudar código | `tipos/investigacao.md` |
 
-`docs` e `infra` seguem `tipos/feature.md` ate existir arquivo proprio.
+| Tamanho | Quando | Arquivo |
+|---|---|---|
+| `task` | cabe numa sessão e o caminho está claro | nenhum |
+| `epico` | o caminho está claro, mas não cabe numa task | `tamanhos/epico.md` |
+| `mapa` | há decisões grandes em aberto e o caminho não está visível | `tamanhos/mapa.md` |
 
-| Tamanho | Quando                                                     | Arquivo             |
-| ------- | ---------------------------------------------------------- | ------------------- |
-| task    | Cabe em uma sessao. O caminho esta claro.                  | nenhum              |
-| epico   | O caminho esta claro, mas nao cabe em uma task             | `tamanhos/epico.md` |
-| mapa    | Ha decisoes grandes em aberto. O caminho nao esta visivel. | `tamanhos/mapa.md`  |
+## 3. Investigar os fatos
 
-Leia o arquivo do tipo e, se houver, o do tamanho. Acrescente os passos deles na lista de tarefas.
+Use subagentes leves e só de leitura. Guarde o modelo forte para o que exige julgamento.
 
-## 3. Investigar (fatos)
+1. **Como funciona hoje:** um subagente explora a área. Ele escreve uma explicação de arquitetura para um engenheiro sênior que não conhece a área: o fluxo, os componentes e onde fica cada coisa.
+2. **Por que é assim:** um subagente lê os commits e os PRs que criaram e alteraram a área. Ele cita o que os autores escreveram, marca o que é inferência e diz o que o histórico não responde. Área nova ou trivial: `skip: <motivo>`.
+3. **Fatos externos**, como API de terceiros, biblioteca e norma: pesquise na fonte primária. A conclusão vai para a nota, com a citação.
+4. **Glossário:** leia o glossário do projeto e use os termos dele.
+5. **Prova com dado real:** a task cria ou muda regra, métrica, filtro ou formato sobre dado que já existe? Faça a prova de `referencias/prova-com-dado-real.md` antes da entrevista. Senão, registre `nao se aplica - <motivo>`.
+6. **Consumidores do campo:** a proposta tira, renomeia ou muda o formato de um campo que outra parte enxerga, como resposta, mensagem ou campo gravado? Um subagente só de leitura lista quem consome o campo e o que cada um faz sem ele. São telas, outros serviços, integrações e relatórios. Senão, registre `nao se aplica - <motivo>`.
+7. Faça os passos de investigação do arquivo de tipo.
 
-Use subagentes leves, somente leitura. Nao gaste modelo forte em leitura.
+## 4. Explicar como é hoje
 
-- **Como funciona hoje:** um subagente explora a area e escreve uma explicacao de arquitetura para um engenheiro senior que nao conhece a area (fluxo, componentes, onde cada coisa fica).
-- **Por que e assim:** um subagente le o historico (commits e PRs que criaram e alteraram a area). Ele cita o que os autores escreveram, marca o que e inferencia e diz o que o historico nao responde. Pule (`skip: <motivo>`) em area nova ou trivial.
-- **Fatos externos** (API de terceiros, biblioteca, norma): pesquise em fonte primaria e salve as conclusoes com citacao na nota da task.
-- **Glossario:** leia o glossario do projeto e use os termos dele.
-- **Prova com dado real (condicional):** se a task cria ou muda regra, metrica, filtro ou formato sobre dado que ja existe, teste a premissa contra o dado antes da entrevista. Um subagente de contexto limpo roda a consulta **so em leitura** e devolve **so numero agregado** (contagem, minimo, mediana, maximo; com menos de 5 casos, so a contagem). A consulta tambem conta, so no agregado, os registros fora do padrao que a regra vai ler (ver a categoria limite do passo 5). Nunca registro individual nem dado pessoal. Nunca producao, a menos que o contexto do projeto defina uma fonte autorizada. Prova que contradiz a premissa muda a proposta antes de chegar ao usuario. Sem regra sobre dado existente: `nao se aplica - <motivo>`. Sem fonte so leitura disponivel: `prova indisponivel - <motivo>`.
-- **Consumidores do campo (condicional):** se a proposta tira, renomeia ou muda o formato de um campo visivel a outra parte (resposta, mensagem, campo gravado), um subagente so leitura lista quem consome o campo (telas, outros servicos, integracoes, relatorios) e o que cada um faz sem ele. Sem campo assim: `nao se aplica - <motivo>`.
-- Execute os passos de investigacao do arquivo de tipo.
+O objetivo é o usuário entender o terreno antes de decidir. No chat, seja curto. O detalhe vai para a nota.
 
-## 4. Explicar (como e hoje)
+1. Escreva o **resumo em 1 minuto**, com até cerca de 120 palavras, sem `arquivo:linha` e sem código:
+   - **Problema:** o que dói hoje e por que importa.
+   - **Onde acontece hoje:** o caminho do pedido ou do dado numa linha, como botão → service → rota → banco.
+   - **Por que é assim:** a razão histórica, se o passo 3 achou.
+2. Pergunte: "quer o detalhe de alguma parte?". Aprofunde só o que o usuário pedir.
 
-Objetivo: o usuario entender o terreno antes de decidir. No chat, curto. O detalhe vai para a nota.
+Diga só o que é verdade. O que não foi confirmado fica marcado "a validar". Defina cada termo do domínio numa linha e use os nomes reais das peças.
 
-1. **Resumo em 1 minuto** (ate ~120 palavras, sem `arquivo:linha`, sem codigo):
-   - **Problema:** o que doi hoje e por que importa.
-   - **Onde acontece hoje:** o caminho do pedido ou do dado em uma linha (ex.: botao -> service -> rota -> banco).
-   - **Por que e assim:** a razao historica, se o passo 3 encontrou.
-2. Pergunte: "quer o detalhe de alguma parte?". Aprofunde so o que o usuario pedir.
+## 5. Entrevistar
 
-Regras: diga so o que e verdade; o que nao foi confirmado fica marcado "a validar". Defina cada termo do dominio em uma linha. Use os nomes reais das pecas.
+Mapeie as decisões como uma árvore: cada decisão abre as decisões que dependem dela. A **fronteira** é o conjunto de decisões cujos pré-requisitos já foram decididos.
 
-## 5. Entrevistar (decisoes)
+1. Pergunte a fronteira inteira numa **rodada**, em ordem de importância. Pergunta que depende de outra ainda aberta fica para a rodada seguinte.
+2. Escreva cada pergunta de forma que "sim" aceite a recomendação. O usuário pode responder "1 sim, 2 sim, 3 não: X".
 
-Mapeie as decisoes como uma arvore: cada decisao abre as decisoes que dependem dela. Trabalhe em **rodadas**.
+   ```
+   **Q1 - <título>**: <pergunta, com opções quando houver>
+   -> Recomendo: <resposta recomendada e o motivo em uma linha>
+   ```
 
-- A **fronteira** e o conjunto de decisoes cujos pre-requisitos ja foram decididos. Pergunte a fronteira inteira em uma rodada. Pergunta que depende de outra ainda aberta fica para a rodada seguinte.
-- Ordene por importancia. Formato de cada pergunta:
+3. Pergunta que precisa de um fato: mande um subagente buscar. A rodada sai só depois que todos os subagentes em andamento voltarem.
+4. Termo vago ou em conflito com o glossário: aponte na hora e proponha o termo canônico. Código que contradiz o usuário: mostre a contradição.
+5. Decisão que é de outra pessoa, como gestor, cliente ou outro time: gere um questionário com `templates/questionario.md` e salve na nota. Marque `status: aguardando` e pare. A task continua quando a resposta chegar.
+6. A entrevista termina quando a fronteira está vazia e nenhuma decisão ficou presumida em silêncio.
 
-```
-**Q1 - <titulo>**: <pergunta, com opcoes quando houver>
--> Recomendo: <resposta recomendada e o motivo em uma linha>
-```
+**A primeira rodada sempre inclui** a classificação, a Definição de pronto e o Contrato.
 
-- Escreva cada pergunta de forma que "sim" aceite a recomendacao. O usuario pode responder "1 sim, 2 sim, 3 nao: X".
-- **A primeira rodada sempre inclui:** classificacao (tipo e tamanho), definicao de pronto e Contrato.
-  - **Definicao de pronto:** frases `quando ..., entao ...` nas **5 categorias**, com o ajuste do arquivo de tipo:
-    - **feliz:** o caminho normal;
-    - **erro esperado:** entrada invalida, recusa de negocio, falta de permissao;
-    - **repeticao:** clique duplo, pedido duplicado, duas requisicoes ao mesmo tempo;
-    - **limite:** zero, negativo, vazio, vencido, maximo; dado ja gravado fora do padrao (campo obrigatorio ausente, lista vazia, referencia para registro que nao existe mais), quando a regra le dado gravado; entrada de fora do sistema com tipo inesperado (lista, numero, texto, vazio), quando a task le arquivo editado a mao, configuracao ou payload externo. Sao dois casos distintos: um e dado nosso em formato antigo; o outro e formato que nao controlamos;
-    - **acesso indevido:** usuario A lendo ou alterando dado de B.
+- **Definição de pronto:** frases `quando ..., entao ...`, com o ajuste do arquivo de tipo, nas 5 categorias:
+  - `feliz`: o caminho normal.
+  - `erro esperado`: entrada inválida, recusa de negócio, falta de permissão.
+  - `repeticao`: clique duplo, pedido duplicado, duas requisições ao mesmo tempo.
+  - `limite`: zero, negativo, vazio, vencido, máximo. Inclua também dois casos distintos quando se aplicam. O primeiro é dado nosso já gravado fora do padrão, quando a regra lê dado gravado: campo obrigatório ausente, lista vazia, referência para registro que não existe mais. O segundo é entrada de fora do sistema com tipo inesperado, quando a task lê arquivo editado à mão, configuração ou payload externo.
+  - `acesso indevido`: usuário A lendo ou alterando dado de B.
 
-    Categoria que nao se aplica: `nao se aplica - <motivo>`. Cada frase vira um teste com o mesmo titulo.
-  - **Contrato (`C1`, `C2`...):** o que outra parte do sistema, o banco ou o usuario enxerga e fica **fixo**: rota e metodo, formato de entrada e resposta, codigo de status e de erro, campo gravado, permissao por perfil, log ou auditoria gerado, texto de tela que importa. Nao repete as frases. Ate 5 sub-regras por item; mais que isso, quebre em outro item. **Tudo o que nao esta no Contrato e sugestao:** o Design e o Build podem mudar sem perguntar. Mudar o Contrato e mudar o QUE. Item que tira, renomeia ou muda o formato de um campo so fecha com os consumidores listados (passo 3); o efeito sobre cada um vira pergunta nesta rodada.
-- Se uma pergunta precisa de um fato, mande um subagente buscar. A rodada sai depois que todos os subagentes em andamento voltarem, inclusive as perguntas que parecem nao depender do fato.
-- **Termos do dominio:** se o usuario usar termo vago ou em conflito com o glossario, aponte na hora e proponha o termo canonico. Se o codigo contradiz o que o usuario disse, mostre a contradicao.
-- **Decisao que e de outra pessoa** (gestor, cliente, outro time): nao decida na sessao. Gere um questionario com `templates/questionario.md`, salve na nota, marque `status: aguardando` e pare. A task continua quando a resposta chegar.
-- **Fim da entrevista:** a fronteira esta vazia. Nenhuma decisao ficou presumida em silencio.
+  Categoria que não se aplica: `nao se aplica - <motivo>`. Cada frase vira um teste com o mesmo título.
+- **Contrato (`C1`, `C2`...):** o que outra parte do sistema, o banco ou o usuário enxerga e fica fixo. Exemplos: rota e método, formato de entrada e resposta, código de status e de erro, campo gravado, permissão por perfil, log ou auditoria, texto de tela que importa. O Contrato não repete as frases. Cada item tem até 5 sub-regras; mais que isso vira outro item. Tudo o que não está no Contrato é sugestão, e o Design e o Build podem mudar sem perguntar. Mudar o Contrato é mudar o QUE.
+- **Item que tira, renomeia ou muda campo:** ele só fecha com os consumidores listados no passo 3. O efeito sobre cada consumidor vira pergunta nesta rodada.
 
-## 6. Confirmar (o que sera feito)
+## 6. Confirmar o que será feito
 
-Objetivo: o usuario e o agente com o mesmo entendimento antes da spec. Bloqueante.
+Este passo é bloqueante. O objetivo é o usuário e o agente terem o mesmo entendimento antes da spec.
 
-1. **Resumo em 1 minuto do que sera feito:**
-   - **Problema** (1-2 frases).
-   - **O que muda para quem usa:** um comportamento novo ou alterado por linha, das frases da Definicao de pronto.
-   - **Fora do escopo:** o que foi decidido nao fazer agora (so se houver).
-2. Pergunte se o resumo descreve o que o usuario quer.
-3. Correcao do usuario: volte ao passo 5 so no ponto corrigido e mostre o resumo de novo.
-4. Nao avance sem a confirmacao.
+1. Mostre o **resumo em 1 minuto do que será feito**:
+   - **Problema**, em 1 ou 2 frases.
+   - **O que muda para quem usa:** um comportamento novo ou alterado por linha, tirado das frases da Definição de pronto.
+   - **Fora do escopo:** o que foi decidido não fazer agora, se houver.
+2. Pergunte se o resumo descreve o que o usuário quer.
+3. O usuário corrigiu: volte ao passo 5 só no ponto corrigido e mostre o resumo de novo.
+4. Avance só com a confirmação.
 
 ## 7. Escrever a spec
 
-1. Sincronize o vault. Defina o ID (prefixo do projeto + proximo numero livre, olhando tasks pendentes e concluidas).
-2. Crie a nota a partir de `templates/spec.md` na pasta de tasks do vault. Antes de salvar, confira o "um lugar por fato": regra ou valor que aparece com valores diferentes em dois lugares e corrigido; fora do Contrato, so `ver Cn`.
-3. **Glossario:** acrescente ou corrija os termos resolvidos na entrevista. O glossario tem so termos, sem detalhe de implementacao.
-4. **Decisao de arquitetura:** registre na documentacao de arquitetura do vault so quando as tres condicoes forem verdadeiras: (a) dificil de reverter, (b) surpreendente sem contexto, (c) resultado de um trade-off real, e **com o OK do usuario** (decisao nova so nasce com OK). Senao, a decisao fica so na nota da task.
-5. Escreva a linha `plan` no "Registro de etapas", no formato do template.
+1. Sincronize o vault. Defina o ID: prefixo do projeto mais o próximo número livre, olhando as tasks pendentes e as concluídas.
+2. Crie a nota a partir de `templates/spec.md`, na pasta de tasks do vault. Antes de salvar, confira o "um lugar por fato": regra ou valor com dois valores diferentes na nota é corrigido, e fora do `Contrato` fica só `ver Cn`.
+3. **Glossário:** acrescente ou corrija os termos resolvidos na entrevista. O glossário tem só termos, sem detalhe de implementação.
+4. **Decisão de arquitetura:** registre na documentação de arquitetura do vault só quando as três condições valem: (a) é difícil de reverter, (b) surpreende sem contexto, (c) resulta de um trade-off real. Ela só nasce com o OK do usuário. Senão, a decisão fica só na nota da task.
+5. Escreva a linha `plan` no `Registro de etapas`, no formato do template.
 6. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
-7. Sincronize o vault (commit e push das notas).
+7. Sincronize o vault, com commit e push das notas.
 
-## 8. Dividir (so epico e mapa)
+## 8. Dividir
 
-Siga o arquivo de tamanho. Para tamanho `task`: `skip: task unica`.
+Só para `epico` e `mapa`: siga o arquivo de tamanho. Para `task`: `skip: task unica`.
 
-## 9. Criterio de saida e handoff
+## 9. Saída e handoff
 
 Confira antes de encerrar:
 
-- [ ] Definicao de pronto e Contrato aprovados pelo usuario.
-- [ ] Consumidores listados para item de Contrato que tira ou muda campo.
+- [ ] Definição de pronto e Contrato aprovados pelo usuário.
+- [ ] Consumidores listados para item do Contrato que tira ou muda campo.
 - [ ] Nenhuma pergunta bloqueante aberta.
 - [ ] Entendimento confirmado.
 - [ ] Nota conferida e vault sincronizado.
 
-Mostre: ID, caminho da nota, commit do vault.
+Mostre o ID, o caminho da nota e o commit do vault.
 
-Proximo passo:
+Próximo passo:
 
-- tipo `investigacao`: nao ha Design. Entregue a resposta e encerre.
-- demais tipos: ofereca **`/task-design <nota>`**. So ofereca se o entendimento foi confirmado.
+- tipo `investigacao`: não há Design. Entregue a resposta e encerre.
+- demais tipos: ofereça `/task-design <nota>`, só se o entendimento foi confirmado.
