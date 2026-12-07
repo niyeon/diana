@@ -48,6 +48,7 @@ Princípios que atravessam todos os estágios:
 - **Os fatos são do agente; as decisões são do humano.** O agente nunca pergunta o que pode descobrir no código. Nunca decide no lugar do humano.
 - **Evidência, não relato.** "Os testes passaram" só vale com o comando e a saída.
 - **O artefato escrito carrega o contexto, não a conversa.** Cada estágio pode começar numa sessão nova, lendo só a nota da task.
+- **Cada pergunta tem uma fonte durável.** O código e os testes dizem como o sistema é hoje. O commit e o PR dizem como, quando e por quem mudou. O vault diz por quê: decisões, glossário e o que o código não mostra. A nota da task é temporária: serve à execução e às métricas, e nada fora dela faz link para ela.
 
 ---
 
@@ -105,7 +106,7 @@ Integra a base, confere o changelog do projeto (se houver), faz push e abre o PR
 
 ### Close — `task-close`
 
-Depois do merge, atualiza a documentação de arquitetura para descrever **como o sistema é hoje**, trata decisões superadas, débitos e pendências, e arquiva a task. Sem argumento, varre todas as tasks em revisão, o que permite rodar como rotina agendada.
+Depois do merge, leva ao vault só o que precisa durar: atualiza a documentação de arquitetura para descrever **como o sistema é hoje**, no que o código não mostra sozinho; apaga a decisão superada quando há decisão nova que a cita (o git guarda); transforma pendências em débitos que se entendem sem a nota, com link para o PR; e conclui a task. Nada que o Close escreve fora da nota faz link para ela. Sem argumento, varre todas as tasks em revisão, o que permite rodar como rotina agendada.
 
 ---
 
