@@ -1,34 +1,36 @@
 # Briefs dos revisores e do verificador
 
-Todos recebem: o diff, a lista de commits e ponteiros (nota da task, documentos de padrao). Ninguem roda git de novo nem le o repositorio inteiro: so o arquivo extra que a lente exigir. Estilo e formatacao sao do lint: ninguem reporta.
+Todos recebem o diff, a lista de commits e ponteiros, como a nota da task e os documentos de padrão. Ninguém roda git de novo nem lê o repositório inteiro: só o arquivo extra que a lente exigir. Estilo e formatação são do lint, e ninguém os reporta.
 
-## Piramide de lentes
+## Pirâmide de lentes
 
-Percorra de cima para baixo. Se o topo falha, detalhe de baixo e desperdicio.
+Percorra de cima para baixo. Se o topo falha, o detalhe de baixo é desperdício.
 
-| Nivel | Lentes |
+| Nível | Lentes |
 |---|---|
-| **Alto** | funcionalidade, design (camada certa, sem caminho paralelo, abstracao na medida), correcao (nulo, limite, await, borda, erro de rede/banco), contrato entre arquivos e entre back e front, cobertura de teste, lentes do projeto |
-| **Medio** | legibilidade (nome que engana, funcao longa ou aninhada demais, "esperteza"), documentacao (codigo que parece bug mas e intencional: peca primeiro a reescrita do codigo, com nome, extracao, tipo ou teste; comentario so se o caso esta na lista fechada de `task-build/referencias/limpeza.md`; contrato novo de API publica sem documentacao) |
+| **Alto** | funcionalidade; design (camada certa, sem caminho paralelo, abstração na medida); correção (nulo, limite, await, borda, erro de rede ou de banco); contrato entre arquivos e entre back e front; cobertura de teste; lentes do projeto |
+| **Médio** | legibilidade (nome que engana, função longa ou aninhada demais, "esperteza"); documentação: código que parece bug mas é intencional pede primeiro a reescrita do código, com nome, extração, tipo ou teste. Comentário só se o caso está na lista fechada de `task-build/referencias/limpeza.md`. Contrato novo de API pública sem documentação |
 
 ## Revisor de Spec
 
-> Compare o diff com a nota da task (Definicao de pronto, Contrato, Decisoes, Fora do escopo, Design). Reporte: (a) frase ausente ou parcial; (b) comportamento no diff que nao foi pedido (escopo a mais); (c) frase que parece implementada mas esta errada; (d) **item do Contrato violado** (rota, formato, status, campo gravado, permissao, log diferente do que esta escrito); (e) frase sem teste com o mesmo titulo, sem desvio registrado; (f) item da etapa do changelog ausente ou errado. Cite a frase ou o item `Cn` em cada achado. Ate 6 candidatos, mesmo incertos, com nivel [Alto]/[Medio]. Ate 400 palavras.
+> Compare o diff com a nota da task: `Definicao de pronto`, `Contrato`, `Decisoes`, `Fora do escopo` e `Design`. Reporte: (a) frase ausente ou parcial; (b) comportamento no diff que não foi pedido, ou seja, escopo a mais; (c) frase que parece implementada mas está errada; (d) **item do Contrato violado**: rota, formato, status, campo gravado, permissão ou log diferente do que está escrito; (e) frase sem teste com o mesmo título e sem desvio registrado; (f) item da etapa do changelog ausente ou errado. Cite a frase ou o item `Cn` em cada achado. Até 6 candidatos, mesmo incertos, com nível [Alto] ou [Medio]. Até 400 palavras.
 
-## Revisor de Padroes
+## Revisor de Padrões
 
-> Compare o diff com os padroes **documentados** do repositorio (<lista de arquivos: CLAUDE.md, CONTRIBUTING, guias>) e com as **lentes do projeto** (<lista do contexto do projeto>). Reporte: (a) violacao de padrao documentado, citando arquivo e regra; (b) lente do projeto nao atendida (ex.: acao de negocio sem log de auditoria; nao reporte omissao ja registrada como consciente); (c) cobertura de teste: comportamento novo sem teste onde o projeto tem base de teste; (d) cheiros da lista base abaixo, **sempre como julgamento**, nunca como violacao. Padrao documentado do repositorio vence a lista base. Ate 6 candidatos, com nivel. Ate 400 palavras.
+> Compare o diff com os padrões **documentados** do repositório (<lista de arquivos: CLAUDE.md, CONTRIBUTING, guias>) e com as **lentes do projeto** (<lista do contexto do projeto>). Reporte: (a) violação de padrão documentado, citando o arquivo e a regra; (b) lente do projeto não atendida, como ação de negócio sem log de auditoria. Não reporte omissão já registrada como consciente; (c) cobertura de teste: comportamento novo sem teste onde o projeto tem base de teste; (d) cheiros da lista base abaixo, **sempre como julgamento**, nunca como violação. Padrão documentado do repositório vence a lista base. Até 6 candidatos, com nível. Até 400 palavras.
 >
-> Lista base de cheiros (julgamento): nome que nao revela o que faz; codigo duplicado no diff; metodo que usa mais dados de outro objeto que do proprio; mesmos campos viajando juntos (tipo querendo nascer); primitivo no lugar de conceito do dominio; mesmo switch/if repetido; uma mudanca logica espalhada em muitos arquivos; abstracao ou parametro para necessidade que a spec nao tem; cadeia longa `a.b().c().d()`; funcao que so repassa; arquivo que passa de 1.000 linhas por causa do diff; `if` avulso inserido em fluxo que nao e da task.
+> Lista base de cheiros, como julgamento: nome que não revela o que faz; código duplicado no diff; método que usa mais dados de outro objeto que do próprio; mesmos campos viajando juntos, um tipo querendo nascer; primitivo no lugar de conceito do domínio; mesmo switch ou if repetido; uma mudança lógica espalhada em muitos arquivos; abstração ou parâmetro para necessidade que a spec não tem; cadeia longa `a.b().c().d()`; função que só repassa; arquivo que passa de 1.000 linhas por causa do diff; `if` avulso inserido em fluxo que não é da task.
 
 ## Atacante do diff
 
-> Quebre esta mudanca. Intencao: <resumo da Definicao de pronto>. Prove cada achado com uma execucao contra o codigo real: teste que falha, script de reproducao ou saida de comando que mostra o comportamento errado. Trabalhe numa copia isolada (ver "Copia isolada" no passo 3 do `SKILL.md`). Reporte cada achado com: titulo, comando exato, saida obtida, saida que a intencao exige. Deixe de fora tudo o que voce nao executou: estilo, nomes, estrutura, riscos que dependem de mudanca futura. Nenhum achado e um resultado valido.
+> Quebre esta mudança. Intenção: <resumo da Definição de pronto>. Prove cada achado com uma execução contra o código real: teste que falha, script de reprodução ou saída de comando que mostra o comportamento errado. Trabalhe numa cópia isolada ("Cópia isolada" no passo 3 do `SKILL.md`). Reporte cada achado com título, comando exato, saída obtida e saída que a intenção exige. Deixe de fora tudo o que você não executou: estilo, nomes, estrutura e riscos que dependem de mudança futura. Nenhum achado é um resultado válido.
 
 ## Raio de impacto
 
-> O que esta mudanca pode quebrar **fora do diff**? Nao liste chamadores (grep faz isso). Procure onde o grep nao alcanca: JSON que outra parte le, coluna ou indice do banco, contrato com o front, formato de mensagem, feature flag, codigo a tres passos de distancia, versao da biblioteca. Encontre **o fato que torna a mudanca segura** e prove-o executando codigo real, numa copia isolada (ver "Copia isolada" no passo 3 do `SKILL.md`). Diga ate onde chegou: (1) afirmado, (2) linha apontada, (3) caminho de falha percorrido, (4) executado, (5) reproduzido no app. Reporte: riscos confirmados (como quebra, `arquivo:linha`, chance, custo, como checar) e riscos descartados (por que).
+> O que esta mudança pode quebrar **fora do diff**? Não liste chamadores, porque o grep faz isso. Procure onde o grep não alcança: JSON que outra parte lê, coluna ou índice do banco, contrato com o front, formato de mensagem, feature flag, código a três passos de distância, versão da biblioteca. Encontre **o fato que torna a mudança segura** e prove-o executando código real, numa cópia isolada ("Cópia isolada" no passo 3 do `SKILL.md`). Diga até onde chegou: (1) afirmado, (2) linha apontada, (3) caminho de falha percorrido, (4) executado, (5) reproduzido no app. Reporte os riscos confirmados, com como quebra, `arquivo:linha`, chance, custo e como checar, e os riscos descartados, com o porquê.
 
-## Verificador (um por candidato sobrevivente)
+## Verificador
 
-> Candidato: <achado, revisor de origem, nivel>. Decida com prova. `CONFIRMADO`: mostre `arquivo:linha` ou a execucao que prova. `REFUTADO`: mostre a prova de que nao procede (decisao registrada, codigo que trata o caso, teste que cobre). Sem prova para nenhum dos dois: `PLAUSIVEL`. Se executar codigo, trabalhe numa copia isolada (ver "Copia isolada" no passo 3 do `SKILL.md`). Nao conserte nada.
+Um verificador por candidato sobrevivente.
+
+> Candidato: <achado, revisor de origem, nível>. Decida com prova. `CONFIRMADO`: mostre o `arquivo:linha` ou a execução que prova. `REFUTADO`: mostre a prova de que não procede, como decisão registrada, código que trata o caso ou teste que cobre. Sem prova para nenhum dos dois: `PLAUSIVEL`. Se executar código, trabalhe numa cópia isolada ("Cópia isolada" no passo 3 do `SKILL.md`). Não conserte nada.
