@@ -6,7 +6,7 @@ A limpeza tem duas passagens, nesta ordem: **(a) limpeza geral** e **(b) coment�
 
 ## (a) Limpeza geral
 
-Procure e remova:
+Procure e corrija:
 
 - **Defesa fora do normal:** `try/catch`, verificação de nulo ou validação em caminho interno que já recebe dado validado. A validação fica na fronteira: entrada da API, leitura de arquivo, resposta externa.
 - **Cast para contornar tipo**, como `as any` ou `as unknown as X`, sem validação antes.

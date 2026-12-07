@@ -10,16 +10,18 @@ Para **cada teste** do plano de testes da etapa, nesta ordem:
 4. **Rode e veja passar.** Guarde a saída.
 5. Rode a suíte do módulo. Tudo verde: próximo teste.
 
-Ao fim da etapa, os testes da etapa e dos módulos tocados estão verdes, e o type check também, se houver. Então faça o commit local. A suíte completa roda uma vez, no passo 5 do `SKILL.md`. A exceção é o fix: o teste de reprodução tem commit próprio antes da correção, vermelho ou marcado como falha esperada ("Por tipo" no `SKILL.md`).
+Ao fim da etapa, confira que os testes da etapa e dos módulos tocados estão verdes, e o type check também, se houver. Depois faça o commit local. A suíte completa roda uma vez, no passo 5 do `SKILL.md`. A exceção é o fix: o teste de reprodução tem commit próprio antes da correção, vermelho ou marcado como falha esperada ("Por tipo" no `SKILL.md`).
 
 ## Teste que nasce verde
 
-Um teste que já passa no passo 2, como o de não regressão, ainda não provou nada. Prove o vermelho por **mutação temporária**: quebre, no código de produção, o comportamento que o teste protege, com um valor errado ou um efeito pulado. Veja o teste falhar pelo motivo certo e desfaça.
+Um teste que já passa no passo 2, como o de não regressão, ainda não provou nada. Prove o vermelho por **mutação temporária**:
 
-1. Antes da mutação, copie cada arquivo que vai mutar para uma pasta temporária fora do repositório.
-2. Desfaça copiando de volta. Confira byte a byte que o arquivo é igual à cópia, por exemplo com `cmp`.
-3. Desfaça sempre pela cópia, nunca com `git checkout`, `git restore`, `git stash` ou `git reset`. A etapa tem mudanças sem commit, e o git as desfaz ou esconde junto com a mutação.
-4. No relatório, escreva `mutacao: <diff -u da copia para o arquivo mutado> | vermelho: <trecho>`.
+1. Copie cada arquivo que vai mutar para uma pasta temporária fora do repositório.
+2. Quebre, no código de produção, o comportamento que o teste protege, com um valor errado ou um efeito pulado.
+3. Rode o teste e veja o vermelho pelo motivo certo.
+4. Desfaça copiando o arquivo de volta. Desfaça sempre pela cópia, nunca com `git checkout`, `git restore`, `git stash` ou `git reset`: a etapa tem mudanças sem commit, e o git as desfaz ou esconde junto com a mutação.
+5. Confira byte a byte que o arquivo é igual à cópia, por exemplo com `cmp`.
+6. No relatório, escreva `mutacao: <diff -u da copia para o arquivo mutado> | vermelho: <trecho>`.
 
 Comportamento sem código do projeto para quebrar, da etapa ou antigo, como o comportamento padrão do framework sem nenhuma linha do projeto: escreva `mutacao impossivel: <motivo>`. Isso vai para os candidatos a Atenção.
 

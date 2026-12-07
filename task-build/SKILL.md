@@ -18,12 +18,12 @@ Nota (design aprovado) -> 1 Preparar -> 2 Modelo -> 3 Delegar -> 4 Conferir -> 5
 
 ## Princípios
 
-- **Decida, registre e siga.** O usuário trabalhou no Plan e no Design. Daqui em diante, pare só nos casos de "Quando parar".
+- **Não pergunte. Decida, registre e siga.** O usuário trabalhou no Plan e no Design. Daqui em diante, pare só nos casos de "Quando parar".
 - **Evidência, não relato.** "Os testes passaram" só vale com o comando e a saída. O líder roda de novo.
 - **Teste primeiro, um teste por vez:** siga `referencias/tdd.md`.
 - **O teste do plano fica como foi planejado.** O esperado e a asserção não mudam para o teste passar.
 - **O Contrato é a linha.** Fora do Contrato, como forma, nomes e divisão das etapas, decida e registre como desvio. Mudar um item do Contrato é mudar o QUE: é o caso 1.
-- **Commit local por etapa. O push é do `/task-ship`.** A exceção é o repositório sem PR.
+- **Commit local por etapa. Nunca faça push no Build: o push é do `/task-ship`.** O repositório sem PR não tem commit por etapa (`referencias/sem-pr.md`).
 - **Trabalhe só na branch da task.** Nunca em `main`, `develop`, `homologacao` ou outra branch protegida do projeto.
 - **Nenhum passo some em silêncio:** `skip: <motivo>`.
 
@@ -101,11 +101,11 @@ Siga `referencias/limpeza.md` sobre o diff da task inteira, em duas passagens.
 3. **Conferir (líder):**
    1. Leia o relatório e o diff da passagem (b). Rejeite a edição que muda comportamento ou que sai do diff da task.
    2. Rode uma vez a suíte completa, o lint e o build e compare com a linha de base.
-   3. Vermelho: reverta a edição da limpeza que quebrou, pelo teste que falhou, e rode de novo.
+   3. Vermelho: ache pelo teste que falhou a edição da limpeza que quebrou, reverta só ela e rode de novo.
    4. Vermelho sem nenhuma edição da limpeza: o defeito é das etapas. É reprovação do passo 4.4.
 4. **Commit local** no padrão de `../task-ship/referencias/commits.md`: `refactor(<escopo>): limpa o diff da task`, com o rodapé `Task: <ID>`.
 
-A limpeza preserva a estrutura que o Design previu. A única reescrita permitida é a pequena, dentro do diff, que troca um comentário por código que deixa a regra óbvia (`referencias/limpeza.md`).
+A limpeza não é refatoração: mude a estrutura só onde o Design previu. A única exceção é a reescrita pequena, dentro do diff, que troca um comentário por código que deixa a regra óbvia (`referencias/limpeza.md`).
 
 ## 6. Registrar e seguir
 
@@ -115,7 +115,7 @@ A limpeza preserva a estrutura que o Design previu. A única reescrita permitida
 4. Frontmatter: `estagio: build` e `atualizado`. Escreva a linha `build` no `Registro de etapas`, no formato do template da spec.
 5. Confira a nota ("Conferir a nota" de `../task-comum/regras.md`).
 6. Sincronize o vault.
-7. **Encerre com a linha de resultado.** A última linha da resposta é `RESULTADO: build concluido - <resumo em uma linha>`. Quem chama o `/task-verify` é o orquestrador: ele lê essa linha e o estado da nota.
+7. **Encerre com a linha de resultado.** A última linha da resposta é `RESULTADO: build concluido - <resumo em uma linha>`. Termine nessa linha, sem chamar o `/task-verify`: as skills do fluxo só rodam quando chamadas de fora. O orquestrador lê essa linha e o estado da nota.
 
 ## Por tipo
 
