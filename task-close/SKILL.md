@@ -19,7 +19,7 @@ A nota da task é temporária: ela serve à execução e às métricas, e depois
 | Como, quando e por quem mudou? | o commit e o PR |
 | Por que é assim? | o vault: decisões, glossário e o que o código não mostra |
 
-Por isso, nada do que o Close escreve fora da nota faz link para a nota da task. Quando precisar apontar para a mudança, aponte para o PR. No repositório sem PR, aponte para o commit publicado.
+Por isso, nada do que o Close escreve fora da nota faz link para a nota da task. Para apontar a mudança, use o **link de origem**: o PR, ou o commit publicado no repositório sem PR.
 
 ## Antes de começar
 
@@ -30,7 +30,7 @@ Por isso, nada do que o Close escreve fora da nota faz link para a nota da task.
 
 1. Com argumento: só aquela nota. Ela precisa estar `em-revisao` ou vir do Ship de um repositório sem PR. Senão, é o caso 0.
 2. Sem argumento: todas as notas com `status: em-revisao`. Nenhuma ou várias é o normal, não é parada (parágrafo do Close em `../task-comum/regras.md`).
-3. Task de repositório sem PR, chamada pelo orquestrador logo depois que o Ship publicou: pule o passo 1 e feche direto. No `Resultado`, escreva "publicada no commit <hash>" no lugar do PR.
+3. Task de repositório sem PR, chamada pelo orquestrador logo depois que o Ship publicou: pule o passo 1 (Conferir o PR) e feche direto. No `Resultado`, escreva "publicada no commit <hash>" no lugar do PR.
 4. Sincronize o vault.
 
 ## 1. Conferir o PR
@@ -46,33 +46,33 @@ Para cada task, consulte cada PR da nota com `gh pr view <url> --json state,merg
 ## 2. Atualizar a documentação de arquitetura
 
 1. Abra só as notas de arquitetura que a task afetou.
-2. Escreva só o que o código não mostra sozinho: fronteiras entre módulos e sistemas, integrações, fluxos que atravessam repositórios, convenções e restrições que não aparecem no código. O detalhe que o código já diz fica no código.
+2. Escreva só o que o código não mostra sozinho. São as fronteiras entre módulos e sistemas, as integrações, os fluxos que atravessam repositórios, as convenções e as restrições que não aparecem no código. O detalhe que o código já diz fica no código.
 3. Descreva **como o sistema é hoje**. A história da mudança fica no PR.
-4. Acrescente o que é novo, como módulo, rota, modelo ou convenção, e corrija o que ficou desatualizado. Mexa só no trecho afetado.
+4. Acrescente o que é novo e corrija o que ficou desatualizado, no nível do item 2: um módulo novo entra como fronteira e papel, não com os detalhes dele. Mexa só no trecho afetado.
 5. O projeto usa mapas ou índices como gabarito de revisão, como pontos de log ou de auditoria? Atualize-os se a task mexeu neles.
-6. Sem link para a nota da task. Para apontar a origem de um trecho, cite o PR.
 
 ## 3. Decisões
 
-Uma decisão de arquitetura só nasce com o OK do usuário, no Plan ou no Design, pelo critério das três condições: difícil de reverter, surpreendente sem contexto e resultado de um trade-off real.
+Uma decisão de arquitetura só nasce com o OK do usuário, no Plan ou no Design. O critério são três condições: difícil de reverter, surpreendente sem contexto e resultado de um trade-off real.
 
 1. **A task gerou uma decisão que não foi registrada?** Deixe a nota de decisão sem criar. Liste a decisão no relatório como **proposta**: título, contexto numa linha e por que cumpre as três condições.
 2. **A task mudou uma decisão antiga, e o Plan ou o Design registrou a decisão nova?**
-   1. Confira que a decisão nova cita a abordagem antiga em "Opções consideradas", com o motivo de ter sido abandonada. Faltou: acrescente essa linha.
-   2. Apague a decisão antiga. O git guarda o texto dela.
-   3. Troque os links para a decisão antiga pela decisão nova.
-3. **A task mudou uma decisão antiga, mas nenhuma decisão nova foi registrada?** Deixe a decisão antiga como está. Liste no relatório como **proposta** de decisão nova, que substitui a antiga, para o OK do usuário.
+   1. Confira que a decisão nova cobre tudo o que continua valendo da antiga. Não cobre: siga o item 3.
+   2. Confira que a decisão nova cita a abordagem antiga em "Opções consideradas", com o motivo de ter sido abandonada. Faltou: acrescente a linha com o motivo registrado na nota da task. Sem motivo registrado: siga o item 3.
+   3. Apague a decisão antiga. O git guarda o texto dela.
+   4. Troque os links para a decisão antiga pela decisão nova.
+3. **A task mudou uma decisão antiga, e não há decisão nova que a substitua por inteiro?** Mantenha a decisão antiga. Acrescente logo abaixo do título o aviso `> [!warning] Mudou em <link de origem>. Decisao nova proposta, aguardando o OK do usuario.` Liste no relatório a **proposta** de decisão nova, para o OK do usuário.
 
 ## 4. Débitos e pendências
 
-1. **Débito resolvido pela task:** apague a linha da lista de débitos, em todas as seções em que aparece. O registro fica no PR.
+1. **Débito resolvido pela task:** apague a linha da lista de débitos, em todas as seções em que aparece. O registro fica no link de origem.
 2. **Pendência residual** vira uma **linha na lista de débitos** que se entende sozinha, sem a nota. São o item de Atenção não resolvido, o roteiro manual pendente e a sugestão para o projeto aceita no PR. A linha diz:
    - o que falta;
    - onde, pelo nome do módulo ou da área;
    - por que importa;
    - a natureza: `pendente`, `a validar` ou `aceito`;
-   - o link para o PR.
-3. Já existe task ou item no roadmap para a pendência? Só faça a referência.
+   - o link de origem.
+3. Já existe item no roadmap ou outra task para a pendência? Cite o item do roadmap ou o ID da task, sem link para a nota.
 4. Siga as regras de formato da lista de débitos do projeto, como a contagem no título da seção.
 
 ## 5. Fechar a nota
@@ -85,9 +85,9 @@ Uma decisão de arquitetura só nasce com o OK do usuário, no Plan ou no Design
 ## 6. Conferir e sincronizar
 
 1. Rode a verificação automática do vault do projeto, se houver. Erro em nota alheia: só relate.
-2. Erro numa nota que este fechamento tocou, por escrita do próprio Close: corrija e rode a verificação de novo. Cada correção é uma tentativa de correção, com o limite da tabela de `../task-comum/regras.md`.
+2. Erro causado por este fechamento: corrija e rode a verificação de novo. Isso inclui erro numa nota que o Close editou e link quebrado pela decisão que ele apagou. Cada correção é uma tentativa de correção, com o limite da tabela de `../task-comum/regras.md`.
 3. Persistiu depois do limite: caso 8 para essa task.
-   1. Desfaça as alterações deste fechamento nas notas da task, já que o vault é versionado: frontmatter, linha `close`, `## Resultado`, documentação, decisões e débitos.
+   1. Desfaça pelo git todas as alterações deste fechamento no vault: frontmatter, linha `close`, `## Resultado`, documentação, decisões apagadas ou marcadas, links trocados e débitos.
    2. Devolva a nota à pasta de antes e ao estado de antes: `em-revisao` e `estagio: ship`.
    3. Marque `status: bloqueada` e registre a linha `Parada` na seção `## Resultado`.
    4. Não sincronize essas notas.
@@ -96,6 +96,6 @@ Uma decisão de arquitetura só nasce com o OK do usuário, no Plan ou no Design
 
 ## Relatório
 
-Por task: fechada, ainda em revisão, pausada (PR fechado sem merge) ou parada (caso e motivo). Para as fechadas: as notas de documentação alteradas, as decisões apagadas e as que as substituíram, os débitos removidos e criados, o resultado da verificação do vault e o commit do vault. Por último, se houver, as **decisões propostas** que aguardam o OK do usuário.
+Por task: fechada, ainda em revisão, pausada (PR fechado sem merge) ou parada (caso e motivo). Para as fechadas: as notas de documentação alteradas, as decisões apagadas e as que as substituíram, as decisões marcadas com aviso, os débitos removidos e criados, o resultado da verificação do vault e o commit do vault. Por último, se houver, as **decisões propostas** que aguardam o OK do usuário.
 
 A última linha da resposta é a linha de resultado do Close, no formato de `../task-comum/regras.md`.
