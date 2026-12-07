@@ -19,7 +19,7 @@ A nota da task é temporária: ela serve à execução e às métricas, e depois
 | Como, quando e por quem mudou? | o commit e o PR |
 | Por que é assim? | o vault: decisões, glossário e o que o código não mostra |
 
-Por isso, nada do que o Close escreve fora da nota faz link para a nota da task. Quando precisar apontar para a mudança, aponte para o PR.
+Por isso, nada do que o Close escreve fora da nota faz link para a nota da task. Quando precisar apontar para a mudança, aponte para o PR. No repositório sem PR, aponte para o commit publicado.
 
 ## Antes de começar
 
