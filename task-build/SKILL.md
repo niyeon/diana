@@ -29,7 +29,7 @@ Nota (design aprovado) -> 1 Preparar -> 2 Modelo -> 3 Delegar -> 4 Conferir -> 5
 
 ## Antes de começar
 
-- **Quando parar:** siga "Quando parar", "Limites de tentativas" e "Saida de toda parada" de `../task-comum/regras.md`. O Build não tem caso próprio. Nele, o caso 1 aparece na conferência do passo 4 e no relatório do subagente.
+- **Quando parar:** siga "Quando parar", "Limites de tentativas" e "Saída de toda parada" de `../task-comum/regras.md`. O Build não tem caso próprio. Nele, o caso 1 aparece na conferência do passo 4 e no relatório do subagente.
 - **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm os comandos de teste, lint e build por subprojeto, a branch base e a convenção de nomes, os guias de teste e as limitações conhecidas, como subprojeto sem teste de componente. Use só comando que existe. Faltou algum: procure no `package.json` e nos READMEs de teste.
 - **Repositório sem PR:** o contexto do projeto diz quais são. Nesse caso, siga os passos abaixo com os ajustes de `referencias/sem-pr.md`.
 

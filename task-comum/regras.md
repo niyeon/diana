@@ -1,76 +1,76 @@
 # Regras comuns do fluxo
 
-Regras que valem para os estagios que rodam sem o humano: Build, Verify, Ship e Close. "Conferir a nota" e "Nomes e caminhos na nota" valem tambem para Plan e Design. Cada regra fica so aqui. As skills citam este arquivo e acrescentam so o que e proprio do estagio. Esta pasta nao e skill: nao tem `SKILL.md` e vai junto na instalacao.
+Estas regras valem para os estágios que rodam sem o humano: Build, Verify, Ship e Close. "Conferir a nota" e "Nomes e caminhos na nota" valem também para Plan e Design. Cada regra fica só aqui: as skills citam este arquivo e acrescentam só o que é próprio do estágio. Esta pasta não é skill. Ela não tem `SKILL.md` e vai junto na instalação.
 
 ## Quando parar
 
-Nesses estagios, o agente nao pergunta: decide, registra o motivo e segue. Ele para **somente** nos casos abaixo.
+Nesses estágios, o agente não pergunta: decide, registra o motivo e segue. Ele para **somente** nos casos abaixo. Na linha de resultado, o nome do caso é escrito como na tabela.
 
 **Casos comuns:**
 
-| Caso | Nome       | Quando                                                                                                                                                          |
-| ---- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0    | entrada    | o passo 0 (conferencia de entrada) reprova: nenhuma nota candidata, nota ambigua, estagio anterior nao concluido, dependencia nao concluida, branch errada, mudanca fora de commit |
-| 1    | o que      | cumprir uma frase da Definicao de pronto exige mudar **um item do Contrato, o escopo ou o produto**                                                            |
-| 2    | sem volta  | o proximo passo nao tem volta: alterar dado real, escrever em branch protegida, force push, apagar dados                                                       |
-| 3    | seguranca ou permissao | ha duvida de seguranca ou permissao (autenticacao, autorizacao, acesso a dado) que nenhuma decisao registrada resolve, ou o ambiente negou uma permissao      |
-| 4    | tentativas | o problema persiste depois do limite da tabela "Limites de tentativas"                                                                                         |
+| Caso | Nome | Quando |
+|---|---|---|
+| 0 | `entrada` | a conferência de entrada do passo 0 reprova: nenhuma nota candidata, nota ambígua, estágio anterior não concluído, dependência não concluída, branch errada ou mudança fora de commit |
+| 1 | `o que` | cumprir uma frase da `Definicao de pronto` exige mudar **um item do Contrato, o escopo ou o produto** |
+| 2 | `sem volta` | o próximo passo não tem volta: alterar dado real, escrever em branch protegida, force push, apagar dados |
+| 3 | `seguranca ou permissao` | há dúvida de segurança ou de permissão (autenticação, autorização, acesso a dado) que nenhuma decisão registrada resolve, ou o ambiente negou uma permissão |
+| 4 | `tentativas` | o problema persiste depois do limite de "Limites de tentativas" |
 
-**Casos proprios do estagio:**
+**Casos próprios do estágio:**
 
-| Caso | Nome             | Estagio      | Quando                                                                                                         |
-| ---- | ---------------- | ------------ | -------------------------------------------------------------------------------------------------------------- |
-| 5    | segredo          | Ship         | o diff contem segredo ou dado pessoal                                                                          |
-| 6    | conflito na base | Ship         | integrar a base ou publicar direto gera conflito na logica da task (conflito mecanico nao conta)              |
-| 7    | autenticacao     | Ship e Close | a autenticacao para push, PR, consulta do PR ou publicacao nao esta disponivel, ou a ferramenta de publicacao recusa |
-| 8    | vault com erro   | Close        | a verificacao automatica do vault continua com erro causado pelo fechamento (nota que o Close editou ou link quebrado por decisao apagada), depois do limite de tentativas |
+| Caso | Nome | Estágio | Quando |
+|---|---|---|---|
+| 5 | `segredo` | Ship | o diff contém segredo ou dado pessoal |
+| 6 | `conflito na base` | Ship | integrar a base ou publicar direto gera conflito na lógica da task. Conflito mecânico não conta |
+| 7 | `autenticacao` | Ship e Close | falta autenticação para push, PR, consulta do PR ou publicação, ou a ferramenta de publicação recusa |
+| 8 | `vault com erro` | Close | a verificação automática do vault continua com erro causado pelo fechamento, depois do limite de tentativas. O erro é numa nota que o Close editou ou um link quebrado por decisão apagada |
 
-**Permissao negada pelo ambiente.** Sem humano na sessao, ninguem aprova uma permissao. Comando, pasta ou rede negados pelo ambiente param na hora, no caso 3, com o comando negado no motivo. Nao conta como tentativa de correcao e nao se tenta de novo.
+**Permissão negada pelo ambiente.** Sem humano na sessão, ninguém aprova uma permissão. Comando, pasta ou rede negados pelo ambiente param na hora, no caso 3, com o comando negado no motivo. Isso não conta como tentativa de correção, e o agente não tenta de novo.
 
-Todo o resto: escolha a opcao mais conservadora, registre o motivo e siga. O que precisa do olho do humano, mas nao justifica parar, vai para a Atencao do PR.
+**Todo o resto:** escolha a opção mais conservadora, registre o motivo e siga. O que precisa do olho do humano, mas não justifica parar, vai para a Atenção do PR.
 
 ## Limites de tentativas
 
-A unidade e a **tentativa de correcao**: uma correcao completa, conferida (ver "Correcao por subagente"; no Build, o passo 4; no Close, o passo 6). Cada linha conta separado. Passou do limite e o problema continua: caso 4, exceto na linha do Close, que leva ao caso 8.
+A unidade é a **tentativa de correção**: uma correção completa e conferida. A conferência está em "Correção por subagente", no passo 4 do Build e no passo 6 do Close. Cada linha da tabela conta separado. Passou do limite e o problema continua: caso 4. A exceção é a linha do Close, que leva ao caso 8.
 
-| Estagio | Tentativa de correcao                                                 | Limite |
-| ------- | --------------------------------------------------------------------- | ------ |
-| Build   | nova passagem do subagente depois de uma reprovacao do lider (passo 4) | 2      |
-| Build   | correcao de bloqueio de ambiente (credencial, dependencia, servico local) | 2   |
-| Verify  | correcao por subagente dos bloqueantes                                | 2      |
-| Ship    | correcao por subagente depois de integrar a base                      | 1      |
-| Ship    | correcao por subagente de CI vermelho causado pelo diff, de pedido de mudanca no PR ou de changelog ausente | 3 |
-| Close   | correcao das proprias edicoes depois de erro da verificacao do vault causado pelo fechamento | 2 |
+| Estágio | Tentativa de correção | Limite |
+|---|---|---|
+| Build | nova passagem do subagente depois de uma reprovação do líder (passo 4) | 2 |
+| Build | correção de bloqueio de ambiente: credencial, dependência, serviço local | 2 |
+| Verify | correção por subagente dos bloqueantes | 2 |
+| Ship | correção por subagente depois de integrar a base | 1 |
+| Ship | correção por subagente de CI vermelho causado pelo diff, de pedido de mudança no PR ou de changelog ausente | 3 |
+| Close | correção das próprias edições depois de erro da verificação do vault causado pelo fechamento | 2 |
 
-**Modelo:** a segunda tentativa de correcao usa o modelo forte da tabela de modelo do Build (passo 2).
+**Modelo:** a segunda tentativa de correção usa o modelo forte da tabela de modelo do Build (passo 2).
 
-Notas (nao sao linhas da tabela):
+Duas situações não são linhas da tabela:
 
-- **Erro dentro do subagente:** o subagente tenta o mesmo erro no maximo 2 vezes e devolve o relatorio. Isso faz parte da tentativa do lider, nao e tentativa propria.
-- **CI vermelho nao causado pelo diff** (instabilidade, infraestrutura, falha que ja existe na base): uma nova execucao do que falhou, sem commit novo (GitHub Actions: `gh run rerun <run-id> --failed`; o run-id esta no `link` de `gh pr checks <pr> --json name,state,link`; acompanhe com `gh run watch <run-id> --exit-status`). Sem como rodar de novo ou persistindo, vai para a Atencao do PR. Nao e tentativa de correcao e nao para.
+- **Erro dentro do subagente:** o subagente tenta o mesmo erro no máximo 2 vezes e devolve o relatório. Isso faz parte da tentativa do líder, não é tentativa própria.
+- **CI vermelho não causado pelo diff,** como instabilidade, infraestrutura ou falha que já existe na base: rode de novo o que falhou, sem commit novo. No GitHub Actions, use `gh run rerun <run-id> --failed`. O run-id está no `link` de `gh pr checks <pr> --json name,state,link`, e o acompanhamento é com `gh run watch <run-id> --exit-status`. Sem como rodar de novo, ou se persistir, o fato vai para a Atenção do PR. Isso não é tentativa de correção e não para.
 
-## Saida de toda parada
+## Saída de toda parada
 
 Toda parada termina com uma linha de resultado. Nenhuma parada fica sem ela.
 
-1. Nota escolhida: marque `status: bloqueada` e `atualizado`. Registre o caso e o motivo na secao do estagio (`Execucao`, `Verificacao`, `Entrega` ou `Resultado`), numa linha `Parada: caso <n> - <motivo>`.
-2. Nao mude `estagio`: ele diz o ultimo estagio concluido. Quem diz qual estagio parou e a linha `Parada`, junto com `status: bloqueada` e a linha de resultado.
-3. Nao escreva a linha do estagio no "Registro de etapas": ela so nasce quando o estagio conclui.
-4. Parada depois do passo 0: registre na secao do estagio o que ja foi feito (no Build: as etapas conferidas, com o commit). A retomada parte dai.
-5. Sincronize o vault, exceto no caso 8 (nao sincronize nota com erro).
-6. A ultima linha da resposta e:
+1. **Nota escolhida:** marque `status: bloqueada` e `atualizado`. Registre o caso e o motivo na seção do estágio (`Execucao`, `Verificacao`, `Entrega` ou `Resultado`), numa linha `Parada: caso <n> - <motivo>`.
+2. **`estagio` fica como está:** ele diz o último estágio concluído. Quem diz qual estágio parou é a linha `Parada`, junto com `status: bloqueada` e a linha de resultado.
+3. **Sem linha no `Registro de etapas`:** a linha do estágio só nasce quando ele conclui.
+4. **Parada depois do passo 0:** registre na seção do estágio o que já foi feito. No Build, são as etapas conferidas, com o commit. A retomada parte daí.
+5. **Sincronize o vault,** exceto no caso 8: nota com erro não é sincronizada.
+6. **A última linha da resposta é:**
 
 ```text
 RESULTADO: <build|verify|ship|close> bloqueada - caso <n> (<nome>): <motivo em uma linha>
 ```
 
-Caso 0 por estagio anterior nao concluido: nao altere a nota. Ela pode estar no meio de outro estagio.
+**Caso 0 por estágio anterior não concluído:** deixe a nota como está. Ela pode estar no meio de outro estágio.
 
-Build, Verify e Ship sem nota escolhida (passo 0 sem argumento, nenhuma candidata ou mais de uma): nao altere nenhuma nota. Liste as candidatas no motivo, ou diga que nao ha nenhuma: `RESULTADO: build bloqueada - caso 0 (entrada): nota ambigua: <nota 1>, <nota 2>`.
+**Build, Verify e Ship sem nota escolhida,** quando o passo 0 roda sem argumento e acha nenhuma candidata ou mais de uma: deixe todas as notas como estão. Liste as candidatas no motivo, ou diga que não há nenhuma: `RESULTADO: build bloqueada - caso 0 (entrada): nota ambigua: <nota 1>, <nota 2>`.
 
-O estagio que conclui encerra com `RESULTADO: <estagio> concluido - <resumo>`, no formato do passo final da skill.
+O estágio que conclui encerra com `RESULTADO: <estagio> concluido - <resumo>`, no formato do passo final da skill.
 
-**Close:** sem argumento, ele varre todas as notas `em-revisao` e fecha as que estiverem prontas. Zero ou varias notas e o normal: nao e caso 0. Uma parada vale so para a task em que ocorreu; o Close segue com as outras. PR ainda aberto nao e parada: a task fica "ainda em revisao". A linha final e uma destas:
+**Close:** sem argumento, ele varre todas as notas `em-revisao` e fecha as que estão prontas. Zero ou várias notas é o normal, não é caso 0. Uma parada vale só para a task em que ocorreu, e o Close segue com as outras. PR ainda aberto não é parada: a task fica "ainda em revisão". A linha final é uma destas:
 
 ```text
 RESULTADO: close concluido - nenhuma task em revisao
@@ -80,69 +80,74 @@ RESULTADO: close bloqueada - fechadas <N>, em revisao <N>, pausadas <N>, paradas
 
 ## Reentrada depois de `bloqueada`
 
-| Caso                       | Quem resolve                                                                                                                                                                                                                    | Quem roda de novo                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| 0, nota ambigua ou ausente | o humano indica a nota                                                                                                                                                                                                          | o orquestrador roda o mesmo estagio, com a nota como argumento        |
-| 0, estagio anterior nao concluido | ninguem: a nota nao foi alterada                                                                                                                                                                                         | o orquestrador roda o estagio anterior; se ele e Plan ou Design, chama o humano. O Close so roda depois do merge |
-| 0, demais (dependencia, branch, mudanca fora de commit) | o humano resolve (na mudanca fora de commit, faz commit ou descarta) e marca `status: ativa`                                                                                                              | o mesmo estagio                                                       |
-| 1 (o que)                  | o humano roda `/task-plan <nota>` com o orquestrador. O Plan retoma a **mesma** nota e atualiza Contrato, Definicao de pronto e o que for preciso. Depois o humano roda `/task-design <nota>`, que revisa o Design e pede a aprovacao de novo | o Build, na mesma branch (ver "Regras da retomada")                   |
-| 2 a 7                      | o humano resolve (ambiente, permissao, conflito) e marca `status: ativa` (no Close, `status: em-revisao`)                                                                                                                       | o mesmo estagio que parou                                             |
-| 8 (Close)                  | o Close ja desfez o fechamento (passo 6 do `/task-close`): a nota voltou a pasta e ao estado de antes, com `status: bloqueada`. O humano corrige o vault e marca `status: em-revisao`                                              | o orquestrador ou a rotina agendada roda o Close                       |
+Por caso: quem resolve e quem roda de novo.
 
-Regras da retomada:
+- **Caso 0, nota ambígua ou ausente:** o humano indica a nota. O orquestrador roda o mesmo estágio, com a nota como argumento.
+- **Caso 0, estágio anterior não concluído:** ninguém resolve, porque a nota não foi alterada. O orquestrador roda o estágio anterior. Se ele é Plan ou Design, o orquestrador chama o humano. O Close só roda depois do merge.
+- **Caso 0, os demais** (dependência, branch, mudança fora de commit): o humano resolve e marca `status: ativa`. Na mudança fora de commit, ele faz commit ou descarta. Roda de novo o mesmo estágio.
+- **Caso 1 (`o que`):** o humano roda `/task-plan <nota>` com o orquestrador. O Plan retoma a **mesma** nota e atualiza o Contrato, a `Definicao de pronto` e o que mais for preciso. Depois o humano roda `/task-design <nota>`, que revisa o Design e pede a aprovação de novo. Roda de novo o Build, na mesma branch ("Regras da retomada").
+- **Casos 2 a 7:** o humano resolve o ambiente, a permissão ou o conflito e marca `status: ativa`. No Close, marca `status: em-revisao`. Roda de novo o mesmo estágio que parou.
+- **Caso 8 (Close):** o Close já desfez o fechamento, no passo 6 do `/task-close`: a nota voltou à pasta e ao estado de antes, com `status: bloqueada`. O humano corrige o vault e marca `status: em-revisao`. O orquestrador ou a rotina agendada roda o Close de novo.
 
-- O estagio que parou encontra a nota com o `estagio` do estagio anterior e `status: ativa`: e a entrada normal do passo 0.
-- **Verify e Ship sem mudanca de codigo** (casos 2 a 8): leem a propria secao (`Verificacao` ou `Entrega`, com a linha `Parada`) para saber o que ja foi feito.
-- **Verify e Ship com codigo novo** (depois do caso 1, ou com commit da task posterior a propria secao): rodam inteiros, do zero. Renomeie a secao antiga para `### Verificacao anterior (<AAAA-MM-DD>)` ou `### Entrega anterior (<AAAA-MM-DD>)` e nao a use como trabalho feito: e historico.
-- O estagio reescreve a propria linha do "Registro de etapas" quando conclui.
-- **Build retomado:** nao recria a branch. Depois do caso 1, refaz cada etapa marcada como alterada no Design (`[alterada em AAAA-MM-DD]`) e todas as que vem depois dela; as anteriores ficam. Os commits novos vao por cima, sem reescrever o historico, e a Execucao e reescrita para essas etapas. Ao terminar de refazer, remove as marcas `[alterada em ...]` da lista de Etapas: o registro fica na Execucao, e uma parada posterior nao refaz as mesmas etapas. Nos demais casos (nenhuma etapa marcada), parte da primeira etapa sem commit conferido na Execucao.
+**Regras da retomada:**
 
-## Correcao por subagente
+- O estágio que parou encontra a nota com o `estagio` do estágio anterior e `status: ativa`. É a entrada normal do passo 0.
+- **Verify e Ship sem mudança de código** (casos 2 a 8): leem a própria seção (`Verificacao` ou `Entrega`, com a linha `Parada`) para saber o que já foi feito.
+- **Verify e Ship com código novo,** depois do caso 1 ou com commit da task posterior à própria seção: rodam inteiros, do zero. Renomeie a seção antiga para `### Verificacao anterior (<AAAA-MM-DD>)` ou `### Entrega anterior (<AAAA-MM-DD>)`. Ela é histórico, não trabalho feito.
+- O estágio reescreve a própria linha do `Registro de etapas` quando conclui.
+- **Build retomado:**
+  - A branch continua a mesma.
+  - Depois do caso 1, o Build refaz cada etapa marcada como alterada no Design (`[alterada em AAAA-MM-DD]`) e todas as que vêm depois dela. As anteriores ficam.
+  - Os commits novos vão por cima, sem reescrever o histórico, e a `Execucao` é reescrita para essas etapas.
+  - Ao terminar de refazer, o Build remove as marcas `[alterada em ...]` da lista de Etapas. O registro fica na `Execucao`, e uma parada posterior não refaz as mesmas etapas.
+  - Nos demais casos, sem etapa marcada, o Build parte da primeira etapa sem commit conferido na `Execucao`.
 
-Problema de **como** (bloqueante do Verify, vermelho depois de integrar a base, CI vermelho pelo diff, pedido de mudanca no PR aberto) nao volta ao estagio anterior. O estagio que achou o problema corrige ali mesmo:
+## Correção por subagente
 
-1. Dispare um **subagente novo** com o brief do Build no **modo correcao** (`../task-build/templates/brief-subagente.md`). Nao continue um subagente anterior.
-2. Confira a correcao como no passo 4 do Build: testes do plano intactos; rode de novo testes, lint e build e compare com a linha de base. Registre o teste de regressao do relatorio na secao "Desvios" do Design (titulo: modo correcao do brief).
-3. **Ataque a correcao:** rode o Atacante do diff sobre o diff da correcao, com o brief de `../task-verify/referencias/revisores.md`, numa copia isolada (ver "Cópia isolada" do `/task-verify` passo 3). No Ship, isso vem antes do push. Achado provado por execucao: nova tentativa de correcao.
-4. Cada commit da correcao tem o rodape `Task: <ID>` ("Conferencia do rodape" de `../task-ship/referencias/commits.md`).
-5. Confira de novo so o que motivou a correcao.
+Um problema de **como** não volta ao estágio anterior. São o bloqueante do Verify, o vermelho depois de integrar a base, o CI vermelho pelo diff e o pedido de mudança no PR aberto. O estágio que achou o problema corrige ali mesmo:
 
-Cada correcao conta uma tentativa na tabela de limites.
+1. Dispare um **subagente novo** com o brief do Build no **modo correção** (`../task-build/templates/brief-subagente.md`). O subagente anterior não continua.
+2. Confira a correção como no passo 4 do Build: os testes do plano estão intactos. Rode de novo testes, lint e build e compare com a linha de base. Registre o teste de regressão do relatório na seção `Desvios` do Design, com o título do modo correção do brief.
+3. **Ataque à correção:** rode o Atacante do diff sobre o diff da correção, com o brief de `../task-verify/referencias/revisores.md`, numa cópia isolada ("Cópia isolada" do `/task-verify`, passo 3). No Ship, isso vem antes do push. Achado provado por execução: nova tentativa de correção.
+4. Cada commit da correção tem o rodapé `Task: <ID>` ("Conferencia do rodape" de `../task-ship/referencias/commits.md`).
+5. Confira de novo só o que motivou a correção.
+
+Cada correção conta uma tentativa na tabela de limites.
 
 ## Conferir a nota
 
-O formato da nota e conferido por script, nao por lista de conferencia. Todo estagio que conclui, Plan e Design inclusive, roda depois de escrever a propria linha no "Registro de etapas" e antes de sincronizar o vault:
+O formato da nota é conferido por script, não por lista de conferência. Todo estágio que conclui, Plan e Design inclusive, roda o script depois de escrever a própria linha no `Registro de etapas` e antes de sincronizar o vault:
 
 ```bash
 python <pasta das skills>/task-comum/conferir_nota.py <nota> --so <estagio>
 ```
 
-`python` e o comando de Python 3 do sistema (no Windows, pode ser `py`). Com `--so`, o script confere so o que o estagio escreveu; o que outro estagio escreveu fica como esta.
+`python` é o comando de Python 3 do sistema. No Windows, pode ser `py`. Com `--so`, o script confere só o que o estágio escreveu, e o que outro estágio escreveu fica como está.
 
 1. `conferir_nota: ok`: siga.
-2. Com problemas: corrija e rode de novo. Problema que continua depois de duas correcoes (nao e parada):
-   - Plan e Design: mostre ao usuario e resolvam juntos;
-   - Build: vai para os candidatos a Atencao, com os problemas;
-   - Verify: vira item da Atencao, dentro do limite de 5 (o excedente vai para a nota);
-   - Ship e Close: vai para o relatorio final do estagio.
-3. Script com erro ou sem Python 3: acrescente `conferir_nota indisponivel (<motivo>)` aos skips da linha do estagio e siga.
+2. Com problemas: corrija e rode de novo. O problema continua depois de duas correções? Não é parada. O destino depende do estágio:
+   - Plan e Design: mostre ao usuário e resolvam juntos;
+   - Build: vai para os candidatos a Atenção, com os problemas;
+   - Verify: vira item da Atenção, dentro do limite de 5, e o excedente vai para a nota;
+   - Ship e Close: vai para o relatório final do estágio.
+3. Script com erro ou sem Python 3: acrescente `conferir_nota indisponivel (<motivo>)` aos skips da linha do estágio e siga.
 
-Na parada, nao rode: o estagio nao escreveu a propria linha.
+Na parada, o script não roda, porque o estágio não escreveu a própria linha.
 
 ## Nomes e caminhos na nota
 
-Caminho de arquivo do repositorio e `arquivo:linha` envelhecem quando o codigo muda. Na nota:
+O caminho de arquivo do repositório e o `arquivo:linha` envelhecem quando o código muda. Na nota:
 
-- **Texto que se rele para entender a task** (de Objetivo a Perguntas em aberto, Design, resumo do diff, Resultado): cite cada peca pelo nome real (componente, service, rota, model, colecao, modulo); peca nova, pelo modulo ou camada em que entra. Quem le acha a peca por busca no codigo. Sem caminho nem `arquivo:linha`. Excecao: o comando de reproducao do fix.
-- **Registro de um momento** (evidencias e resposta da investigacao, Execucao, Desvios, Verificacao, Entrega): caminho e `arquivo:linha` valem. Secao que cita `arquivo:linha` sem commit registrado diz uma vez em que codigo leu: `Lido em: <hash curto>` (sem PR: `mudancas fora de commit`). Task em dois repositorios: `<repositorio>/arquivo:linha` e um hash por repositorio.
+- **Texto que se relê para entender a task:** de `Objetivo` a `Perguntas em aberto`, o `Design`, o resumo do diff e o `Resultado`. Cite cada peça pelo nome real, como componente, service, rota, model, coleção ou módulo. Uma peça nova é citada pelo módulo ou pela camada em que entra. Quem lê acha a peça por busca no código. Esse texto não leva caminho nem `arquivo:linha`. A exceção é o comando de reprodução do fix.
+- **Registro de um momento:** as evidências e a resposta da investigação, a `Execucao`, os `Desvios`, a `Verificacao` e a `Entrega`. Aqui caminho e `arquivo:linha` valem. Uma seção que cita `arquivo:linha` sem commit registrado diz uma vez em que código leu: `Lido em: <hash curto>`, ou `mudancas fora de commit` sem PR. Task em dois repositórios: `<repositorio>/arquivo:linha`, com um hash por repositório.
 
 ## Sem subagente
 
-Se nao for possivel disparar subagente, quem dispararia faz o trabalho ele mesmo, numa passagem separada:
+Quando não é possível disparar subagente, quem dispararia faz o trabalho, numa passagem separada:
 
-- releia do zero so o brief e as fontes que ele aponta. Nao use conclusao de passagem anterior;
-- a conferencia continua igual, como se o trabalho fosse de outro: rode de novo testes, lint e build e compare com o plano;
-- a reprovacao vira uma nova passagem, com o brief original + a lista objetiva do que falhou;
+- releia do zero só o brief e as fontes que ele aponta, sem usar conclusão de passagem anterior;
+- confira como se o trabalho fosse de outro: rode de novo testes, lint e build e compare com o plano;
+- a reprovação vira uma nova passagem, com o brief original e a lista objetiva do que falhou;
 - registre o desvio "sem subagente" na nota.
 
-Vale para Build, Verify e Ship. Cada skill acrescenta so o que e proprio dela.
+Vale para Build, Verify e Ship. Cada skill acrescenta só o que é próprio dela.

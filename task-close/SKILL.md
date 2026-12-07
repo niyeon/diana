@@ -23,7 +23,7 @@ Por isso, nada do que o Close escreve fora da nota faz link para a nota da task.
 
 ## Antes de começar
 
-- **Quando parar:** siga "Quando parar", "Saida de toda parada" e "Reentrada" de `../task-comum/regras.md`, inclusive o parágrafo do Close. No Close, o caso 7 aparece no passo 1, quando a consulta do PR não tem autenticação. O caso 8 aparece no passo 6. PR ainda aberto não é parada.
+- **Quando parar:** siga "Quando parar", "Saída de toda parada" e "Reentrada" de `../task-comum/regras.md`, inclusive o parágrafo do Close. No Close, o caso 7 aparece no passo 1, quando a consulta do PR não tem autenticação. O caso 8 aparece no passo 6. PR ainda aberto não é parada.
 - **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm onde ficam as notas de arquitetura, as decisões, a lista de débitos técnicos e a pasta de tasks concluídas, além das regras e da verificação automática do vault, se houver.
 
 ## 0. Escolher as tasks

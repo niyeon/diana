@@ -27,7 +27,7 @@ Passo que não se aplica fica registrado como `skip: <motivo>`.
 ## Antes de começar
 
 - **Contexto do projeto:** leia a memória do agente e o `CLAUDE.md`. Deles vêm a branch base do PR, o idioma das mensagens, o changelog, o CI e os repositórios da task.
-- **Paradas, limites e correções:** siga `../task-comum/regras.md`. As seções são "Quando parar", "Limites de tentativas", "Saida de toda parada", "Correcao por subagente" e "Sem subagente".
+- **Paradas, limites e correções:** siga `../task-comum/regras.md`. As seções são "Quando parar", "Limites de tentativas", "Saída de toda parada", "Correção por subagente" e "Sem subagente".
 - **Casos próprios do Ship:** 5 `segredo`, 6 `conflito na base` e 7 `autenticacao`. Na linha `RESULTADO`, escreva o nome do caso igual a `regras.md`.
 - **Repositório sem PR:** o contexto do projeto diz quais são. Nesse caso, siga os passos abaixo com os ajustes de `referencias/sem-pr.md`.
 
