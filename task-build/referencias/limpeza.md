@@ -19,7 +19,7 @@ Procure e corrija:
 
 Rode num subagente de contexto limpo (passo 5 do `SKILL.md`). Quem escreveu o comentário tende a defendê-lo.
 
-Por quê: um comentário de regra de negócio é o mesmo fato escrito em dois lugares, no código e na nota da task, no glossário ou no Contrato. Dois lugares acabam dizendo coisas diferentes. Ninguém mantém o comentário, e o agente que lê o código acredita nele. O porquê que precisa durar fica na decisão do vault, no glossário e no título do teste. O porquê da mudança fica no corpo do commit e no PR. O rodapé `Task: <ID>` liga o commit ao PR e às métricas.
+Por quê: um comentário de regra de negócio é o mesmo fato escrito em dois lugares, no código e na nota da task, no glossário ou no Contrato. Dois lugares acabam dizendo coisas diferentes. Ninguém mantém o comentário, e o agente que lê o código acredita nele. O porquê que precisa durar fica no título do teste, no glossário e nas decisões do vault. O porquê da mudança fica no corpo do commit e no PR. O rodapé `Task: <ID>` liga o commit à task e ao PR.
 
 ### Lista fechada do que fica
 
@@ -39,7 +39,7 @@ O comentário que explica um comportamento surpreendente do nosso código sai. N
 
 - A reescrita fica dentro do diff e não muda comportamento.
 - A reescrita não cabe na task? Registre uma pendência na nota, como candidato a débito, e tire o comentário mesmo assim.
-- O motivo da regra fica no título do teste e, se cumpre as três condições de decisão de arquitetura, numa decisão do vault.
+- O motivo da regra fica no título do teste. Motivo que cumpre as três condições de decisão de arquitetura e não está no vault entra nos candidatos a Atenção, como proposta de decisão.
 
 ### Supressão de lint ou de tipo
 
