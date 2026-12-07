@@ -76,7 +76,7 @@ Uma decisão de arquitetura só nasce com o OK do usuário, no Plan ou no Design
    - por que importa;
    - a natureza: `pendente`, `a validar` ou `aceito`;
    - o link de origem.
-3. **Débito que a task criou durante a execução**, como a falha esperada do Build, e que cita o ID da task: troque o ID pelo link de origem.
+3. **Débito que a task criou durante a execução**, como a falha esperada do Build, e que cita o ID da task: troque o ID pelo link de origem. A troca não conta como débito criado: a linha já existia.
 4. Já existe item no roadmap ou outra task para a pendência? Cite o item do roadmap ou o ID da task, sem link para a nota.
 5. Siga as regras de formato da lista de débitos do projeto, como a contagem no título da seção.
 
