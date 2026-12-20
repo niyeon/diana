@@ -1,7 +1,0 @@
-{
-  "vault": "C:/caminho/para/o/vault",
-  "pasta_tasks": "06 - Tarefas",
-  "pasta_concluidas": "06 - Tarefas/Concluidas",
-  "ramo": "main",
-  "repositorios": ["dono/repo-backend", "dono/repo-frontend"]
-}

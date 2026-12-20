@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const skills = join(root, 'skills');
+const expected = ['task-build', 'task-design', 'task-plan', 'task-ship', 'task-verify'];
+
+function* markdown(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* markdown(path);
+    if (entry.isFile() && entry.name.endsWith('.md')) yield path;
+  }
+}
+
+test('o pacote tem exatamente as cinco skills, sem copias antigas na raiz', () => {
+  assert.deepEqual(readdirSync(skills).sort(), expected);
+  for (const skill of expected) {
+    const text = readFileSync(join(skills, skill, 'SKILL.md'), 'utf8');
+    assert.match(text, new RegExp('^---\\r?\\nname: ' + skill + '\\r?\\n'));
+  }
+  assert.deepEqual(readdirSync(root).filter(name => name.startsWith('task-')), []);
+});
+
+test('cada Markdown de skill cabe em 20 KiB', () => {
+  for (const file of markdown(skills)) {
+    assert.ok(statSync(file).size <= 20 * 1024, relative(root, file));
+  }
+});
+
+test('links Markdown locais das skills e dos guias apontam para o pacote', () => {
+  const files = [...markdown(skills), join(root, 'README.md'), join(root, 'GUIA-DE-EXECUCAO.md')];
+  for (const file of files) {
+    for (const [, href] of readFileSync(file, 'utf8').matchAll(/\]\(<?([^\s)>]+)>?(?:\s+"[^"]*")?\)/g)) {
+      const path = decodeURIComponent(href.split('#')[0]);
+      if (!path || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path)) continue;
+      const target = resolve(dirname(file), path);
+      const rel = relative(root, target);
+      assert.ok(rel !== '..' && !rel.startsWith('..' + sep) && existsSync(target),
+        relative(root, file) + ': ' + href);
+    }
+  }
+});
