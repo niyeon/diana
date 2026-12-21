@@ -66,14 +66,17 @@ function loaded(ctx,pointer){
  if(n.dados.tamanho!=='task'||n.dados.pai||n.deps.length)nope('piloto_so_task_sem_dependencias');
  if(n.dados['pendencia-produto']!=='nao'||!['rascunho','ativa'].includes(n.dados.status)||!['plan','design'].includes(n.dados.estagio))nope('nota_com_pendencia_ou_estado_invalido');
  const modes=foraDeCercas(n.blocos.Acordo).split('\n').filter(x=>/^(?:- )?Modo:/iu.test(x.trim())).map(x=>x.trim().replace(/^- /,''));
- if(modes.length!==1||modes[0]!=='Modo: só local')nope('modo_local_nao_explicito');
+ if(modes.length>1)nope('modo_de_entrega_duplicado');
+ const explicit=modes[0]?.slice('Modo:'.length).trim();
+ const modo=explicit===undefined?'padrao_projeto':explicit==='só local'?'so_local':explicit==='PR'?'pr':null;
+ if(modo===null)nope('modo_de_entrega_invalido');
  const lines=foraDeCercas(n.blocos.Acordo).split('\n').map(x=>x.trim().replace(/^[-*][ \t]+/,''));
  const marker=/^(P[1-9]\d*)(?=[ .:\-–—→])/;
  if(lines.some(x=>/^P\s*\d/i.test(x)&&!marker.test(x)))nope('formato_de_criterio_invalido');
  const ids=lines.flatMap(x=>marker.exec(x)?.[1]??[]);
  if(!ids.length||ids.length!==new Set(ids).size)nope('criterios_p_ausentes_ou_repetidos');
  for(const field of ['acordo-aprovado','design-para'])if(!Object.hasOwn(n.dados,field))nope('campo_ausente',field);
- return {raw,n,file,pointer,ids,acordo:identidadeAcordo(n)};
+ return {raw,n,file,pointer,ids,modo,acordo:identidadeAcordo(n)};
 }
 function cleanliness(ctx,pointer){
  const hidden=git(ctx.root,['ls-files','-v','-z','--','.',':(top,exclude,literal)'+pointer]).split('\0').filter(x=>/^[a-zS] /.test(x));
@@ -231,7 +234,7 @@ export function conferirBuild(repo,pointer){
  noPendingWrite(c,l);
  const atual=receipt(c,l);
  if(JSON.stringify(atual)!==JSON.stringify(r))nope('recibo_mudou_durante_conferencia');
- return {ok:true,pronta:true,nota:pointer,base:c.head,branch:c.branch,origem:'git rev-parse HEAD e checkout local conferidos',acordo:l.acordo,design:d,modo:'so_local'};
+ return {ok:true,pronta:true,nota:pointer,base:c.head,branch:c.branch,origem:'git rev-parse HEAD e checkout local conferidos',acordo:l.acordo,design:d,modo:l.modo};
 }
 export function reciboGit(repo,pointer){
  const c=repoState(repo),l=loaded(c,pointer);base(c,l);cleanliness(c,pointer);

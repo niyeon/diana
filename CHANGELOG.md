@@ -1,5 +1,9 @@
 # Changelog
 
+## Em desenvolvimento
+
+- O integrador não exige mais modo local para liberar a entrada do Build. Mantém as checagens de aceite, Design e cópia/base, sem assumir autorização de publicação. O envio continua com Ship.
+
 ## v2.0.0-rc.1
 
 Prévia para experimentar a Diana no **Codex Local**. O fluxo agora vai de **Plan → Design → Build → Verify → Ship**, com uma nota de trabalho por tarefa e um único aceite humano. O pacote inclui as cinco skills, o instalador, um integrador local e um guia para rodar o primeiro fix.

@@ -73,11 +73,31 @@ test('alterações já presentes na árvore, inclusive staged e arquivo novo, fi
  const x=caseRepo();ready(x);const file=join(x.d,'app.mjs');writeFileSync(file,'// pessoa editou\n');git(x.d,'add','app.mjs');writeFileSync(join(x.d,'novo.txt'),'não mover');stop(()=>guard(x),'checkout_com_alteracoes');assert.equal(readFileSync(file,'utf8'),'// pessoa editou\n');assert.equal(readFileSync(join(x.d,'novo.txt'),'utf8'),'não mover');
 });
 test('assume-unchanged não mascara alteração rastreada',()=>{const x=caseRepo();ready(x);git(x.d,'update-index','--assume-unchanged','app.mjs');writeFileSync(join(x.d,'app.mjs'),'mudou invisível');stop(()=>guard(x),'checkout_com_arquivos_git_ocultos');});
-test('só local, tarefa única e pendência são guardas, não sugestões',()=>{
- for(const [change,reason] of [[t=>t.replace('Modo: só local','Modo: PR'),'modo_local_nao_explicito'],[t=>t.replace('tamanho: task','tamanho: epico'),'piloto_so_task_sem_dependencias'],[t=>t.replace('depende-de:','depende-de: LAB-02'),'piloto_so_task_sem_dependencias'],[t=>t.replace('pendencia-produto: nao','pendencia-produto: sim'),'nota_com_pendencia_ou_estado_invalido']]){const x=caseRepo();put(x,change);stop(()=>proposta(x.d,ptr),reason);}
+test('tarefa única e ausência de pendência são guardas',()=>{
+ for(const [change,reason] of [[t=>t.replace('tamanho: task','tamanho: epico'),'piloto_so_task_sem_dependencias'],[t=>t.replace('depende-de:','depende-de: LAB-02'),'piloto_so_task_sem_dependencias'],[t=>t.replace('pendencia-produto: nao','pendencia-produto: sim'),'nota_com_pendencia_ou_estado_invalido']]){const x=caseRepo();put(x,change);stop(()=>proposta(x.d,ptr),reason);}
 });
 test('critério não observado/no campo de prova não se infere da preservação mencionada',()=>{const x=caseRepo();approve(x);put(x,t=>t.replace('; P2 pesquisar cheio e conferir o texto anterior.','.'));stop(()=>gravarDesign(x.d,ptr),'criterio_sem_roteiro');});
-test('ignorar notas em cercas evita falsas diretivas',()=>{const x=caseRepo();put(x,t=>t.replace('Modo: só local','~~~\nModo: só local\n~~~'));stop(()=>proposta(x.d,ptr),'modo_local_nao_explicito');});
+test('modo de entrega: padrão do projeto sem campo, PR explícito e só local liberam Build',()=>{
+ for(const [linha,modo] of [['','padrao_projeto'],['Modo: PR','pr'],['Modo: só local','so_local']]){
+  const x=caseRepo();put(x,t=>t.replace('Modo: só local',linha));
+  assert.equal(ready(x).modo,modo);assert.equal(guard(x).modo,modo);
+ }
+});
+test('modo de entrega duplicado ou desconhecido bloqueia',()=>{
+ for(const [linha,reason] of [['Modo: PR\nModo: só local','modo_de_entrega_duplicado'],['Modo: direto na main','modo_de_entrega_invalido']]){
+  const x=caseRepo();put(x,t=>t.replace('Modo: só local',linha));stop(()=>proposta(x.d,ptr),reason);
+ }
+});
+test('modo de entrega dentro de um exemplo não é uma diretiva',()=>{
+ const x=caseRepo();put(x,t=>t.replace('Modo: só local','~~~\nModo: só local\n~~~'));
+ assert.equal(ready(x).modo,'padrao_projeto');
+});
+test('modo de entrega mudado após o aceite invalida a prontidão',()=>{
+ for(const [antes,depois] of [['Modo: só local','Modo: PR'],['Modo: PR','Modo: só local'],['Modo: só local','']]){
+  const x=caseRepo();put(x,t=>t.replace('Modo: só local',antes));ready(x);
+  put(x,t=>t.replace(antes,depois));stop(()=>guard(x),'acordo_mudou_ou_sem_aceite');
+ }
+});
 test('nota rastreada é arquivo do produto e não é modificada pelo piloto',()=>{const x=caseRepo();git(x.d,'add',ptr);stop(()=>proposta(x.d,ptr),'nota_rastreada');assert.equal(readFileSync(x.note,'utf8'),x.raw);});
 
 test('nota que existe em HEAD mas foi retirada do índice ainda é rastreada',()=>{
