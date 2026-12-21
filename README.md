@@ -1,6 +1,6 @@
 # Diana v2.0.0-rc.1
 
-Cinco skills para levar uma demanda do acordo à entrega: **Plan → Design → Build → Verify → Ship**. Este pacote já permite testar o percurso local com o Codex. O integrador incluído é de piloto: uma task, sem épico nem dependências, com saída local. A skill Ship descreve também o modo PR e CI, mas este integrador não o habilita.
+Cinco skills para levar uma demanda do acordo à entrega: **Plan → Design → Build → Verify → Ship**. O integrador confere a entrada do Build para uma task sem épico nem dependências, independentemente de a entrega ser local ou por PR. Ele não publica nada: Ship segue o padrão de entrega do projeto ou a exceção registrada no Plan.
 
 ## Primeiro fix no Windows (Codex Local)
 
