@@ -2,6 +2,8 @@
 
 ## Em desenvolvimento
 
+- Plan recupera da nota mãe os compromissos da filha antes do aceite. Design vincula esclarecimentos aos critérios e Verify consulta essas decisões quando a interpretação pode mudar o veredito.
+- Ship confirma na nota a intenção de cada escrita remota antes de executá-la.
 - O guia de execução acompanha as cinco skills e o exemplo opcional de modelos. O executor combina sessões, cópias de trabalho e armazenamento das notas com a pessoa. O pacote deixa de incluir o instalador e o integrador da prévia.
 - Plan dimensiona as tarefas pelas provas necessárias. A Revisão do Épico confere o resultado conjunto na base combinada.
 - Plan, Design e Verify orientam quando pedir contraponto independente. Design explicita garantias de estado compartilhado e Build confere o alcance das correções.

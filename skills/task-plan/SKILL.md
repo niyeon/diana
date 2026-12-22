@@ -13,6 +13,8 @@ No laboratório, use fontes públicas autorizadas ou fictícias e dados de teste
 
 ## 1. Entender antes de classificar
 
+Se a task já pertence a um [épico](tamanhos/epico.md), consulte a nota mãe antes de propor o acordo. Recupere o escopo aprovado, as dependências e os compromissos destinados à filha. Inclua na proposta o que ela deve comprovar. Se a própria entrega viabiliza uma prova, planeje-a para o candidato.
+
 Rascunhe o problema, o resultado pedido e os limites. Guarde hipóteses de causa ou solução em Evidências, separadas do Objetivo.
 
 Localize no projeto o comportamento em questão. Código e execução mostram o que acontece. Documentação, testes de aceitação e histórico ajudam a estabelecer o esperado. Se divergirem, confira versões e contexto.

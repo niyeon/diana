@@ -36,6 +36,8 @@ Confira os controles exigidos pelo projeto e os aplicáveis ao Build. Rode os qu
 
 **Escopo.** Confira critérios, exclusões e preservações. **Engenharia.** Examine o diff, os limites do Design, os padrões documentados, a documentação afetada e os efeitos da mudança.
 
+A gravidade de um achado não dispensa o cumprimento do critério. Se interpretações plausíveis mudarem o veredito, confira o acordo e as decisões vinculadas ao ID no Registro. Se ainda faltar uma decisão de produto, marque o critério como **não comprovado** e devolva só essa dúvida ao Plan.
+
 Para bloquear por um achado, mostre a violação do acordo ou a regressão comprovada. Uma preferência de estilo não basta. Se uma suspeita relevante ainda for contestável, busque prova direcionada. Quando possível, separe quem levantou a suspeita de quem a confirma.
 
 Em mudança compartilhada ou sensível, peça contraponto se leituras plausíveis de um risco concreto puderem mudar o veredito. Peça a outro agente autorizado que conteste a interpretação em contexto independente. Quando permitido, prefira outro modelo ou provedor. Reaproveite uma leitura válida para o risco e o candidato. Sem agente, confira diretamente.
