@@ -5,7 +5,7 @@ No passo 8, rascunhe a divisão a partir do acordo: resultado, critérios própr
 
 No passo 9, registre mãe e filhas na mesma base de planejamento. A mãe contém acordo comum confirmado, ligações para as filhas e critérios integrados para a Revisão do Épico. Registre a revisão na mãe, separada das fatias de implementação. Cada filha de implementação contém critérios próprios, dependências e um ponteiro estável para a mãe; o acordo comum continua vinculante e não é copiado. Se o acordo da mãe não estiver acessível ou a fatia divergir dele, pare.
 
-Com o integrador v2, mantenha as notas na mesma pasta. Na mãe, liste apenas as filhas de implementação em `## Filhas`, uma linha `- LAB-01` por ID. Em cada filha, use `pai: EP-01` e `depende-de:` com os IDs das irmãs necessárias, separados por vírgula. Registre uma vez o aceite na mãe com a divisão visível. A revisão final fica na mãe.
+Mantenha referências estáveis entre as notas na origem combinada. Vincule o aceite ao acordo comum e à divisão apresentada. Se algo mudar, siga as dependências reais. Reavalie apenas as fatias afetadas, sem invalidar uma irmã independente por mudança em outra.
 
 Entre as fatias de implementação, indique a primeira filha aprovada e sem dependências pendentes. Design é da filha e lê o acordo comum pelo ponteiro, não da mãe. A nota da filha é a fonte para Design e Build.
 

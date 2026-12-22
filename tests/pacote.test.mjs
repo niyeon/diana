@@ -44,3 +44,21 @@ test('links Markdown locais das skills e dos guias apontam para o pacote', () =>
     }
   }
 });
+
+test('o guia referencia o exemplo opcional e a sessão inicial não é reconfigurada', () => {
+  const sample = 'modelos.exemplo.json';
+  const config = JSON.parse(readFileSync(join(root, sample), 'utf8'));
+  assert.ok(readFileSync(join(root, 'GUIA-DE-EXECUCAO.md'), 'utf8').includes('](' + sample + ')'));
+  assert.deepEqual(Object.keys(config).sort(), ['build','contraponto','ship','verify','versao_padrao']);
+  assert.deepEqual(Object.keys(config.contraponto).sort(), ['design','plan','verify']);
+  for (const role of [config.build, config.verify, config.ship, ...Object.values(config.contraponto)]) {
+    assert.ok(role.familia && role.esforco);
+  }
+});
+
+test('o pacote portátil resolve suas referências sem exigir o executor do piloto', () => {
+  for (const file of [...markdown(skills), join(root, 'GUIA-DE-EXECUCAO.md')]) {
+    const text = readFileSync(file, 'utf8');
+    assert.doesNotMatch(text, /design-para|acordo-aprovado|\.diana\/notes\/|integrador\/diana\.mjs/i, relative(root, file));
+  }
+});
