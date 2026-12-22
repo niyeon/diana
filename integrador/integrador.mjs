@@ -55,7 +55,7 @@ function foraDeCercas(text){
  }).join('\n');
 }
 function parseRaw(raw){return lerNota(raw.startsWith('\ufeff')?raw.slice(1):raw);}
-function loaded(ctx,pointer){
+function ler(ctx,pointer){
  const file=notePath(ctx.root,pointer);
  notTracked(ctx.root,pointer);
  if(lstatSync(file).size>20000)nope('nota_acima_do_limite');
@@ -63,8 +63,6 @@ function loaded(ctx,pointer){
  try{raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(readFileSync(file));n=parseRaw(raw);}
  catch(e){nope('nota_invalida',e.message);}
  if(n.dados.id+'.md'!==basename(pointer))nope('id_diferente_do_ponteiro');
- if(n.dados.tamanho!=='task'||n.dados.pai||n.deps.length)nope('piloto_so_task_sem_dependencias');
- if(n.dados['pendencia-produto']!=='nao'||!['rascunho','ativa'].includes(n.dados.status)||!['plan','design'].includes(n.dados.estagio))nope('nota_com_pendencia_ou_estado_invalido');
  const modes=foraDeCercas(n.blocos.Acordo).split('\n').filter(x=>/^(?:- )?Modo:/iu.test(x.trim())).map(x=>x.trim().replace(/^- /,''));
  if(modes.length>1)nope('modo_de_entrega_duplicado');
  const explicit=modes[0]?.slice('Modo:'.length).trim();
@@ -76,8 +74,130 @@ function loaded(ctx,pointer){
  const ids=lines.flatMap(x=>marker.exec(x)?.[1]??[]);
  if(!ids.length||ids.length!==new Set(ids).size)nope('criterios_p_ausentes_ou_repetidos');
  for(const field of ['acordo-aprovado','design-para'])if(!Object.hasOwn(n.dados,field))nope('campo_ausente',field);
- return {raw,n,file,pointer,ids,modo,acordo:identidadeAcordo(n)};
+ const acordo=n.deps.length?hash(JSON.stringify([identidadeAcordo(n),n.deps])):identidadeAcordo(n);
+ return {raw,n,file,pointer,ids,modo,acordo};
 }
+function emPlanejamento(l){
+ const d=l.n.dados;
+ if(d['pendencia-produto']!=='nao'||!['rascunho','ativa'].includes(d.status)||!['plan','design'].includes(d.estagio))
+  nope('nota_com_pendencia_ou_estado_invalido',d.id);
+}
+function validarGrafo(notas){
+ const pilha=new Set(),prontas=new Set();
+ function visitar(id){
+  if(prontas.has(id))return;
+  if(pilha.has(id))nope('dependencia_ciclica',id);
+  const nota=notas.get(id);
+  if(!nota)nope('dependencia_fora_do_epico',id);
+  pilha.add(id);
+  for(const dep of nota.n.deps)visitar(dep);
+  pilha.delete(id);prontas.add(id);
+ }
+ for(const id of notas.keys())visitar(id);
+}
+function resumo(l){
+ const d=l.n.dados;
+ return '\n\n'+d.id+' ('+d.tipo+') — depende de: '+(l.n.deps.join(', ')||'nenhuma')+
+  '\nObjetivo: '+l.n.blocos.Objetivo+'\nAcordo:\n'+l.n.blocos.Acordo;
+}
+// O aceite único cobre a divisão exibida, sem depender dos registros de execução.
+function divisao(mae,obter){
+ const d=mae.n.dados;
+ if(d.tamanho!=='epico'||mae.n.deps.length||d.estagio!=='plan')nope('mae_invalida',d.id);
+ emPlanejamento(mae);
+ const linhas=(mae.n.blocos.Filhas??'').split('\n').filter(x=>x.trim());
+ if(!linhas.length)nope('filhas_ausentes');
+ const filhas=new Map();
+ for(const linha of linhas){
+  const id=/^- ([A-Z][A-Z0-9]*-[0-9]+)$/.exec(linha.trim())?.[1];
+  if(!id||filhas.has(id)||id===d.id)nope('lista_de_filhas_invalida');
+  const filha=obter(id),f=filha.n.dados;
+  if(f.pai!==d.id||f.tamanho!=='task'||f.projeto!==d.projeto)nope('vinculo_invalido',id);
+  if(mae.modo==='so_local'&&filha.modo==='pr')nope('modo_conflita_com_mae',id);
+  if(filha.modo==='padrao_projeto')filha.modo=mae.modo;
+  filhas.set(id,filha);
+ }
+ validarGrafo(filhas);
+ mae.acordo=hash(JSON.stringify(['epico',mae.acordo,...Array.from(filhas.values(),f=>f.acordo)]));
+ return filhas;
+}
+function provaDependencia(ctx,l,dep){
+ const d=dep.n.dados,id=d.id;
+ if(d.status!=='concluida'||d['pendencia-produto']!=='nao')nope('dependencia_pendente',id);
+ const commits=foraDeCercas(dep.n.blocos.Entrega).split('\n').filter(x=>x.startsWith('Commit:'));
+ const sha=commits.length===1&&/^Commit: ([a-f0-9]{40}|[a-f0-9]{64})$/.exec(commits[0])?.[1];
+ if(!sha||sha.length!==ctx.head.length)nope('entrega_sem_commit',id);
+ try{
+  git(ctx.root,['merge-base','--is-ancestor',sha,ctx.head]);
+ }catch(e){
+  if(e.code!=='git_indisponivel')throw e;
+  nope('dependencia_fora_da_base_ou_inacessivel',id);
+ }
+ const linhas=foraDeCercas(l.n.blocos.Evidencias).split('\n').filter(x=>x.startsWith(id+' @ '));
+ const prefixo=id+' @ '+ctx.head+': ';
+ if(linhas.length!==1||!linhas[0].startsWith(prefixo)||!linhas[0].slice(prefixo.length).trim())
+  nope('dependencia_sem_prova_na_base',id);
+ return [id,dep.acordo,dep.n.blocos.Entrega,dep.n.blocos.Evidencias??''];
+}
+function loaded(ctx,pointer,fase='execucao'){
+ const l=ler(ctx,pointer),d=l.n.dados;
+ emPlanejamento(l);
+ l.resumo='';
+ const notas=new Map([[d.id,l]]);
+ function obter(id){
+  if(!notas.has(id)){
+   const ref=pointer.slice(0,pointer.lastIndexOf('/')+1)+id+'.md';
+   const outra=ler(ctx,ref);
+   if(outra.n.dados.projeto!==d.projeto)nope('projeto_divergente',id);
+   notas.set(id,outra);
+  }
+  return notas.get(id);
+ }
+ if(d.tamanho==='epico'){
+  if(fase!=='plan')nope('epico_sem_build');
+  const filhas=divisao(l,obter);
+  for(const f of filhas.values()){
+   if(f.n.dados['pendencia-produto']!=='nao')nope('filha_com_pendencia',f.n.dados.id);
+   l.resumo+=resumo(f);
+  }
+ }else if(d.pai){
+  if(fase==='plan')nope('aceite_na_mae',d.pai);
+  l.mae=obter(d.pai);
+  const filhas=divisao(l.mae,obter);
+  if(!filhas.has(d.id))nope('filha_nao_aprovada',d.id);
+  noPendingWrite(ctx,l.mae);
+  checkApproval(ctx,l.mae);
+  l.acordo=hash(JSON.stringify([l.mae.acordo,l.acordo]));
+ }else if(l.n.deps.length){
+  l.resumo='\n\nDepende de: '+l.n.deps.join(', ');
+  for(const nota of notas.values()){
+   for(const id of nota.n.deps){
+    const dep=obter(id);
+    if(dep.n.dados.tamanho!=='task'||dep.n.dados.pai)nope('dependencia_incompativel',id);
+   }
+  }
+  validarGrafo(notas);
+ }
+ if(fase==='execucao'&&l.n.deps.length){
+  l.provas=l.n.deps.map(id=>{
+   const dep=obter(id);
+   if(!d.pai){noPendingWrite(ctx,dep);checkApproval(ctx,dep);}
+   return provaDependencia(ctx,l,dep);
+  });
+ }
+ notas.delete(d.id);
+ l.contexto=notas;
+ return l;
+}
+function conferirContexto(ctx,l){
+ for(const outra of l.contexto.values()){
+  const f=notePath(ctx.root,outra.pointer);
+  if(l.provas&&!l.mae&&l.n.deps.includes(outra.n.dados.id)){noPendingWrite(ctx,outra);checkApproval(ctx,outra);}
+  if(lstatSync(f).size>20000||!readFileSync(f).equals(Buffer.from(outra.raw)))nope('contexto_mudou',outra.pointer);
+ }
+ if(l.mae){noPendingWrite(ctx,l.mae);checkApproval(ctx,l.mae);}
+}
+
 function cleanliness(ctx,pointer){
  const hidden=git(ctx.root,['ls-files','-v','-z','--','.',':(top,exclude,literal)'+pointer]).split('\0').filter(x=>/^[a-zS] /.test(x));
  if(hidden.length)nope('checkout_com_arquivos_git_ocultos',hidden.slice(0,5));
@@ -121,7 +241,7 @@ function tech(ctx,l){
  const detalhe=prova.replace(/\bP[1-9]\d*\b/g,'').replace(/[^\p{L}\p{N}]+/gu,'');
  if(!m||detalhe.length<6||/caminho técnico e padrão a reaproveitar|caminho que o Build deve seguir|ação\/roteiro na interface|ação na interface e observação esperada/i.test(design.trim()))nope('design_ou_prova_incompleto');
  for(const id of l.ids)if(!new RegExp('\\b'+id+'\\b').test(prova))nope('criterio_sem_roteiro',id);
- return hash(JSON.stringify([l.acordo,ctx.workspace,ctx.head,ctx.branch,l.n.deps,b.Design,b.Evidencias]));
+ return hash(JSON.stringify([l.acordo,ctx.workspace,ctx.head,ctx.branch,l.provas??l.n.deps,b.Design,b.Evidencias]));
 }
 function patchFront(raw,keys){
  const bom=raw.startsWith('\ufeff')?'\ufeff':'';
@@ -179,6 +299,7 @@ function locked(ctx,l,fn){
  try{return fn(target);}finally{closeSync(fd);unlinkSync(lock);}
 }
 function sameSnapshot(ctx,l,raw=l.raw){
+ conferirContexto(ctx,l);
  cleanliness(ctx,l.pointer);
  const next=repoState(ctx.root);
  if(next.workspace!==ctx.workspace||next.head!==ctx.head||next.branch!==ctx.branch)nope('checkout_mudou_durante_operacao');
@@ -197,12 +318,12 @@ function commit(ctx,l,writeTo,newRaw,r){
  if(JSON.stringify(saved)!==JSON.stringify(r))nope('recibo_diverge_apos_gravar');
 }
 export function proposta(repo,pointer){
- const c=repoState(repo),l=loaded(c,pointer);base(c,l);cleanliness(c,pointer);
+ const c=repoState(repo),l=loaded(c,pointer,'plan');base(c,l);cleanliness(c,pointer);
  if(l.n.dados.estagio!=='plan')nope('acordo_somente_no_plan');
- return {ok:true,nota:pointer,base:c.head,projeto:l.n.dados.projeto,objetivo:l.n.blocos.Objetivo,acordo:l.n.blocos.Acordo,vinculo:l.acordo,confirme:'ACEITO '+l.acordo.slice(0,12)};
+ return {ok:true,nota:pointer,base:c.head,projeto:l.n.dados.projeto,objetivo:l.n.blocos.Objetivo,acordo:l.n.blocos.Acordo+l.resumo,vinculo:l.acordo,confirme:'ACEITO '+l.acordo.slice(0,12)};
 }
 export function gravarAceite(repo,pointer,shown,confirmation){
- const c=repoState(repo),l=loaded(c,pointer);base(c,l);cleanliness(c,pointer);
+ const c=repoState(repo),l=loaded(c,pointer,'plan');base(c,l);cleanliness(c,pointer);
  if(l.n.dados.estagio!=='plan')nope('acordo_somente_no_plan');
  if(l.acordo!==shown.vinculo||c.head!==shown.base||confirmation!=='ACEITO '+l.acordo.slice(0,12))nope('confirmacao_nao_corresponde');
  return locked(c,l,file=>{
@@ -216,9 +337,9 @@ export function gravarDesign(repo,pointer){
  const c=repoState(repo),l=loaded(c,pointer);base(c,l);cleanliness(c,pointer);
  const d=tech(c,l);
  locked(c,l,file=>{
-  const old=checkApproval(c,l);
+  const old=l.mae?{v:1,workspace:c.workspace,pointer,id:l.n.dados.id,approval:{agreement:l.acordo,origem:l.mae.pointer}}:checkApproval(c,l);
   const r={...old,design:{marker:d,head:c.head,branch:c.branch,at:new Date().toISOString()}};
-  const next=patchFront(l.raw,{status:'ativa',estagio:'design','design-para':d});
+  const next=patchFront(l.raw,{'acordo-aprovado':l.acordo,status:'ativa',estagio:'design','design-para':d});
   commit(c,l,file,next,r);
  });
  return {...conferirBuild(repo,pointer),status:'design_registrado'};
