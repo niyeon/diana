@@ -55,6 +55,8 @@ Se o resultado depender da ordem das operações ou de estado compartilhado, exp
 
 ## 4. Registrar e encaminhar
 
+Se a pessoa esclarecer um critério sem mudar o acordo, vincule no Registro da mesma nota o ID do critério, a decisão e a referência à confirmação recuperável. Se a decisão mudar o acordo, devolva esse ponto ao Plan.
+
 Preencha a [seção Design](templates/design.md) já existente na nota. Registre a direção e as provas com a revisão do acordo, a base observada e as versões das dependências que usou. Confira o registro na origem. Pequena mudança: direção, preservações, prova. Quando ajudar, acrescente porquê, alternativa, resultado de protótipo, risco e etapas.
 
 Não repita o acordo ou toda análise. Sem segunda aprovação técnica rotineira. Se faltar decisão reservada ao usuário, o acordo não estiver atualizado, uma dependência seguir pendente ou não houver direção/prova suficiente, pare com o motivo: não declare entrada pronta.
