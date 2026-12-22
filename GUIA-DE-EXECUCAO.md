@@ -1,34 +1,53 @@
-# Guia de execução da Diana v2
+# Como conduzir um projeto com a Diana
 
-As skills definem entrada, evidência, saída e quando parar. Quem conduz (pessoa ou orquestrador) escolhe conversas, agentes, modelos, diretórios, worktrees e chamadas. Perfis de modelo por papel são configuração do executor: se o par pedido não existir, relate; não substitua em silêncio. Este guia não cria automação, não libera escrita, não substitui validação e não é necessário ler em cada etapa.
+Leia este guia ao configurar o projeto ou retomar sem contexto. Para começar, aponte o executor para esta pasta e disponibilize as cinco pastas de `skills/` com seus arquivos de apoio. Abra o SKILL.md inteiro da etapa e as referências aplicáveis. Se uma sessão nova não descobrir as skills, passe o caminho do pacote. O fluxo pode ser conduzido por uma pessoa, um bot ou um orquestrador.
 
-## Piloto manual
+## Primeira conversa
 
-Siga o primeiro fix no [README](README.md). A mesma nota permanece durante todo o fluxo.
+Consulte as instruções do repositório, a memória do projeto e a configuração existente do executor. Confira as ferramentas disponíveis, a base de desenvolvimento e como o projeto entrega mudanças. A branch padrão do remoto pode ser diferente da base de trabalho. Não crie arquivos de configuração por rotina.
 
-## Contrato de orquestração
+Apresente o que descobriu e proponha os padrões abaixo apenas para o que falta decidir. Agrupe as escolhas em uma pergunta curta. Por exemplo:
 
-- Mantenha uma nota canônica, com caminho explícito e uma raiz de trabalho indicada, repositório/subprojeto e base identificados. Em outra worktree, verifique pela origem canônica que a revisão da nota, da mãe e das dependências é a vigente; uma cópia antiga pode ser internamente válida. Confirme que candidato e evidências realmente estão acessíveis e pertencem à execução. Histórico de chat ou HEAD igual não transportam arquivos. Não eleja outro caminho nem junte cópias divergentes.
-- Plan só fornece a entrada de Design após acordo vigente. Design só fornece a entrada do Build após prontidão v2 gravada e conferida. Não trate texto escrito, recibo antigo ou resposta de ferramenta ausente como sucesso.
-- Build devolve candidato e provas por ID na nota, ou uma saída de bloqueio, ou já resolvido na base sem edição. Só chame Verify para candidato pronto. Bloqueios dizem onde retomar: entrada/ambiente, Design para direção, Plan para acordo. Quem executa Build mantém a implementação principal; ajuda auxiliar não é repasse da construção.
-- O integrador não exige uma declaração de modo para conferir a entrada do Build. Sem campo, vale o padrão autorizado do projeto; no Acordo, use Modo: só local se o Plan restringir a entrega a este PC. Modo: PR pode registrar uma decisão explícita, sem dispensar autorização. O modo reportado pelo integrador não é permissão de envio. Mudar a entrega combinada exige voltar ao Plan; se só mudou a direção técnica, não repita o aceite por rotina.
-- Veja o veredito de Verify: se pedir correção dentro do acordo, obtenha novo candidato por Build e nova prova sobre ele. Se mudar o acordo, reabra só o ponto afetado de Plan. Ship recebe somente a liberação vigente e os alvos exatos de Verify, com modo autorizado. Nunca selecione o primeiro retorno do Build pelo HEAD se Verify comprovou outra árvore. Se há dúvida sobre o candidato acessível, não publique.
-- O fluxo termina no Ship, com um recibo por alvo. O merge continua humano. Para uma dependência liberar trabalho, confira o resultado integrado na base acordada ou comprovadamente presente na cópia local que será usada; envio, rascunho ou CI verde não comprovam integração.
+> Partimos de develop. Você quer manter Plan e Design nesta conversa e usar uma worktree por tarefa, com sessões separadas para Build, Verify e Ship? Proponho guardar as notas em ~/Diana/estante, entregar por PR sem merge e manter a worktree até você autorizar a limpeza. Quer ajustar algum ponto ou escolher modelos para as delegações?
 
-## Épicos e dependências no integrador
+Adapte a proposta ao ambiente. Confirme antes de adotar os padrões. Guarde as escolhas no lugar que o projeto já usa, como a memória do bot ou instruções locais autorizadas. Se não houver memória persistente, combine onde guardar um resumo curto. Só volte a perguntar diante de lacuna relevante, mudança ou conflito. Uma investigação simples pode terminar no chat sem configurar a implementação.
 
-Para uma task avulsa sem dependências, os comandos continuam iguais. Use uma única cópia e guarde as notas juntas em `.diana/notes/`, fora do versionamento. Os recibos pertencem à cópia que os emitiu.
+## Papéis e modelos
 
-1. Prepare a mãe com `tamanho: epico`, em Plan, e liste as filhas de implementação em uma seção própria. Registre a Revisão do Épico separadamente na mãe, com responsável e dependências.
+Plan e Design continuam na sessão aberta pela pessoa, com o modelo que ela escolheu. Não relance a conversa nem troque esse modelo ao ler uma configuração. Se não houver sessão interativa, use o condutor já escolhido pelo executor ou combine a escolha.
 
-   ```md
-   ## Filhas
-   - LAB-01
-   - LAB-02
-   ```
+O [exemplo de modelos](modelos.exemplo.json) é opcional. É uma referência para o executor interpretar, não um arquivo carregado automaticamente. Respeite a configuração já adotada. Sem preferência definida, proponha uma distribuição entre as opções disponíveis. Uma escolha de modelo não autoriza uso de contas nem envio de dados.
 
-2. Nas duas tasks, indique `pai: EP-01` se a mãe for `EP-01.md`. Se a segunda precisar da primeira, escreva `depende-de: LAB-01` em LAB-02. Deixe vazio onde não houver dependência. Filhas dependem de irmãs e tasks avulsas podem depender de outras avulsas do mesmo projeto. Use os IDs completos, separados por vírgula, sem ciclos.
-3. Use `proposta` e `aprovar` na mãe. Confira o acordo comum, os objetivos, critérios e dependências das filhas na mesma confirmação. O modo da mãe vale onde a filha não declara modo. A filha não pode liberar PR contra uma restrição local. Uma mudança no acordo comum ou na divisão exige atualizar o aceite na mãe. Registros de execução e revisão ficam fora do acordo.
-4. Na task a executar, atualize `base` para o HEAD completo da cópia. Para cada dependência direta concluída, mantenha na nota de origem `status: concluida` e uma linha `Commit: <SHA completo>` em `## Entrega`. Use o commit integrado na base, inclusive após squash, ou o commit local que contém o resultado autorizado. Se já estava resolvido, indique o commit verificado sem criar outro.
-5. Confira o resultado necessário na base atual. Em `## Evidencias` da consumidora, escreva uma linha por dependência, por exemplo `LAB-01 @ <HEAD completo>: listagem vazia exibiu 0 itens no teste da CLI`. Substitua os marcadores pelos hashes reais. O integrador confere ancestralidade e vínculo da prova com a base. Quem executa o Design confere o comportamento, inclusive se uma alteração posterior desfez o resultado.
-6. Rode `design` e `conferir-build` na filha. O Design registra o vínculo com o aceite da mãe. Se a base ou as evidências mudarem, revalide o que foi afetado antes de registrar o Design novamente. A mãe nunca entra no Build.
+- Configure Build, Verify e Ship por papel. Os contrapontos de Plan, Design e Verify são independentes e só entram quando a skill pedir. Prefira contexto novo e, quando permitido, outro modelo ou provedor. Reaproveite uma leitura válida.
+- Antes de delegar, consulte o catálogo autorizado do executor. Dentro da família escolhida, use a versão estável mais recente disponível e compatível com o esforço indicado. Não deduza versões pelo nome nem escolha uma prévia automaticamente. Para fixar a versão, acrescente `"versao": "identificador-exato"` ao papel. Uma escolha explícita da pessoa prevalece para o escopo indicado.
+- Se modelo, versão, esforço ou catálogo não puderem ser confirmados, informe a limitação. Siga uma alternativa previamente autorizada ou pergunte antes de substituir. Não recomece uma sessão em andamento por causa de uma atualização. Registre a seleção efetiva na execução do bot ou na nota quando houver delegação.
+- Sem delegação, combine a condução manual. Separe implementação e revisão com nova leitura das evidências. Informe quando não houve revisão independente. Preserve as exigências de revisão do projeto.
+
+Se uma família não estiver disponível, uma alternativa para o papel principal não altera o papel de contraponto. Por exemplo, fixar Verify em uma versão do Opus mantém a escolha de Astra para contestar um risco no Verify, quando necessário e autorizado.
+
+## Onde fica cada coisa
+
+| Conteúdo | Destino sugerido |
+|---|---|
+| Spec da task, do acordo à entrega | Uma nota por ID em `<workspace>/<projeto>/tasks/` |
+| Acordo comum, divisão e Revisão do Épico | Nota mãe em `<workspace>/<projeto>/epicos/` |
+| Logs extensos, imagens e provas recuperáveis | `<workspace>/<projeto>/evidencias/<ID>/`, referenciados na nota |
+| Pesquisa solicitada para guardar | `<workspace>/<projeto>/pesquisas/` |
+| Especificação funcional, regras de produto e operação duradouras | Fonte oficial existente, por padrão `docs/` no repositório |
+| Convenções para agentes e comandos básicos | Instruções do projeto e README, conforme a convenção local |
+
+Exemplo de organização para o projeto estante: mantenha o código em `Projetos/estante/`, a nota em `Projetos/_workspace/estante/tasks/EST-12.md` e a cópia temporária em `Projetos/_worktrees/estante/EST-12/`. Resolva os caminhos a partir da raiz combinada, mesmo depois de mudar de pasta.
+
+Escolha um workspace persistente, acessível às sessões autorizadas e fora do repositório e das worktrees descartáveis. Crie só o que usar. Se já houver um sistema de tarefas, combine qual é a origem canônica e referencie-a. Não mantenha duas specs concorrentes. Se a origem estiver inacessível, pare a passagem e resolva o acesso. Não escolha uma cópia pela data ou pelo ID.
+
+Se o comportamento muda uma instrução permanente, identifique a fonte no Plan, atualize-a junto com a implementação e confira no Verify. Não leve logs, caminhos privados ou histórico da task para a documentação. Se nada duradouro mudou, dispense o documento. Não guarde segredos nem dados reais nas evidências.
+
+## Da nota à entrega
+
+1. **Plan e Design.** Registre a base observada e o aceite da revisão exata do acordo. Use uma referência recuperável à confirmação e ao texto aprovado, como uma revisão imutável ou um registro do executor com o conteúdo aceito. Na operação manual, guarde a confirmação com o texto aprovado em um histórico recuperável, separado da parte editável da nota. Referencie-o no registro. Compare com o texto vigente na retomada. Um status escrito pelo agente não comprova aceite.
+2. **Preparar a execução.** Depois do Design, crie uma worktree isolada por task implementável na base confirmada. Cada filha usa sua própria worktree. Em épico local, combine quem reúne os rascunhos, como e em qual base. No Design da filha dependente, comprove o resultado necessário na base combinada. Antes de editar no Build, confira se ele está presente e provado na cópia preparada. Se o ambiente exigir outra estratégia, combine uma cópia isolada ou uma execução manual que preserve o trabalho existente. Confira a identidade do repositório, a branch, o commit completo e a árvore real antes de editar.
+3. **Trocar de sessão.** Abra sessões distintas de Build, Verify e Ship na mesma worktree da task. Passe o caminho da skill, a origem e a revisão da nota, a base, a cópia, os limites e as referências de provas e candidato quando existirem. Confira o retorno contra a skill. Se a nota tiver campos de status e etapa, atualize-os ao registrar a passagem. HEAD sozinho não identifica arquivos modificados ou novos. Use o commit de uma árvore limpa ou uma identificação reproduzível do conjunto de arquivos e conteúdos.
+4. **Retomar.** Em interrupção ou devolução, registre na mesma nota a origem, o motivo, a evidência, o estado dos arquivos e o que falta resolver. Preserve a versão de partida. Retome no Build quando a correção couber na direção vigente. Se a direção mudou, volte ao Design. Se o acordo mudou, volte ao Plan. Após alterar o candidato, passe pelo Verify antes de entregar. Não reinicie uma rodada sem fato novo.
+5. **Entregar.** Proponha PR com CI e merge humano quando o projeto permitir. Respeite paradas no Verify, aprovações humanas e modo só local. Uma sessão encerrada não encerra a tarefa. Mantenha a worktree enquanto houver correção, CI, revisão ou retomada pendente. Para removê-la, siga a autorização combinada e confira antes se há trabalho exclusivo e se a nota e as provas sobreviverão. Nunca faça limpeza só por idade.
+
+Ferramentas podem automatizar essas conferências. Sem elas, mostre as observações que sustentam a decisão. Se não houver como confirmar um requisito obrigatório, pare e indique o que falta. Guarda manual não garante exclusão de escritas simultâneas. Combine um único responsável pela escrita de cada nota e confira a revisão antes de salvar.

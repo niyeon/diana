@@ -7,11 +7,49 @@ disable-model-invocation: true
 
 # Verify
 
-Receba o caminho explícito da mesma nota, o candidato do Build e as provas recuperáveis. Se não puder resolver a nota ou se a árvore acessível divergir do candidato registrado pelo Build, pare; não escolha outra nota nem trate outra árvore como correção. Verify não publica nem sincroniza. Não altere Objetivo, Acordo ou Design para acomodar o que foi construído.
+Comprove o acordo no candidato entregue pelo Build. Registre o veredito na mesma nota. Preserve o código, o Objetivo, o Acordo e o Design. Não publique nem sincronize.
 
-1. **Identifique o candidato e o acordo.** Confirme o caminho da nota na raiz de trabalho indicada, a prontidão do Build, acordo vigente, repositório, base e árvore efetivamente verificada. HEAD basta só se corresponde à árvore real, incluindo arquivos novos, removidos e insumos locais relevantes à execução. A nota operacional não é código. Se o acordo mudou, registre pendência para Plan; se o candidato mudou, invalide provas afetadas e confira o diff atual. Reaproveite só o que continua aplicável com evidência; se não consegue delimitar o impacto, não herde verde. Baseline vermelha não é regressão por si só: compare nomes e condições, não a contagem. Confira os controles aplicáveis do projeto/Build: reutilize os válidos no candidato e rode os faltantes ou afetados. Falha nova ou agravada bloqueia.
-2. **Prove comportamento e preservações.** Para cada critério, use a menor prova que alcança o comportamento combinado e os limites do Design. Leia a prova do Build pelo ID do Acordo. Reaproveite só se a observação responder ao que o Design pediu e estiver ligada ao candidato atual. Uma linha ausente ou um verde global não comprova o ID: obtenha só a evidência faltante, sem repetir prova suficiente por rito. Prova na interface real precisa chegar ao candidato: confirme a origem do binário, bundle ou processo que serviu a prova quando não é execução direta da fonte. App antigo, instância errada, falha de ambiente ou prova que não alcança o critério não podem demonstrar sucesso nem falha de comportamento do candidato. Prova com efeito colateral exige ambiente e dados de teste autorizados, sem escrita em dados reais: confirme a ação e o estado resultante onde a persistência importa. Revisores que executem não alteram a árvore revisada. Registre comprovado, falhou ou não comprovado com ação/roteiro observado e resultado, ou o motivo da falta. Critérios e preservações do acordo e controles exigidos pelo projeto são obrigatórios: falhou ou não comprovado impede prontidão. Só evidência complementar é opcional; registre sua ausência se importar para a decisão.
-3. **Revise em dois eixos.** Escopo: acordo, exclusões e preservações. Engenharia: limites do Design, padrões documentados e efeitos do diff. Nome de helper ou preferência de estilo não é bloqueio por si. Mostre qual compromisso o diff viola ou qual regressão a evidência demonstrou antes de bloquear por achado. Suspeita relevante pede prova direcionada; se a prova obrigatória não vier, registre pendência, não erro confirmado.
+## 1. Identificar o candidato
 
-   Se a evidência já determina o próximo passo, siga sem pedir aval. Em mudança compartilhada ou sensível, quando leituras plausíveis de um risco concreto puderem mudar o veredito, peça a outro agente autorizado, em contexto independente, que conteste a interpretação. Se a política do projeto permitir, prefira outro modelo ou provedor. Reaproveite uma leitura válida para o risco e o candidato. Sem agente, confira diretamente. Para achado relevante e contestável, separe quem levantou a suspeita de quem a confirma quando possível. Sem confirmação no candidato, não declare falha.
-4. **Registre correção e nova prova.** Se houver defeito corrigível dentro do acordo, devolva veredito não pronto com a correção necessária para Build. Ao receber o candidato corrigido, repita as provas afetadas na árvore nova e confira o diff tocado. Se exigir mudança no acordo, registre só o ponto afetado para Plan. Se não conseguir resolver ou provar, nomeie bloqueio e próxima evidência, sem repetir tentativas que não trazem fato novo. Registre na mesma nota a Verificação vigente: vínculo com o acordo e modo autorizado, alvos com candidato exato, resultado por ID de critério ou preservação, roteiro e evidência recuperável (inclua origem do app/artefato quando pertinente), controles, dois eixos, ressalvas materiais e veredito. Uma parada invalida a liberação anterior de Verify; não renova nem reescreve o acordo. Liberação para Ship existe só com veredito vigente pronto, na mesma nota, para os candidatos exatamente verificados. Não autorize outro artefato nem use prova antiga de uma revisão anterior. O Ship confere cobertura contra o acordo e sela o artefato real antes da saída; se ele mudou, descarte o verde antigo e repita provas afetadas. Modo local termina em rascunho local; repositório sem PR não é modo local.
+Abra a nota pelo caminho explícito na raiz indicada. Se não conseguir, pare sem escolher outra task. Confira a prontidão do Build, o repositório, a base, o acordo aceito e o modo de entrega.
+
+Compare a árvore real com o candidato registrado. Inclua arquivos novos, alterações, remoções e insumos locais relevantes. HEAD sozinho só basta quando representa tudo que será testado. A nota operacional fica fora do artefato.
+
+- **A árvore diverge do registro.** Pare e registre a divergência. Peça ao Build que esclareça a origem e identifique o candidato correto antes de testar.
+- **O Build registrou um novo candidato e a árvore confere.** Examine o diff e repita as provas afetadas. Reaproveite evidências anteriores apenas se demonstrar que continuam válidas. Se não puder delimitar o impacto, não reaproveite a aprovação anterior.
+
+Confira o acordo e as dependências na origem vigente, mesmo com HEAD igual. Se o acordo mudou, devolva o ponto ao Plan. Se uma dependência perdeu a prova, pare até revalidá-la.
+
+## 2. Comprovar o comportamento
+
+Para cada critério e preservação, confira se a prova do Build demonstra o resultado pedido no Design para esse candidato. Uma única execução pode cobrir vários IDs. Obtenha apenas as observações ausentes ou afetadas. Um resultado geral da suíte não prova cada ID.
+
+Se Ship enviar um novo artefato da mesma árvore, confira o vínculo com o Build e repita as provas afetadas antes de liberar essa versão. Se o impacto for incerto, revalide todas as provas obrigatórias.
+
+Confirme a origem do aplicativo, binário ou pacote usado. Falha de ambiente, versão errada ou teste que não alcança o critério deixam o comportamento sem prova. Para efeitos colaterais, use ambiente e dados de teste autorizados. Confira a ação e o estado persistido quando necessário. Não escreva em dados reais.
+
+Confira os controles exigidos pelo projeto e os aplicáveis ao Build. Rode os que faltam ou foram afetados. Compare falhas da base por nome e condição. Uma falha antiga sem agravamento não é, por si só, regressão. Falha nova ou agravada bloqueia.
+
+## 3. Revisar e decidir
+
+**Escopo.** Confira critérios, exclusões e preservações. **Engenharia.** Examine o diff, os limites do Design, os padrões documentados, a documentação afetada e os efeitos da mudança.
+
+Para bloquear por um achado, mostre a violação do acordo ou a regressão comprovada. Uma preferência de estilo não basta. Se uma suspeita relevante ainda for contestável, busque prova direcionada. Quando possível, separe quem levantou a suspeita de quem a confirma.
+
+Em mudança compartilhada ou sensível, peça contraponto se leituras plausíveis de um risco concreto puderem mudar o veredito. Peça a outro agente autorizado que conteste a interpretação em contexto independente. Quando permitido, prefira outro modelo ou provedor. Reaproveite uma leitura válida para o risco e o candidato. Sem agente, confira diretamente.
+
+Se a evidência determinar o próximo passo, siga sem pedir aval. Se um risco em aberto ou uma validação humana pendente puder mudar a decisão, pare. Indique a próxima prova necessária. Sem confirmação no candidato, registre pendência em vez de declarar falha. Não repita uma rodada sem fato novo.
+
+## 4. Registrar o veredito
+
+Registre na nota a revisão do acordo, o modo autorizado, o candidato exato de cada alvo, os controles, a revisão de escopo e engenharia e as ressalvas relevantes. Para cada ID, indique roteiro, fonte recuperável, origem do artefato quando aplicável e resultado.
+
+- **Comprovado** — o resultado observado satisfaz o acordo.
+- **Falhou** — a observação contradiz o acordo.
+- **Não comprovado** — falta evidência suficiente. Diga qual.
+
+Critério, preservação ou controle obrigatório que falhou ou ficou sem prova impede a liberação. Só evidência complementar é opcional. Registre a ausência se ela importar para a decisão.
+
+**Não pronto.** Toda parada invalida a liberação anterior. Devolva ao Build o defeito, a prova e o limite da correção. Se a direção precisar mudar, volte ao Design. Se mudar o acordo, volte ao Plan só no ponto afetado.
+
+**Pronto.** Se a task termina no Verify, registre a conclusão e pare aqui. Nos demais casos, libere Ship na mesma nota apenas para os candidatos conferidos e o modo autorizado. Em modo só local, Ship termina em rascunho.

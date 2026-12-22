@@ -1,0 +1,11 @@
+{
+  "versao_padrao": "ultima_estavel_disponivel",
+  "contraponto": {
+    "plan":   { "familia": "Opus", "esforco": "alto" },
+    "design": { "familia": "Opus", "esforco": "alto" },
+    "verify": { "familia": "Astra", "esforco": "alto" }
+  },
+  "build":  { "familia": "Opus", "esforco": "alto" },
+  "verify": { "familia": "Opus", "esforco": "alto" },
+  "ship":   { "familia": "Opus", "esforco": "medio" }
+}

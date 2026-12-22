@@ -23,5 +23,5 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: Testes do integrador, instalador e pacote
-        run: node --test integrador/integrador.test.mjs tests/instalacao.test.mjs tests/pacote.test.mjs
+      - name: Testes do pacote portátil
+        run: node --test tests/pacote.test.mjs
