@@ -1,7 +1,7 @@
 ---
 name: task-build
 description: Executar o acordo aprovado seguindo o Design, com prova observável e rastreável para Verify.
-argument-hint: <caminho da nota relativo à raiz de trabalho indicada>
+argument-hint: <caminho da nota da task>
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,9 @@ A nota é a fonte de Objetivo, Acordo e Design. Build prepara a mudança e as pr
 
 ## 1. Conferir antes de editar
 
-Antes de editar, resolva o caminho explícito na raiz indicada. Se não encontrar a nota, pare e informe o motivo. Não escolha outra task. Confira repositório, subprojeto, base real e comandos nas fontes do projeto (scripts, configuração ou CI).
+Use o caminho absoluto da nota como informado. Para um caminho relativo, use a raiz combinada com o executor. Se não conseguir resolver o caminho ou abrir a nota, pare e informe o motivo. Não escolha outra nota.
+
+Confira repositório, subprojeto, base real e comandos nas fontes do projeto (scripts, configuração ou CI).
 
 Compare na origem o objetivo e o acordo com a revisão aceita. Confira a direção registrada, a base e a prova vigente de cada dependência contra o acordo daquela entrega. Confirme que o resultado está presente e provado na cópia em uso.
 

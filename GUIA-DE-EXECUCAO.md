@@ -36,7 +36,7 @@ Se uma família não estiver disponível, uma alternativa para o papel principal
 | Especificação funcional, regras de produto e operação duradouras | Fonte oficial existente, por padrão `docs/` no repositório |
 | Convenções para agentes e comandos básicos | Instruções do projeto e README, conforme a convenção local |
 
-Exemplo de organização para o projeto estante: mantenha o código em `Projetos/estante/`, a nota em `Projetos/_workspace/estante/tasks/EST-12.md` e a cópia temporária em `Projetos/_worktrees/estante/EST-12/`. Resolva os caminhos a partir da raiz combinada, mesmo depois de mudar de pasta.
+Exemplo de organização para o projeto estante: mantenha o código em `Projetos/estante/`, a nota em `Projetos/_workspace/estante/tasks/EST-12.md` e a cópia temporária em `Projetos/_worktrees/estante/EST-12/`. Resolva os caminhos relativos a partir da raiz combinada, mesmo depois de mudar de pasta.
 
 Escolha um workspace persistente, acessível às sessões autorizadas e fora do repositório e das worktrees descartáveis. Crie só o que usar. Se já houver um sistema de tarefas, combine qual é a origem canônica e referencie-a. Não mantenha duas specs concorrentes. Se a origem estiver inacessível, pare a passagem e resolva o acesso. Não escolha uma cópia pela data ou pelo ID.
 

@@ -1,7 +1,7 @@
 ---
 name: task-verify
 description: Comprovar o acordo e revisar o candidato do Build antes de entregá-lo ao Ship, com evidência por critério.
-argument-hint: <caminho da nota relativo à raiz de trabalho indicada>
+argument-hint: <caminho da nota da task>
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,9 @@ Comprove o acordo no candidato entregue pelo Build. Registre o veredito na mesma
 
 ## 1. Identificar o candidato
 
-Abra a nota pelo caminho explícito na raiz indicada. Se não conseguir, pare sem escolher outra task. Confira a prontidão do Build, o repositório, a base, o acordo aceito e o modo de entrega.
+Use o caminho absoluto da nota como informado. Para um caminho relativo, use a raiz combinada com o executor. Se não conseguir resolver o caminho ou abrir a nota, pare e informe o motivo. Não escolha outra nota.
+
+Confira a prontidão do Build, o repositório, a base, o acordo aceito e o modo de entrega.
 
 Compare a árvore real com o candidato registrado. Inclua arquivos novos, alterações, remoções e insumos locais relevantes. HEAD sozinho só basta quando representa tudo que será testado. A nota operacional fica fora do artefato.
 
