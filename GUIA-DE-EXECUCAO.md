@@ -2,6 +2,12 @@
 
 Leia este guia ao configurar o projeto ou retomar sem contexto. Para começar, aponte o executor para esta pasta e disponibilize as cinco pastas de `skills/` com seus arquivos de apoio. Abra o SKILL.md inteiro da etapa e as referências aplicáveis. Se uma sessão nova não descobrir as skills, passe o caminho do pacote. O fluxo pode ser conduzido por uma pessoa, um bot ou um orquestrador.
 
+## Escolher a versão
+
+Na primeira configuração ou ao atualizar, consulte as [releases oficiais](https://github.com/niyeon/diana/releases). Use a estável mais recente, salvo escolha explícita de outra revisão. Uma tag isolada, uma prévia ou a ponta da branch main não comprovam uma release estável. Se não puder confirmar a versão pedida, pare antes de alterar o ambiente e informe o que falta.
+
+Use o guia e as cinco skills da mesma revisão. Depois de configurar ou atualizar, confira os arquivos de apoio e abra cada SKILL.md no ambiente de uso. Se houver delegação, teste a descoberta ou o caminho explícito em uma sessão nova. Informe a revisão ativa, o que validou e eventuais limitações.
+
 ## Primeira conversa
 
 Consulte as instruções do repositório, a memória do projeto e a configuração existente do executor. Confira as ferramentas disponíveis, a base de desenvolvimento e como o projeto entrega mudanças. A branch padrão do remoto pode ser diferente da base de trabalho. Não crie arquivos de configuração por rotina.
@@ -11,6 +17,20 @@ Apresente o que descobriu e proponha os padrões abaixo apenas para o que falta 
 > Partimos de develop. Você quer manter Plan e Design nesta conversa e usar uma worktree por tarefa, com sessões separadas para Build, Verify e Ship? Proponho guardar as notas em ~/Diana/estante, entregar por PR sem merge e manter a worktree até você autorizar a limpeza. Quer ajustar algum ponto ou escolher modelos para as delegações?
 
 Adapte a proposta ao ambiente. Confirme antes de adotar os padrões. Guarde as escolhas no lugar que o projeto já usa, como a memória do bot ou instruções locais autorizadas. Se não houver memória persistente, combine onde guardar um resumo curto. Só volte a perguntar diante de lacuna relevante, mudança ou conflito. Uma investigação simples pode terminar no chat sem configurar a implementação.
+
+## Atualizar uma instalação
+
+Identifique a revisão ativa e compare as mudanças no [changelog](CHANGELOG.md) e no guia da versão de destino com as instruções do projeto. Se a revisão já for a mesma e os arquivos conferirem, valide a instalação sem reinstalar.
+
+Preserve preferências, personalizações, notas, evidências e cópias em uso. Se houver conflito ou uma versão fixada incompatível com o pedido, esclareça antes de substituir. Mantenha a revisão anterior disponível para tarefas em andamento. Não troque a versão de uma tarefa em curso sem combinar a transição.
+
+Atualize as referências do executor para o pacote conferido. Informe o que mudou e o que ficou pendente. A atualização por si só não inicia uma tarefa de produto.
+
+## Retomar em uma nova conversa
+
+Recupere as instruções e a configuração existentes. Use a revisão já adotada para a tarefa. Se faltar o caminho do pacote ou da nota, consulte o perfil do projeto e pergunte apenas pelo que não conseguir localizar. Não reinstale nem repita a configuração inicial por falta de histórico do chat.
+
+Para uma tarefa nova, comece pelo Plan. Para uma tarefa em andamento, confira na nota vigente onde parou, a base, o estado real dos arquivos e os limites autorizados. Siga a etapa correspondente, sem repetir entregas confirmadas.
 
 ## Papéis e modelos
 
