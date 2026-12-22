@@ -73,8 +73,8 @@ test('alterações já presentes na árvore, inclusive staged e arquivo novo, fi
  const x=caseRepo();ready(x);const file=join(x.d,'app.mjs');writeFileSync(file,'// pessoa editou\n');git(x.d,'add','app.mjs');writeFileSync(join(x.d,'novo.txt'),'não mover');stop(()=>guard(x),'checkout_com_alteracoes');assert.equal(readFileSync(file,'utf8'),'// pessoa editou\n');assert.equal(readFileSync(join(x.d,'novo.txt'),'utf8'),'não mover');
 });
 test('assume-unchanged não mascara alteração rastreada',()=>{const x=caseRepo();ready(x);git(x.d,'update-index','--assume-unchanged','app.mjs');writeFileSync(join(x.d,'app.mjs'),'mudou invisível');stop(()=>guard(x),'checkout_com_arquivos_git_ocultos');});
-test('tarefa única e ausência de pendência são guardas',()=>{
- for(const [change,reason] of [[t=>t.replace('tamanho: task','tamanho: epico'),'piloto_so_task_sem_dependencias'],[t=>t.replace('depende-de:','depende-de: LAB-02'),'piloto_so_task_sem_dependencias'],[t=>t.replace('pendencia-produto: nao','pendencia-produto: sim'),'nota_com_pendencia_ou_estado_invalido']]){const x=caseRepo();put(x,change);stop(()=>proposta(x.d,ptr),reason);}
+test('épico vazio, dependência ausente e pendência impedem proposta',()=>{
+ for(const [change,reason] of [[t=>t.replace('tamanho: task','tamanho: epico'),'filhas_ausentes'],[t=>t.replace('depende-de:','depende-de: LAB-02'),'nota_ausente'],[t=>t.replace('pendencia-produto: nao','pendencia-produto: sim'),'nota_com_pendencia_ou_estado_invalido']]){const x=caseRepo();put(x,change);stop(()=>proposta(x.d,ptr),reason);}
 });
 test('critério não observado/no campo de prova não se infere da preservação mencionada',()=>{const x=caseRepo();approve(x);put(x,t=>t.replace('; P2 pesquisar cheio e conferir o texto anterior.','.'));stop(()=>gravarDesign(x.d,ptr),'criterio_sem_roteiro');});
 test('modo de entrega: padrão do projeto sem campo, PR explícito e só local liberam Build',()=>{
@@ -168,4 +168,78 @@ test('critério indentado não some da cobertura e marcador malformado não é i
  const x=caseRepo();put(x,t=>t.replace('\nP2: Preservar','\n  - P2: Preservar').replace('; P2 pesquisar cheio e conferir o texto anterior.','.'));approve(x);
  stop(()=>gravarDesign(x.d,ptr),'criterio_sem_roteiro');
  const y=caseRepo();put(y,t=>t.replace('P2: Preservar','p 2: Preservar'));stop(()=>proposta(y.d,ptr),'formato_de_criterio_invalido');
+});
+
+function epico(){
+ const x=caseRepo();
+ writeFileSync(join(x.d,'.git','info','exclude'),'/.diana/notes/\n',{flag:'a'});
+ const pasta=dirname(x.note),mae='.diana/notes/EP-01.md',b='.diana/notes/LAB-02.md';
+ const alterar=(ref,fn)=>put({note:join(x.d,ref)},fn);
+ const filha=x.raw.replace('pai:','pai: EP-01').replace('Modo: só local','');
+ writeFileSync(x.note,filha);
+ writeFileSync(join(pasta,'LAB-02.md'),filha.replace('LAB-01','LAB-02').replace('depende-de:','depende-de: LAB-01'));
+ writeFileSync(join(x.d,mae),x.raw.replace('LAB-01','EP-01').replace('tamanho: task','tamanho: epico')+'\n## Filhas\n- LAB-01\n- LAB-02\n');
+ const aceitar=()=>{const p=proposta(x.d,mae);return gravarAceite(x.d,mae,p,p.confirme);};
+ return {...x,mae,b,alterar,aceitar};
+}
+test('épico mostra a divisão antes do aceite e impede troca silenciosa',()=>{
+ const x=epico(),p=proposta(x.d,x.mae);
+ assert.match(p.acordo,/LAB-02 .*depende de: LAB-01/);
+ stop(()=>proposta(x.d,ptr),'aceite_na_mae');
+ stop(()=>gravarDesign(x.d,x.mae),'epico_sem_build');
+ stop(()=>conferirBuild(x.d,x.mae),'epico_sem_build');
+ put(x,s=>s.replace('0 itens','outro texto'));
+ stop(()=>gravarAceite(x.d,x.mae,p,p.confirme),'confirmacao_nao_corresponde');
+});
+test('filhas rejeitam ciclo, projeto divergente, PR sobre modo local e vínculo unilateral',()=>{
+ const x=epico();
+ for(const [a,b,erro] of [['depende-de:','depende-de: LAB-02','dependencia_ciclica'],['projeto: estante','projeto: outra','projeto_divergente'],['## Acordo','## Acordo\nModo: PR','modo_conflita_com_mae'],['pai: EP-01','pai: EP-02','vinculo_invalido']]){
+  const orig=readFileSync(x.note,'utf8');writeFileSync(x.note,orig.replace(a,b));
+  stop(()=>proposta(x.d,x.mae),erro);writeFileSync(x.note,orig);
+ }
+ x.alterar(x.mae,s=>s.replace('- LAB-02',''));
+ stop(()=>gravarDesign(x.d,x.b),'filha_nao_aprovada');
+});
+test('aceite único, modo herdado, prova na base da filha e invalidação na retomada',()=>{
+ const x=epico();
+ stop(()=>gravarDesign(x.d,ptr),'recibo_ausente');
+ x.aceitar();
+ assert.equal(gravarDesign(x.d,ptr).modo,'so_local');
+ stop(()=>gravarDesign(x.d,x.b),'dependencia_pendente');
+ put(x,s=>s.replace('status: ativa','status: concluida').replace('estagio: design','estagio: ship'));
+ stop(()=>gravarDesign(x.d,x.b),'entrega_sem_commit');
+ put(x,s=>s+'\n## Entrega\nCommit: '+x.base+'\n');
+ git(x.d,'commit','--allow-empty','-m','nova base');
+ const head=git(x.d,'rev-parse','HEAD');
+ x.alterar(x.b,s=>s.replace(x.base,head));
+ stop(()=>gravarDesign(x.d,x.b),'dependencia_sem_prova_na_base');
+ x.alterar(x.b,s=>s.replace('## Evidencias','## Evidencias\nLAB-01 @ '+head+': conferir a listagem vazia na CLI'));
+ assert.equal(gravarDesign(x.d,x.b).pronta,true);
+ const conferir=()=>conferirBuild(x.d,x.b);
+ assert.equal(conferir().modo,'so_local');
+ x.alterar(x.mae,s=>s+'\n## Revisão do Épico\nAguardando integração.\n');
+ assert.equal(conferir().pronta,true);
+ x.alterar(x.b,s=>s.replace('0 itens','outra entrega'));
+ stop(conferir,'acordo_mudou_ou_sem_aceite');
+ x.alterar(x.b,s=>s.replace('outra entrega','0 itens'));
+ put(x,s=>s.replace('Commit: '+x.base,'Commit: '+'a'.repeat(40)));
+ stop(conferir,'dependencia_fora_da_base_ou_inacessivel');
+ put(x,s=>s.replace('a'.repeat(40),x.base)+'evidência mudou\n');
+ stop(conferir,'design_desatualizado_ou_incompleto');
+ x.alterar(x.mae,s=>s.replace('0 itens','outro resultado'));
+ stop(conferir,'acordo_mudou_ou_sem_aceite');
+});
+test('task avulsa com dependência exige aceite da origem e prova válida',()=>{
+ const x=caseRepo();
+ writeFileSync(join(x.d,'.git','info','exclude'),'/.diana/notes/\n',{flag:'a'});
+ const dep='.diana/notes/LAB-02.md',file=join(x.d,dep);
+ writeFileSync(file,x.raw.replace('LAB-01','LAB-02'));
+ put(x,s=>s.replace('depende-de:','depende-de: LAB-02').replace('## Evidencias','## Evidencias\nLAB-02 @ '+x.base+': conferido na CLI'));
+ approve(x);
+ stop(()=>gravarDesign(x.d,ptr),'recibo_ausente');
+ const p=proposta(x.d,dep);gravarAceite(x.d,dep,p,p.confirme);
+ put({note:file},s=>s.replace('status: rascunho','status: concluida')+'\n## Entrega\nCommit: '+x.base+'\n');
+ assert.equal(gravarDesign(x.d,ptr).pronta,true);
+ put({note:file},s=>s.replace('0 itens','novo resultado'));
+ stop(()=>guard(x),'acordo_mudou_ou_sem_aceite');
 });
