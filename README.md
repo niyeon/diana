@@ -2,6 +2,8 @@
 
 Cinco skills para conduzir uma demanda de desenvolvimento desde o entendimento do problema até a entrega revisável.
 
+Para começar, consulte o [Guia de Execução](GUIA-DE-EXECUCAO.md).
+
 ```mermaid
 flowchart LR
     P[Plan] --> D[Design] --> B[Build] --> V[Verify] --> S[Ship]

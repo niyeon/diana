@@ -23,7 +23,16 @@ O [exemplo de modelos](modelos.exemplo.json) é opcional. É uma referência par
 - Se modelo, versão, esforço ou catálogo não puderem ser confirmados, informe a limitação. Siga uma alternativa previamente autorizada ou pergunte antes de substituir. Não recomece uma sessão em andamento por causa de uma atualização. Registre a seleção efetiva na execução do bot ou na nota quando houver delegação.
 - Sem delegação, combine a condução manual. Separe implementação e revisão com nova leitura das evidências. Informe quando não houve revisão independente. Preserve as exigências de revisão do projeto.
 
-Se uma família não estiver disponível, uma alternativa para o papel principal não altera o papel de contraponto. Por exemplo, fixar Verify em uma versão do Opus mantém a escolha de Astra para contestar um risco no Verify, quando necessário e autorizado.
+### Como escolher o contraponto
+
+Quando Plan, Design ou Verify pedir contraponto, respeite primeiro a escolha explícita para essa etapa. Se o projeto adotou o exemplo, consulte `por_provedor_da_etapa` pelo provedor do modelo que conduz a etapa naquele momento. O nome do aplicativo e o modelo do orquestrador não determinam essa escolha.
+
+- Se um modelo da OpenAI conduz, prefira Opus em esforço alto.
+- Se um modelo da Anthropic conduz, prefira Astra em esforço alto.
+
+Por exemplo, uma conversa com Codex pode delegar Verify ao Opus. Nesse caso, o contraponto do Verify é Astra, mesmo que o Plan tenha usado Opus como contraponto.
+
+Se o provedor não estiver identificado ou mapeado, use uma alternativa já autorizada ou pergunte. Para outro provedor, prefira uma família de provedor diferente quando permitido. A troca de contraponto não muda o modelo principal.
 
 ## Onde fica cada coisa
 
@@ -36,7 +45,7 @@ Se uma família não estiver disponível, uma alternativa para o papel principal
 | Especificação funcional, regras de produto e operação duradouras | Fonte oficial existente, por padrão `docs/` no repositório |
 | Convenções para agentes e comandos básicos | Instruções do projeto e README, conforme a convenção local |
 
-Exemplo de organização para o projeto estante: mantenha o código em `Projetos/estante/`, a nota em `Projetos/_workspace/estante/tasks/EST-12.md` e a cópia temporária em `Projetos/_worktrees/estante/EST-12/`. Resolva os caminhos a partir da raiz combinada, mesmo depois de mudar de pasta.
+Exemplo de organização para o projeto estante: mantenha o código em `Projetos/estante/`, a nota em `Projetos/_workspace/estante/tasks/EST-12.md` e a cópia temporária em `Projetos/_worktrees/estante/EST-12/`. Resolva os caminhos relativos a partir da raiz combinada, mesmo depois de mudar de pasta.
 
 Escolha um workspace persistente, acessível às sessões autorizadas e fora do repositório e das worktrees descartáveis. Crie só o que usar. Se já houver um sistema de tarefas, combine qual é a origem canônica e referencie-a. Não mantenha duas specs concorrentes. Se a origem estiver inacessível, pare a passagem e resolva o acesso. Não escolha uma cópia pela data ou pelo ID.
 
