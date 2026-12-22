@@ -34,7 +34,9 @@ Só retome com liberação vigente para a versão exata. Não force push nem con
 
 No modo local, salve o rascunho e siga para o registro. Diferencie os testes locais do CI remoto que não rodou.
 
-No modo PR, registre a intenção antes de cada ação externa. Garanta que tanto o envio quanto a abertura do PR usem a versão conferida, inclusive no momento da escrita. Se a ferramenta não garantir isso, pare antes do envio.
+No modo PR, antes de cada escrita remota, registre a intenção na nota. Só prossiga após confirmar na origem que a ação, o repositório, o destino e a versão registrados correspondem ao que será enviado. Se não puder confirmar, pare.
+
+Garanta que tanto o envio quanto a abertura do PR usem a versão conferida, inclusive no momento da escrita. Se a ferramenta não garantir isso, pare antes do envio.
 
 Envie o candidato e abra ou atualize o PR. Identifique-o pelo repositório, base, branch de origem e task. Resuma mudança, evidência e risco relevante.
 
