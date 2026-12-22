@@ -50,10 +50,20 @@ test('o guia referencia o exemplo opcional e a sessão inicial não é reconfigu
   const config = JSON.parse(readFileSync(join(root, sample), 'utf8'));
   assert.ok(readFileSync(join(root, 'GUIA-DE-EXECUCAO.md'), 'utf8').includes('](' + sample + ')'));
   assert.deepEqual(Object.keys(config).sort(), ['build','contraponto','ship','verify','versao_padrao']);
-  assert.deepEqual(Object.keys(config.contraponto).sort(), ['design','plan','verify']);
-  for (const role of [config.build, config.verify, config.ship, ...Object.values(config.contraponto)]) {
+  for (const role of [config.build, config.verify, config.ship]) {
     assert.ok(role.familia && role.esforco);
   }
+});
+
+test('o exemplo escolhe o contraponto pelo provedor da etapa', () => {
+  const { contraponto } = JSON.parse(readFileSync(join(root, 'modelos.exemplo.json'), 'utf8'));
+  assert.deepEqual(contraponto, {
+    por_provedor_da_etapa: {
+      OpenAI: { familia: 'Opus', esforco: 'alto' },
+      Anthropic: { familia: 'Astra', esforco: 'alto' }
+    }
+  });
+  assert.ok(readFileSync(join(root, 'GUIA-DE-EXECUCAO.md'), 'utf8').includes('por_provedor_da_etapa'));
 });
 
 test('o pacote portátil resolve suas referências sem exigir o executor do piloto', () => {

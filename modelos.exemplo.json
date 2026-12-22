@@ -1,9 +1,10 @@
 {
   "versao_padrao": "ultima_estavel_disponivel",
   "contraponto": {
-    "plan":   { "familia": "Opus", "esforco": "alto" },
-    "design": { "familia": "Opus", "esforco": "alto" },
-    "verify": { "familia": "Astra", "esforco": "alto" }
+    "por_provedor_da_etapa": {
+      "OpenAI":    { "familia": "Opus", "esforco": "alto" },
+      "Anthropic": { "familia": "Astra", "esforco": "alto" }
+    }
   },
   "build":  { "familia": "Opus", "esforco": "alto" },
   "verify": { "familia": "Opus", "esforco": "alto" },
