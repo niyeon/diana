@@ -57,6 +57,9 @@ test('o guia referencia o exemplo opcional e a sessão inicial não é reconfigu
 });
 
 test('o pacote portátil resolve suas referências sem exigir o executor do piloto', () => {
+  for (const item of ['integrador', 'instalar.mjs']) {
+    assert.equal(existsSync(join(root, item)), false, item);
+  }
   for (const file of [...markdown(skills), join(root, 'GUIA-DE-EXECUCAO.md')]) {
     const text = readFileSync(file, 'utf8');
     assert.doesNotMatch(text, /design-para|acordo-aprovado|\.diana\/notes\/|integrador\/diana\.mjs/i, relative(root, file));

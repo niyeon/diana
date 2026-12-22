@@ -2,7 +2,10 @@
 
 ## Em desenvolvimento
 
-- O integrador não exige mais modo local para liberar a entrada do Build. Mantém as checagens de aceite, Design e cópia/base, sem assumir autorização de publicação. O envio continua com Ship.
+- O guia de execução acompanha as cinco skills e o exemplo opcional de modelos. O executor combina sessões, cópias de trabalho e armazenamento das notas com a pessoa. O pacote deixa de incluir o instalador e o integrador da prévia.
+- Plan dimensiona as tarefas pelas provas necessárias. A Revisão do Épico confere o resultado conjunto na base combinada.
+- Plan, Design e Verify orientam quando pedir contraponto independente. Design explicita garantias de estado compartilhado e Build confere o alcance das correções.
+- Na retomada, Build confere a origem e o estado da parada, inclusive após edição parcial ou conflito técnico devolvido por Ship. O envio continua com Ship.
 
 ## v2.0.0-rc.1
 
