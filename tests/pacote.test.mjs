@@ -25,13 +25,11 @@ test('o pacote tem exatamente as cinco skills, sem copias antigas na raiz', () =
   assert.deepEqual(readdirSync(root).filter(name => name.startsWith('task-')), []);
 });
 
-test('as cinco skills permitem seleção pelo modelo e limitam a leitura à própria pasta', () => {
+test('as cinco skills permitem seleção pelo modelo sem pré-autorizar ferramentas', () => {
   for (const name of expected) {
     const header = readFileSync(join(skills, name, 'SKILL.md'), 'utf8').split(/^---\r?$/m)[1];
     assert.doesNotMatch(header, /^disable-model-invocation:\s*true/m, name);
-    const reads = header.match(/^allowed-tools:.*$/gm) ?? [];
-    const hasSupport = ['task-plan', 'task-design', 'task-build'].includes(name);
-    assert.deepEqual(reads, hasSupport ? ['allowed-tools: Read(~/.claude/skills/' + name + '/**)'] : [], name);
+    assert.doesNotMatch(header, /^allowed-tools:/m, name);
   }
 });
 

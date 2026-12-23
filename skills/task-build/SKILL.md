@@ -2,7 +2,6 @@
 name: task-build
 description: Executar o acordo aprovado seguindo o Design, com prova observável e rastreável para Verify.
 argument-hint: <caminho da nota da task>
-allowed-tools: Read(~/.claude/skills/task-build/**)
 ---
 
 # Build

@@ -4,7 +4,7 @@ Leia este guia ao configurar o projeto ou retomar sem contexto. Para começar, a
 
 As cinco etapas podem ser chamadas pelo nome ou pelo modelo. Ao delegar, indique a etapa e onde parar. A escolha automática não autoriza editar o produto sem aceite e Design nem publicar sem liberação.
 
-No Claude Code, Plan, Design e Build permitem a leitura dos arquivos da própria pasta global em `~/.claude/skills/` durante a invocação. Se o executor abrir o SKILL.md diretamente pelo caminho, confira também o acesso aos arquivos de apoio. A leitura direta não ativa essa permissão.
+No Claude Code, a leitura dos arquivos de apoio pode exigir autorização, inclusive ao chamar a etapa pelo nome. Antes de delegar sem interação, confirme que o executor consegue abrir o SKILL.md e as referências necessárias. Se a leitura falhar, pare e informe o caminho bloqueado.
 
 ## Escolher a versão
 
