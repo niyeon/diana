@@ -2,6 +2,8 @@
 
 ## Em desenvolvimento
 
+- Instalação global opcional para Claude Code e Codex, com conferência byte a byte e preservação de arquivos existentes.
+
 - Plan recupera da nota mãe os compromissos da filha antes do aceite. Design vincula esclarecimentos aos critérios e Verify consulta essas decisões quando a interpretação pode mudar o veredito.
 - Ship confirma na nota a intenção de cada escrita remota antes de executá-la.
 - O guia de execução acompanha as cinco skills e o exemplo opcional de modelos. O executor combina sessões, cópias de trabalho e armazenamento das notas com a pessoa. O pacote deixa de incluir o instalador e o integrador da prévia.

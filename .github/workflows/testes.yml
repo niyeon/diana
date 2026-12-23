@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -24,4 +24,4 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - name: Testes do pacote portátil
-        run: node --test tests/pacote.test.mjs
+        run: node --test tests/pacote.test.mjs tests/instalador.test.mjs

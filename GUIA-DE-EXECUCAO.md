@@ -8,6 +8,18 @@ Na primeira configuração ou ao atualizar, consulte as [releases oficiais](http
 
 Use o guia e as cinco skills da mesma revisão. Depois de configurar ou atualizar, confira os arquivos de apoio e abra cada SKILL.md no ambiente de uso. Se houver delegação, teste a descoberta ou o caminho explícito em uma sessão nova. Informe a revisão ativa, o que validou e eventuais limitações.
 
+## Instalação global
+
+O [instalador opcional](README.md#instalação-global-opcional) usa as pastas padrão do usuário atual. Se o projeto já fornece as mesmas skills, confira qual revisão o executor abre antes de adicionar outra cópia. Para perfis personalizados ou tarefas fixadas, pode continuar usando o pacote diretamente. O guia permanece na raiz dele.
+
+O comando verifica todos os destinos escolhidos antes de criar pastas. Copia apenas skills ausentes, preserva outras skills e compara caminhos e bytes com a origem. Diferenças, links dentro das skills e vínculos nas pastas de destino interrompem a instalação. Confira a procedência do pacote separadamente.
+
+Para conferir uma instalação específica, use `node instalar.mjs --verify --claude` ou `node instalar.mjs --verify --codex`. Sem seletor, a conferência procura ao menos uma das cinco pastas em cada executor e falha se não encontrar nenhuma instalação. O código de saída é zero no sucesso e um em erro ou cancelamento.
+
+Uma interrupção pode deixar cópias parciais. Confira com a mesma versão, preserve qualquer trabalho local e mova as pastas divergentes para fora dos diretórios de descoberta antes de repetir. Se houver links, identifique a origem antes de mexer neles. Para trocar de versão, confira a anterior, preserve as cinco pastas antigas fora da descoberta e instale a nova. Evite trocar a cópia usada por uma sessão ativa.
+
+Valide em sessão nova se o executor lista as cinco skills e abre os arquivos de apoio. A comparação de arquivos sozinha não demonstra descoberta pelo aplicativo.
+
 ## Primeira conversa
 
 Consulte as instruções do repositório, a memória do projeto e a configuração existente do executor. Confira as ferramentas disponíveis, a base de desenvolvimento e como o projeto entrega mudanças. A branch padrão do remoto pode ser diferente da base de trabalho. Não crie arquivos de configuração por rotina.
