@@ -24,7 +24,7 @@ Confira o acordo e as dependências na origem vigente, mesmo com HEAD igual. Se 
 
 ## 2. Comprovar o comportamento
 
-Para cada critério e preservação, confira se a prova do Build demonstra o resultado pedido no Design para esse candidato. Uma única execução pode cobrir vários IDs. Obtenha apenas as observações ausentes ou afetadas. Um resultado geral da suíte não prova cada ID.
+Para cada critério e preservação, confira se a prova do Build demonstra o resultado pedido no Design para esse candidato. Uma única execução pode cobrir vários IDs. Julgue a cobertura por conta própria. Reaproveite provas válidas e obtenha as observações ausentes ou afetadas. Repita a suíte inteira se o projeto exigir ou se um risco justificar. Um resultado geral da suíte não prova cada ID.
 
 Se Ship enviar um novo artefato da mesma árvore, confira o vínculo com o Build e repita as provas afetadas antes de liberar essa versão. Se o impacto for incerto, revalide todas as provas obrigatórias.
 
@@ -36,7 +36,7 @@ Confira os controles exigidos pelo projeto e os aplicáveis ao Build. Rode os qu
 
 **Escopo.** Confira critérios, exclusões e preservações. **Engenharia.** Examine o diff, os limites do Design, os padrões documentados, a documentação afetada e os efeitos da mudança.
 
-A gravidade de um achado não dispensa o cumprimento do critério. Se interpretações plausíveis mudarem o veredito, confira o acordo e as decisões vinculadas ao ID no Registro. Se ainda faltar uma decisão de produto, marque o critério como **não comprovado** e devolva só essa dúvida ao Plan.
+Antes de concluir cada ID, confronte o resultado prometido com as provas e os achados que possam contrariá-lo, mesmo leves. Se a prova não alcança a interface onde surgiu a divergência, verifique ali o comportamento em dúvida. Se interpretações plausíveis mudarem o veredito, confira o acordo e as decisões vinculadas ao ID no Registro. Se ainda faltar uma decisão de produto, marque o critério como **não comprovado** e devolva só essa dúvida ao Plan.
 
 Para bloquear por um achado, mostre a violação do acordo ou a regressão comprovada. Uma preferência de estilo não basta. Se uma suspeita relevante ainda for contestável, busque prova direcionada. Quando possível, separe quem levantou a suspeita de quem a confirma.
 
@@ -46,7 +46,7 @@ Se a evidência determinar o próximo passo, siga sem pedir aval. Se um risco em
 
 ## 4. Registrar o veredito
 
-Registre na nota a revisão do acordo, o modo autorizado, o candidato exato de cada alvo, os controles, a revisão de escopo e engenharia e as ressalvas relevantes. Para cada ID, indique roteiro, fonte recuperável, origem do artefato quando aplicável e resultado.
+Registre na nota a revisão do acordo, o modo autorizado, o candidato exato de cada alvo, os controles, a revisão de escopo e engenharia e as ressalvas relevantes. Para cada ID, indique roteiro, fonte recuperável, origem do artefato quando aplicável e resultado. Quando um achado põe o ID em dúvida, explique nesse resultado qual observação resolve a dúvida ou o que falta comprovar.
 
 - **Comprovado** — o resultado observado satisfaz o acordo.
 - **Falhou** — a observação contradiz o acordo.
