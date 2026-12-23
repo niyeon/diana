@@ -2,7 +2,6 @@
 name: task-verify
 description: Comprovar o acordo e revisar o candidato do Build antes de entregá-lo ao Ship, com evidência por critério.
 argument-hint: <caminho da nota da task>
-disable-model-invocation: true
 ---
 
 # Verify
