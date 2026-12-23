@@ -16,3 +16,37 @@ flowchart LR
 - [Build](skills/task-build/SKILL.md) implementa o acordo e registra as provas.
 - [Verify](skills/task-verify/SKILL.md) confere o candidato exato e decide se está pronto.
 - [Ship](skills/task-ship/SKILL.md) entrega no modo autorizado e acompanha o CI quando houver PR, sem fazer merge.
+
+## Como usar
+
+Copie o pedido que corresponde ao seu momento e envie ao agente no projeto.
+
+### Primeira configuração
+
+```text
+Quero usar a Diana neste projeto. Consulte https://github.com/niyeon/diana/releases
+e confirme a versão estável mais recente. Se não puder confirmá-la, pare e me avise.
+Leia o GUIA-DE-EXECUCAO.md dessa versão. Confira meu ambiente e proponha
+só as escolhas que faltam. Aguarde meu aceite antes de configurar.
+Depois, valide as cinco skills e me diga como começar.
+```
+
+### Atualizar
+
+```text
+Atualize a Diana neste ambiente para a versão estável mais recente de
+https://github.com/niyeon/diana/releases. Se não puder confirmá-la, pare e me avise.
+Compare a instalação com o CHANGELOG.md e o GUIA-DE-EXECUCAO.md da nova versão.
+Preserve minhas escolhas, tarefas em andamento, notas e evidências.
+Consulte-me se houver conflito. Valide as cinco skills e resuma o que mudou.
+```
+
+### Nova conversa
+
+Se o agente já conhece o projeto, peça a tarefa diretamente. Se faltar contexto, substitua o trecho entre colchetes.
+
+```text
+Este projeto já usa a Diana. Recupere a configuração e leia o guia da versão
+instalada, sem reinstalar nem atualizar. Confira o estado da tarefa antes de agir.
+Quero trabalhar em [issue ou descrição da tarefa].
+```
