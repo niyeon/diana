@@ -2,7 +2,7 @@
 name: task-design
 description: Definir direção técnica proporcional ao risco para uma entrega já acordada.
 argument-hint: <nota da task>
-disable-model-invocation: true
+allowed-tools: Read(~/.claude/skills/task-design/**)
 ---
 
 # Design

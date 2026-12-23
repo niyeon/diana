@@ -25,6 +25,16 @@ test('o pacote tem exatamente as cinco skills, sem copias antigas na raiz', () =
   assert.deepEqual(readdirSync(root).filter(name => name.startsWith('task-')), []);
 });
 
+test('as cinco skills permitem seleção pelo modelo e limitam a leitura à própria pasta', () => {
+  for (const name of expected) {
+    const header = readFileSync(join(skills, name, 'SKILL.md'), 'utf8').split(/^---\r?$/m)[1];
+    assert.doesNotMatch(header, /^disable-model-invocation:\s*true/m, name);
+    const reads = header.match(/^allowed-tools:.*$/gm) ?? [];
+    const hasSupport = ['task-plan', 'task-design', 'task-build'].includes(name);
+    assert.deepEqual(reads, hasSupport ? ['allowed-tools: Read(~/.claude/skills/' + name + '/**)'] : [], name);
+  }
+});
+
 test('cada Markdown de skill cabe em 20 KiB', () => {
   for (const file of markdown(skills)) {
     assert.ok(statSync(file).size <= 20 * 1024, relative(root, file));

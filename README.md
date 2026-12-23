@@ -2,6 +2,8 @@
 
 Cinco skills para conduzir uma demanda de desenvolvimento desde o entendimento do problema até a entrega revisável.
 
+Você pode chamar cada etapa pelo nome ou deixar o modelo escolhê-la conforme o pedido. A escolha da etapa preserva os requisitos de aceite, revisão e autorização de entrega.
+
 Para começar, consulte o [Guia de Execução](GUIA-DE-EXECUCAO.md).
 
 ```mermaid

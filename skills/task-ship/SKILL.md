@@ -2,7 +2,6 @@
 name: task-ship
 description: Entregar o candidato liberado pelo Verify via PR e CI, ou só como rascunho se o Plan determinou local.
 argument-hint: <caminho da nota da task>
-disable-model-invocation: true
 ---
 
 # Ship

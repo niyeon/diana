@@ -2,7 +2,7 @@
 name: task-build
 description: Executar o acordo aprovado seguindo o Design, com prova observável e rastreável para Verify.
 argument-hint: <caminho da nota da task>
-disable-model-invocation: true
+allowed-tools: Read(~/.claude/skills/task-build/**)
 ---
 
 # Build
@@ -12,6 +12,8 @@ A nota é a fonte de Objetivo, Acordo e Design. Build prepara a mudança e as pr
 ## 1. Conferir antes de editar
 
 Use o caminho absoluto da nota como informado. Para um caminho relativo, use a raiz combinada com o executor. Se não conseguir resolver o caminho ou abrir a nota, pare e informe o motivo. Não escolha outra nota.
+
+Se faltar aceite da revisão ou direção do Design, pare antes de editar o produto e devolva ao Plan ou Design. Um pedido para implementar não substitui essas decisões.
 
 Confira repositório, subprojeto, base real e comandos nas fontes do projeto (scripts, configuração ou CI).
 

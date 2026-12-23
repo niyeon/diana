@@ -2,6 +2,10 @@
 
 Leia este guia ao configurar o projeto ou retomar sem contexto. Para começar, aponte o executor para esta pasta e disponibilize as cinco pastas de `skills/` com seus arquivos de apoio. Abra o SKILL.md inteiro da etapa e as referências aplicáveis. Se uma sessão nova não descobrir as skills, passe o caminho do pacote. O fluxo pode ser conduzido por uma pessoa, um bot ou um orquestrador.
 
+As cinco etapas podem ser chamadas pelo nome ou pelo modelo. Ao delegar, indique a etapa e onde parar. A escolha automática não autoriza editar o produto sem aceite e Design nem publicar sem liberação.
+
+No Claude Code, Plan, Design e Build permitem a leitura dos arquivos da própria pasta global em `~/.claude/skills/` durante a invocação. Se o executor abrir o SKILL.md diretamente pelo caminho, confira também o acesso aos arquivos de apoio. A leitura direta não ativa essa permissão.
+
 ## Escolher a versão
 
 Na primeira configuração ou ao atualizar, consulte as [releases oficiais](https://github.com/niyeon/diana/releases). Use a estável mais recente, salvo escolha explícita de outra revisão. Uma tag isolada, uma prévia ou a ponta da branch main não comprovam uma release estável. Se não puder confirmar a versão pedida, pare antes de alterar o ambiente e informe o que falta.
