@@ -2,7 +2,7 @@
 
 ## Em desenvolvimento
 
-- O Claude Code pode escolher as cinco etapas conforme o pedido. Plan, Design e Build autorizam a leitura dos próprios arquivos de apoio na instalação global padrão.
+- O Claude Code pode escolher as cinco etapas conforme o pedido. O executor controla as permissões de leitura dos arquivos de apoio.
 - Build explicita a parada antes de editar o produto quando faltam aceite ou direção do Design.
 
 - Instalação global opcional para Claude Code e Codex (Node.js 24 ou superior), com conferência byte a byte e preservação de arquivos existentes.

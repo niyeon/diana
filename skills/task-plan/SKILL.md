@@ -2,7 +2,6 @@
 name: task-plan
 description: Entender a demanda e confirmar o acordo de entrega; também responde investigações sem implementação.
 argument-hint: <demanda> | <nota existente>
-allowed-tools: Read(~/.claude/skills/task-plan/**)
 ---
 
 # Plan
