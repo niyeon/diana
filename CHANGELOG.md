@@ -1,6 +1,6 @@
 # Changelog
 
-## Em desenvolvimento
+## v2.0.0
 
 - O Claude Code pode escolher as cinco etapas conforme o pedido. O executor controla as permissões de leitura dos arquivos de apoio.
 - Build explicita a parada antes de editar o produto quando faltam aceite ou direção do Design.
