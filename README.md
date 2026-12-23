@@ -19,15 +19,24 @@ flowchart LR
 
 ## Instalação global opcional
 
-Extraia o pacote da revisão escolhida e, na pasta do guia, execute com Node.js 22 ou superior (sem `npm install`).
+Escolha a [versão da Diana](GUIA-DE-EXECUCAO.md#escolher-a-versão) e extraia o ZIP completo em uma pasta própria. Abra o terminal onde estão `instalar.mjs`, `GUIA-DE-EXECUCAO.md` e `skills/`. Use Node.js 22 ou superior. Não precisa de `npm install`.
+
+Se já usa a Diana, consulte [como atualizar](GUIA-DE-EXECUCAO.md#atualizar-uma-instalação) antes de adicionar outra cópia.
 
 ```sh
 node instalar.mjs
 ```
 
-Escolha Claude Code (`~/.claude/skills`), Codex (`~/.agents/skills`) ou ambos. A escolha inicia a cópia das cinco skills para o usuário atual. Para automatizar, use `--claude`, `--codex` ou `--both`.
+Escolha Claude Code (`~/.claude/skills`), Codex (`~/.agents/skills`) ou ambos. A escolha inicia a cópia das cinco skills para o usuário atual. Enter sem escolha cancela.
 
-`node instalar.mjs --verify` confere as instalações detectadas sem escrever. Acrescente `--both` para exigir as duas. Guarde o pacote com o guia. Consulte [instalação e atualização](GUIA-DE-EXECUCAO.md#instalação-global) antes de trocar de versão ou se já usa a Diana no projeto.
+Para instalar e conferir nos dois executores sem o menu, execute
+
+```sh
+node instalar.mjs --both
+node instalar.mjs --verify --both
+```
+
+Para usar só um, troque `--both` por `--claude` ou `--codex` nos dois comandos. Guarde a pasta extraída com o guia. A [conferência](GUIA-DE-EXECUCAO.md#instalação-global) compara as cópias com essa pasta, byte a byte.
 
 ## Como usar
 

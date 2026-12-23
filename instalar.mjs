@@ -79,11 +79,14 @@ async function main(args) {
     const parent = resolve(home, base);
     const dest = join(parent, 'skills');
     const exists = directory(parent) && directory(dest);
-    if (target || (exists && names.some(n => inspect(join(dest, n))))) destinations.push(dest);
+    if (target || (exists && readdirSync(dest).some(n => names.includes(n.toLowerCase())))) destinations.push(dest);
   }
   if (!destinations.length) throw new Error('Nenhuma instalação global da Diana encontrada.');
 
   if (!directory(source)) throw new Error('Pasta de origem ausente.');
+  const guide = join(dirname(source), 'GUIA-DE-EXECUCAO.md');
+  const info = inspect(guide);
+  if (!info?.isFile() || !info.size) throw new Error('Guia ausente ou inválido — ' + guide);
   const skills = new Map();
   if (readdirSync(source).sort().join('/') !== names.join('/')) throw new Error('Conjunto de skills inválido.');
   let count = 0;
@@ -92,6 +95,14 @@ async function main(args) {
     if (!directory(path)) throw new Error('Origem ausente — ' + path);
     const files = tree(path);
     if (!files.get('SKILL.md')?.toString().split(/\r?\n/).includes('name: ' + name)) throw new Error('SKILL.md inválido em ' + path);
+    for (const [key, bytes] of files) {
+      if (!bytes || !key.endsWith('.md')) continue;
+      for (const [, link] of bytes.toString().matchAll(/\]\(([^)#]+\.md)(?:#[^)]*)?\)/g)) {
+        if (link.includes('://')) continue;
+        const ref = join(dirname(key), link);
+        if (!files.get(ref)?.length) throw new Error('Referência ausente ou vazia — ' + join(path, ref));
+      }
+    }
     skills.set(name, files);
     count += [...files.values()].filter(Boolean).length;
   }
@@ -100,6 +111,13 @@ async function main(args) {
     const errors = [];
     const pending = [];
     for (const dest of destinations) {
+      if (directory(dest)) {
+        for (const entry of readdirSync(dest)) {
+          if (names.includes(entry.toLowerCase()) && !names.includes(entry)) {
+            errors.push('grafia divergente — ' + join(dest, entry));
+          }
+        }
+      }
       for (const [name, files] of skills) {
         const path = join(dest, name);
         if (directory(path)) compare(path, files, errors);
@@ -128,11 +146,11 @@ async function main(args) {
       }
       check(false);
     } catch (err) {
-      throw new Error('Instalação incompleta. Confira as pastas criadas com --verify.\n' + err.message);
+      throw new Error('Instalação incompleta. Confira as pastas criadas com node instalar.mjs --verify ' + target + '.\n' + err.message);
     }
   }
   for (const dest of destinations) console.log(dest + ' — ' + count + '/' + count + ' arquivos idênticos');
-  console.log('Guia da revisão — ' + join(dirname(source), 'GUIA-DE-EXECUCAO.md'));
+  console.log('Guia da revisão — ' + guide);
 }
 
 main(process.argv.slice(2)).catch(err => {

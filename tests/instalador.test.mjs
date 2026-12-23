@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
+import { cpSync, renameSync, existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
   rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -15,8 +15,8 @@ const paths = readdirSync(source, { recursive: true }).sort();
 function lab(t) {
   const home = mkdtempSync(join(tmpdir(), 'Diana teste á '));
   t.after(() => rmSync(home, { recursive: true, force: true }));
-  function run(args, code = 0, input = '', preload = []) {
-    const result = spawnSync(process.execPath, [...preload, join(root, 'instalar.mjs'), ...args.split(' ').filter(Boolean)], {
+  function run(args, code = 0, input = '', preload = [], pkg = root) {
+    const result = spawnSync(process.execPath, [...preload, join(pkg, 'instalar.mjs'), ...args.split(' ').filter(Boolean)], {
       cwd: home, env: { ...process.env, HOME: home, USERPROFILE: home }, encoding: 'utf8', input, timeout: 10000,
     });
     assert.equal(result.status, code, result.error?.message || result.stderr + result.stdout);
@@ -186,4 +186,41 @@ test('conferência explícita exige todos os destinos pedidos', t => {
   run('--claude');
   assert.match(run('--both --verify', 1), /ausente/);
   assert.ok(!existsSync(codex));
+});
+
+test('exige grafia exata das pastas das skills', t => {
+  const { run, codex, claude } = lab(t);
+  run('--codex');
+  renameSync(join(codex, 'task-plan'), join(codex, 'temp'));
+  renameSync(join(codex, 'temp'), join(codex, 'TASK-PLAN'));
+  assert.match(run('--verify --codex', 1), /TASK-PLAN/);
+  assert.match(run('--both', 1), /TASK-PLAN/);
+  assert.ok(!existsSync(claude));
+});
+
+test('falha antes da primeira pasta do Codex orienta a conferir ambos', t => {
+  const { run, home } = lab(t);
+  writeFileSync(join(home, 'falhar.cjs'), `
+    const fs = require('node:fs');
+    const make = fs.mkdirSync;
+    fs.mkdirSync = (path, ...args) => {
+      if (path.endsWith('.agents')) throw Error('destino indisponível');
+      return make(path, ...args);
+    };
+    require('node:module').syncBuiltinESMExports();
+  `);
+  assert.match(run('--both', 1, '', ['--require', './falhar.cjs']), /--verify --both/);
+  run('--verify --both', 1);
+});
+
+test('recusa pacote sem guia ou referência antes de escrever', t => {
+  const { run, home, claude, codex } = lab(t);
+  for (const file of ['instalar.mjs', 'skills']) cpSync(join(root, file), join(home, file), { recursive: true });
+  const check = () => run('--both', 1, '', [], home);
+  assert.match(check(), /GUIA-DE-EXECUCAO/);
+  const guide = 'GUIA-DE-EXECUCAO.md';
+  cpSync(join(root, guide), join(home, guide));
+  rmSync(join(home, 'skills/task-design/referencias/design-duas-vezes.md'));
+  assert.match(check(), /design-duas-vezes/);
+  assert.ok(!existsSync(claude) && !existsSync(codex));
 });
