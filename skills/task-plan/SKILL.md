@@ -46,11 +46,11 @@ Antes de propor a entrega, verifique se ela ainda depende de uma premissa contes
 
 Pergunte apenas pelas decisões relevantes em aberto. Recomende uma opção quando útil. Se outra pessoa decide, use o [questionário](templates/questionario.md) quando ajudar. Guarde o rascunho e aguarde a decisão. Permissão para encaminhar ou resposta parcial não resolve o que falta.
 
-Apresente o objetivo, o resultado observável, as regras de interface, as exclusões e os limites de entrega. Numere os critérios e as preservações a provar (P1, P2…) antes do aceite. Mantenha esses IDs até Verify. O ID da task identifica a tarefa, não um critério.
+Antes de pedir o aceite, disponibilize o objetivo e o acordo completos na mensagem ou em uma revisão acessível indicada nela. Inclua resultado observável, regras de interface, exclusões e limites de entrega. Numere os critérios e as preservações a provar (P1, P2…) antes do aceite. Mantenha esses IDs até Verify. O ID da task identifica a tarefa, não um critério.
 
 Registre se a pessoa pediu para parar no Verify ou entregar só um rascunho local. Esses limites prevalecem sobre o padrão de PR do projeto. Nenhum deles autoriza push, PR remoto ou sincronização.
 
-**Em qualquer modo**, reaproveite a confirmação explícita se cobrir toda a proposta. Caso contrário, peça confirmação e espere. Mantenha a task em planejamento se faltar uma decisão necessária, o aceite ou uma prova decisiva para delimitar o fix.
+**Em qualquer modo**, vincule a confirmação à versão apresentada. Preserve o que já foi aceito. Um esclarecimento que mantém a regra fica vinculado ao ID, sem novo aceite. Se a nota acrescentar uma obrigação ou exclusão ausente da proposta, corrija a nota ou confirme só a mudança antes de avançar. Se faltar aceite, peça e espere. Mantenha a task em planejamento se faltar uma decisão necessária, o aceite ou uma prova decisiva para delimitar o fix.
 
 ## 4. Dimensionar após o aceite
 
