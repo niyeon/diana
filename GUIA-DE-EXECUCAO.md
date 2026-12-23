@@ -8,6 +8,28 @@ Na primeira configuração ou ao atualizar, consulte as [releases oficiais](http
 
 Use o guia e as cinco skills da mesma revisão. Depois de configurar ou atualizar, confira os arquivos de apoio e abra cada SKILL.md no ambiente de uso. Se houver delegação, teste a descoberta ou o caminho explícito em uma sessão nova. Informe a revisão ativa, o que validou e eventuais limitações.
 
+## Instalação global
+
+Confira a versão com `node --version`. É necessário Node.js 24 ou superior para instalar e conferir as cópias.
+
+O [instalador opcional](README.md#instalação-global-opcional) usa as pastas padrão do usuário atual. Se o projeto já fornece as mesmas skills, confira qual revisão o executor abre antes de adicionar outra cópia. Para perfis personalizados ou tarefas fixadas, pode continuar usando o pacote diretamente. O guia permanece na raiz dele.
+
+O comando verifica todos os destinos escolhidos antes de criar pastas. Copia apenas skills ausentes, preserva outras skills e compara caminhos e bytes com a origem. Diferenças, links dentro das skills e vínculos nas pastas de destino interrompem a instalação. Confira a procedência do pacote separadamente.
+
+Use o mesmo seletor para instalar e conferir. A conferência é somente leitura.
+
+| Executor | Instalar | Conferir |
+| --- | --- | --- |
+| Claude Code | `node instalar.mjs --claude` | `node instalar.mjs --verify --claude` |
+| Codex | `node instalar.mjs --codex` | `node instalar.mjs --verify --codex` |
+| Ambos | `node instalar.mjs --both` | `node instalar.mjs --verify --both` |
+
+Sem seletor, `--verify` confere só os destinos onde detecta ao menos uma pasta da Diana. Pode passar com um executor inteiro ausente. Se nenhum for encontrado, falha. O código de saída é zero no sucesso e um em erro ou cancelamento.
+
+**Se a instalação parar no meio**, confira com o mesmo pacote e seletor. Uma cópia pode estar completa e a outra parcial. Se só faltarem pastas inteiras, repita a instalação. Se houver arquivos ausentes, divergentes ou excedentes dentro de uma skill, preserve a pasta afetada fora dos diretórios de descoberta e repita a instalação. Identifique o alvo de qualquer link antes de mexer nele. Confira de novo ao terminar.
+
+Valide em sessão nova se o executor lista as cinco skills e abre os arquivos de apoio. A comparação de arquivos sozinha não demonstra descoberta pelo aplicativo.
+
 ## Primeira conversa
 
 Consulte as instruções do repositório, a memória do projeto e a configuração existente do executor. Confira as ferramentas disponíveis, a base de desenvolvimento e como o projeto entrega mudanças. A branch padrão do remoto pode ser diferente da base de trabalho. Não crie arquivos de configuração por rotina.
@@ -23,6 +45,8 @@ Adapte a proposta ao ambiente. Confirme antes de adotar os padrões. Guarde as e
 Identifique a revisão ativa e compare as mudanças no [changelog](CHANGELOG.md) e no guia da versão de destino com as instruções do projeto. Se a revisão já for a mesma e os arquivos conferirem, valide a instalação sem reinstalar.
 
 Preserve preferências, personalizações, notas, evidências e cópias em uso. Se houver conflito ou uma versão fixada incompatível com o pedido, esclareça antes de substituir. Mantenha a revisão anterior disponível para tarefas em andamento. Não troque a versão de uma tarefa em curso sem combinar a transição.
+
+Para trocar as cópias globais, aguarde o fim das sessões que as usam. Confira com o pacote antigo e o seletor correspondente. Resolva divergências antes de prosseguir. Mova as cinco pastas de cada destino escolhido para um backup separado por executor, fora das pastas de descoberta. Instale e confira com o novo pacote.
 
 Atualize as referências do executor para o pacote conferido. Informe o que mudou e o que ficou pendente. A atualização por si só não inicia uma tarefa de produto.
 

@@ -67,8 +67,9 @@ test('o exemplo escolhe o contraponto pelo provedor da etapa', () => {
 });
 
 test('o pacote portátil resolve suas referências sem exigir o executor do piloto', () => {
-  for (const item of ['integrador', 'instalar.mjs']) {
-    assert.equal(existsSync(join(root, item)), false, item);
+  assert.equal(existsSync(join(root, 'integrador')), false);
+  for (const file of markdown(skills)) {
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /instalar\.mjs/, relative(root, file));
   }
   for (const file of [...markdown(skills), join(root, 'GUIA-DE-EXECUCAO.md')]) {
     const text = readFileSync(file, 'utf8');

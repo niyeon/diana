@@ -17,6 +17,27 @@ flowchart LR
 - [Verify](skills/task-verify/SKILL.md) confere o candidato exato e decide se está pronto.
 - [Ship](skills/task-ship/SKILL.md) entrega no modo autorizado e acompanha o CI quando houver PR, sem fazer merge.
 
+## Instalação global opcional
+
+Escolha a [versão da Diana](GUIA-DE-EXECUCAO.md#escolher-a-versão) e extraia o ZIP completo em uma pasta própria. Abra o terminal onde estão `instalar.mjs`, `GUIA-DE-EXECUCAO.md` e `skills/`. Use Node.js 24 ou superior. Não precisa de `npm install`.
+
+Se já usa a Diana, consulte [como atualizar](GUIA-DE-EXECUCAO.md#atualizar-uma-instalação) antes de adicionar outra cópia.
+
+```sh
+node instalar.mjs
+```
+
+Escolha Claude Code (`~/.claude/skills`), Codex (`~/.agents/skills`) ou ambos. A escolha inicia a cópia das cinco skills para o usuário atual. Enter sem escolha cancela.
+
+Para instalar e conferir nos dois executores sem o menu, execute
+
+```sh
+node instalar.mjs --both
+node instalar.mjs --verify --both
+```
+
+Para usar só um, troque `--both` por `--claude` ou `--codex` nos dois comandos. Guarde a pasta extraída com o guia. A [conferência](GUIA-DE-EXECUCAO.md#instalação-global) compara as cópias com essa pasta, byte a byte.
+
 ## Como usar
 
 Copie o pedido que corresponde ao seu momento e envie ao agente no projeto.
