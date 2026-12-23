@@ -10,6 +10,8 @@ Use o guia e as cinco skills da mesma revisão. Depois de configurar ou atualiza
 
 ## Instalação global
 
+Confira a versão com `node --version`. É necessário Node.js 24 ou superior para instalar e conferir as cópias.
+
 O [instalador opcional](README.md#instalação-global-opcional) usa as pastas padrão do usuário atual. Se o projeto já fornece as mesmas skills, confira qual revisão o executor abre antes de adicionar outra cópia. Para perfis personalizados ou tarefas fixadas, pode continuar usando o pacote diretamente. O guia permanece na raiz dele.
 
 O comando verifica todos os destinos escolhidos antes de criar pastas. Copia apenas skills ausentes, preserva outras skills e compara caminhos e bytes com a origem. Diferenças, links dentro das skills e vínculos nas pastas de destino interrompem a instalação. Confira a procedência do pacote separadamente.

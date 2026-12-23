@@ -69,6 +69,9 @@ function compare(path, expected, errors) {
 }
 
 async function main(args) {
+  if (Number(process.versions.node.split('.')[0]) < 24) {
+    throw new Error('A Diana requer Node.js 24 ou superior. Versão encontrada: ' + process.version);
+  }
   if (args.length === 1 && args[0] === '--help') return console.log(usage);
   const { target, verify } = await options(args);
   const home = homedir();

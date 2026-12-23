@@ -213,6 +213,14 @@ test('falha antes da primeira pasta do Codex orienta a conferir ambos', t => {
   run('--verify --both', 1);
 });
 
+test('recusa Node.js anterior ao 24 antes de criar pastas', t => {
+  const { run, home, codex, claude } = lab(t);
+  writeFileSync(join(home, 'node-antigo.cjs'),
+    "Object.defineProperty(process.versions, 'node', { value: '23.11.1' });");
+  assert.match(run('--both', 1, '', ['--require', './node-antigo.cjs']), /Node\.js 24/);
+  assert.ok(!existsSync(claude) && !existsSync(codex));
+});
+
 test('recusa pacote sem guia ou referência antes de escrever', t => {
   const { run, home, claude, codex } = lab(t);
   for (const file of ['instalar.mjs', 'skills']) cpSync(join(root, file), join(home, file), { recursive: true });

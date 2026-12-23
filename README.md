@@ -19,7 +19,7 @@ flowchart LR
 
 ## Instalação global opcional
 
-Escolha a [versão da Diana](GUIA-DE-EXECUCAO.md#escolher-a-versão) e extraia o ZIP completo em uma pasta própria. Abra o terminal onde estão `instalar.mjs`, `GUIA-DE-EXECUCAO.md` e `skills/`. Use Node.js 22 ou superior. Não precisa de `npm install`.
+Escolha a [versão da Diana](GUIA-DE-EXECUCAO.md#escolher-a-versão) e extraia o ZIP completo em uma pasta própria. Abra o terminal onde estão `instalar.mjs`, `GUIA-DE-EXECUCAO.md` e `skills/`. Use Node.js 24 ou superior. Não precisa de `npm install`.
 
 Se já usa a Diana, consulte [como atualizar](GUIA-DE-EXECUCAO.md#atualizar-uma-instalação) antes de adicionar outra cópia.
 
